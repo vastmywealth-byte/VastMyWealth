@@ -20,7 +20,7 @@
 
   var GROUPS = [
     { id: 'people', label: 'People', subs: [['orgSeats', 'Team tree'], ['orgAppr', 'Move requests']] },
-    { id: 'money', label: 'Money', subs: [['orgCheck', 'Month-end checklist'], ['orgComm', 'Record commission'], ['orgStmt', 'Statements'], ['orgAwait', 'Payout awaited'], ['orgDisc', 'Discrepancies']] },
+    { id: 'money', label: 'Money', subs: [['orgCheck', 'Month-end checklist'], ['orgComm', 'Record commission'], ['orgStmt', 'Statements'], ['orgAwait', 'Payout awaited'], ['orgDisc', 'Discrepancies'], ['orgClaims', 'Claims & lender updates']] },
     { id: 'ranks', label: 'Ranks', subs: [['orgRank', 'Rules & close month']] },
     { id: 'reports', label: 'Reports', subs: [['orgMis', 'MIS'], ['orgLog', 'Sign-ups & action log']] }
   ];
@@ -70,14 +70,64 @@
   chk.innerHTML = '<div class="sub" style="margin-bottom:8px;">Do these in order once the month is over. Each line shows what is left to do right now.</div><div id="chkList"><div class="empty">Loading…</div></div>';
   tab.appendChild(chk);
 
+  /* ---------- claims + lender status section ---------- */
+  var clm = document.createElement('div');
+  clm.id = 'orgClaims'; clm.className = 'org-sec hidden';
+  clm.innerHTML = '<div class="sub" style="margin-bottom:8px;">Disbursals that owners have reported, and which DSAs / lenders are updating their leads.</div><div id="clmList"><div class="empty">Loading…</div></div>';
+  tab.appendChild(clm);
+
+  function clmLoad() {
+    var box = $('clmList');
+    box.innerHTML = '<div class="empty">Loading…</div>';
+    Promise.all([orgCall('adminClaimList', {}).catch(function (e) { return { error: e.message }; }), orgCall('adminDsaWeeklyStatus', {}).catch(function (e) { return { error: e.message }; })]).then(function (a) {
+      var c = a[0] || {}, w = a[1] || {}, h = '';
+      h += '<div class="sec" style="margin:4px 0 6px;font-weight:650">Disbursal claims</div>';
+      if (!c.success) h += '<div class="empty">' + esc(c.error || 'Could not load claims. Add the adminClaimList route in AdminPortal.gs.') + '</div>';
+      else {
+        var open = (c.claims || []).filter(function (x) { return x.status === 'Awaiting' || x.status === 'Mismatch'; });
+        var done = (c.claims || []).filter(function (x) { return !(x.status === 'Awaiting' || x.status === 'Mismatch'); });
+        h += open.length ? open.map(function (x) {
+          return '<div class="card" style="margin-bottom:8px;padding:10px 12px"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>' + esc(x.customer) + '</b> · ' + esc(x.product) + ' <span class="sub">(' + esc(x.leadId) + ')</span>' +
+            '<div class="sub">Reported by ' + esc(x.ownerName) + ' (' + esc(x.ownerSeat) + ') · ' + orgInr(x.amount) + ' on ' + esc(x.date) + ' · ' + (x.ageDays || 0) + ' days ago' + ((x.ageDays || 0) > (c.overdueDays || 15) ? ' · <b style="color:#B42318">overdue</b>' : '') + '</div>' +
+            '<div class="sub">Sent to: ' + esc(x.sentTo) + (x.dsaStatus ? ' · Lender status: ' + esc(x.dsaStatus) : ' · no lender status yet') + (x.lenderAmount ? ' · Lender amount ' + orgInr(x.lenderAmount) : '') + '</div>' +
+            (x.reference ? '<div class="sub">Reference: ' + esc(x.reference) + '</div>' : '') + (x.note ? '<div class="sub"><b>' + esc(x.note) + '</b></div>' : '') + '</div><span class="tag ' + (x.status === 'Mismatch' ? 'bad' : 'warn') + '">' + esc(x.status) + '</span></div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><input type="number" id="cla_' + esc(x.claimId) + '" value="' + (x.lenderAmount || x.amount) + '" title="Amount to book"><input id="cln_' + esc(x.claimId) + '" placeholder="Note (needed to reject)"></div>' +
+            '<div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-sm btn-gold" data-clmok="' + esc(x.claimId) + '">Confirm &amp; book</button><button class="btn btn-sm btn-line" data-clmno="' + esc(x.claimId) + '">Reject</button></div></div>';
+        }).join('') : '<div class="empty">No claims waiting.</div>';
+        if (done.length) h += '<details style="margin:6px 0 12px"><summary class="sub" style="cursor:pointer">Recent decisions (' + done.length + ')</summary>' + done.slice(0, 40).map(function (x) {
+          return '<div class="sub" style="padding:3px 0">' + esc(x.status) + ' · ' + esc(x.customer) + ' · ' + orgInr(x.amount) + ' · ' + esc(x.ownerName) + (x.resolvedBy ? ' · ' + esc(x.resolvedBy) : '') + '</div>'; }).join('') + '</details>';
+      }
+      h += '<div class="sec" style="margin:14px 0 6px;font-weight:650">DSAs and lenders holding open leads</div>';
+      if (!w.success) h += '<div class="empty">' + esc(w.error || 'Could not load. Add the adminDsaWeeklyStatus route in AdminPortal.gs.') + '</div>';
+      else h += (w.holders || []).length ? '<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left;color:#667085"><th>Name</th><th>Open</th><th>No status</th><th>Last update</th><th>Mail</th></tr>' + w.holders.map(function (x) {
+        return '<tr style="border-top:1px solid #E3E7EF"><td>' + esc(x.name) + (x.silent ? ' <span class="tag bad">silent</span>' : '') + ' <span class="sub">' + esc(x.kind) + '</span></td><td>' + x.open + '</td><td>' + x.noStatus + '</td><td>' + (x.lastUpdate ? fmtDate(x.lastUpdate) : '—') + '</td><td>' + (x.hasEmail ? (x.mails ? x.mails + ' sent' : 'not yet') : '<b style="color:#B42318">no e-mail</b>') + '</td></tr>';
+      }).join('') + '</table></div>' : '<div class="empty">No open leads with any DSA / lender.</div>';
+      box.innerHTML = h;
+    });
+  }
+  $('clmList').addEventListener('click', function (e) {
+    var ok = e.target.closest('[data-clmok]'), no = e.target.closest('[data-clmno]'), b = ok || no;
+    if (!b) return;
+    var id = b.getAttribute(ok ? 'data-clmok' : 'data-clmno');
+    var amt = ($('cla_' + id) || {}).value, note = (($('cln_' + id) || {}).value || '').trim();
+    if (no && !note) return showToast('Write the reason in the note box first', true);
+    if (ok && !confirm('Book this disbursal for ' + orgInr(amt) + '? It will count as business.')) return;
+    withBusy(b, ok ? 'Booking…' : 'Rejecting…', function () {
+      return orgCall('adminClaimResolve', { claimId: id, decision: ok ? 'confirm' : 'reject', amount: amt, note: note }).then(function (r) {
+        if (!r.success) return showToast(r.error || 'Failed', true);
+        showToast(ok ? 'Booked' : 'Rejected'); clmLoad();
+      });
+    }).catch(function (er) { showToast(er.message, true); });
+  });
+
   var _show = orgShow;
   orgShow = function (id) {
-    if (id === 'orgCheck') {
+    if (id === 'orgCheck' || id === 'orgClaims') {
       // the base function knows only its own sections: hide everything, show the checklist
       ORG.sec = id;
       document.querySelectorAll('.org-sec').forEach(function (e) { e.classList.toggle('hidden', e.id !== id); });
       if (!ORG.loaded) ORG.loaded = true;
-      chkLoad();
+      if (id === 'orgClaims') clmLoad(); else chkLoad();
     } else if (id === 'orgAppr' || id === 'orgSeats') {
       _show(id);
       var other = id === 'orgAppr' ? 'orgSeats' : 'orgAppr';
