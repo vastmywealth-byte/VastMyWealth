@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Update lead status — Vast My Wealth</title>
+<style>
+:root{--navy:#16233F;--gold:#C9A24B;--bg:#F4F6FA;--card:#fff;--ink:#1c2538;--mut:#667085;--line:#E3E7EF;--ok:#157347;--bad:#B42318;--warn:#B54708}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:16px 16px 14px}
+header .in,main{max-width:760px;margin:0 auto}
+header b{color:var(--gold)}
+header h1{font-size:18px;margin:0 0 2px}
+header .s{font-size:13px;opacity:.85}
+main{padding:14px 16px 60px}
+.chips{display:flex;gap:8px;margin:2px 0 12px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nm{font-weight:650}
+.sub{font-size:13px;color:var(--mut);margin-top:2px}
+.last{font-size:12.5px;margin-top:8px;color:var(--mut)}
+.last b{color:var(--ink)}
+.rep{margin-top:8px;background:#FFF7E0;border:1px solid #F1DFA6;color:#6B5200;border-radius:8px;padding:7px 9px;font-size:13px}
+select,input,textarea{width:100%;font:inherit;padding:11px 10px;border:1px solid #CBD2DF;border-radius:9px;background:#fff;color:var(--ink)}
+select{margin-top:10px}
+.extra{margin-top:8px;display:none}
+.extra.show{display:block}
+.extra label{display:block;font-size:12.5px;color:var(--mut);margin:8px 0 3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button.save{margin-top:10px;width:100%;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:12px;font:inherit;font-weight:650;cursor:pointer}
+button.save:disabled{opacity:.6}
+.ok{color:var(--ok);font-size:13px;margin-top:8px;display:none}
+.ok.show{display:block}
+.err{color:var(--bad);font-size:13px;margin-top:8px}
+.tag{font-size:12px;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#EEF1F7;color:var(--mut)}
+.tag.new{background:#FFF1E6;color:var(--warn)}
+.tag.done{background:#E7F6EC;color:var(--ok)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center;margin-top:18px}
+.foot{font-size:12px;color:var(--mut);text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Vast <b>My</b> Wealth — lead status</h1><div class="s" id="hs">Loading your leads…</div></div></header>
+<main>
+  <div id="chips" class="chips" style="display:none"></div>
+  <div id="list"></div>
+  <div class="foot">Pick the latest status for each customer. Changes are saved instantly. This page is personal to you; please do not share the link.</div>
+</main>
+<script>
+var API_URL = "https://vmw-portal-api.vastmywealth.workers.dev/";
+var TOKEN = (new URLSearchParams(location.search).get("t") || "").trim();
+var LEADS = [], STATUSES = [], FILTER = "all", HOLDER = "";
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { var d = document.createElement("div"); d.textContent = (s === undefined || s === null) ? "" : s; return d.innerHTML; }
+function inr(n) { var v = Number(String(n).replace(/[^\d.]/g, "")); return v ? "₹" + v.toLocaleString("en-IN") : (n || "—"); }
+function ago(ts) { if (!ts) return ""; var d = Math.floor((Date.now() - ts) / 86400000); return d <= 0 ? "sent today" : d === 1 ? "sent yesterday" : "sent " + d + " days ago"; }
+
+function api(payload) {
+  payload.t = TOKEN;
+  return fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+    .then(function (r) { return r.text(); })
+    .then(function (raw) { try { return JSON.parse(raw); } catch (e) { throw new Error("The server sent an unexpected reply. Please try again."); } });
+}
+function showMsg(t) { $("hs").textContent = ""; $("chips").style.display = "none"; $("list").innerHTML = '<div class="msg">' + esc(t) + "</div>"; }
+
+function load() {
+  if (!/^[0-9a-f]{64}$/.test(TOKEN)) return showMsg("This link is incomplete. Please open the full link from the latest mail from Vast My Wealth.");
+  api({ action: "dsaLinkLeads" }).then(function (r) {
+    if (!r.success) return showMsg(r.error || "Could not load.");
+    LEADS = r.leads || []; STATUSES = r.statuses || []; HOLDER = r.holder || "";
+    LEADS.forEach(function (l) { l.done = false; });
+    draw();
+  }).catch(function (e) { showMsg(e.message || "Could not load. Please check your connection and reload."); });
+}
+
+function pending() { return LEADS.filter(function (l) { return !l.status && !l.done; }).length; }
+function draw() {
+  var left = LEADS.filter(function (l) { return !l.done; }).length;
+  $("hs").textContent = HOLDER + " · " + LEADS.length + " lead" + (LEADS.length === 1 ? "" : "s") + (pending() ? " · " + pending() + " need a status" : "");
+  var ch = [["all", "All (" + LEADS.length + ")"], ["new", "Need a status (" + pending() + ")"], ["upd", "Already updated (" + LEADS.filter(function (l) { return l.status || l.done; }).length + ")"]];
+  $("chips").style.display = LEADS.length ? "flex" : "none";
+  $("chips").innerHTML = ch.map(function (c) { return '<button class="chip' + (FILTER === c[0] ? " on" : "") + '" data-f="' + c[0] + '">' + esc(c[1]) + "</button>"; }).join("");
+  var list = LEADS.filter(function (l) { return FILTER === "all" || (FILTER === "new" ? (!l.status && !l.done) : (l.status || l.done)); });
+  if (!LEADS.length) { $("list").innerHTML = '<div class="empty">You have no open leads right now. Thank you!</div>'; return; }
+  if (!list.length) { $("list").innerHTML = '<div class="empty">Nothing here.</div>'; return; }
+  $("list").innerHTML = list.map(function (l) {
+    var i = LEADS.indexOf(l);
+    var opts = '<option value="">' + (l.status ? "Change status…" : "Select status…") + "</option>" + STATUSES.map(function (s) { return '<option' + (s === l.status ? " selected" : "") + ">" + esc(s) + "</option>"; }).join("");
+    if (l.status && STATUSES.indexOf(l.status) < 0) opts += "<option selected>" + esc(l.status) + "</option>";
+    return '<div class="card" id="c' + i + '"><div class="top"><div><div class="nm">' + esc(l.name || "Customer") + '</div><div class="sub">' + esc(l.product) + " · " + inr(l.amount) + " · " + esc(ago(l.sentOn)) + '</div></div>' +
+      '<span class="tag ' + (l.done || l.status ? "done" : "new") + '" id="t' + i + '">' + (l.done ? "Updated" : l.status ? "Updated" : "No status yet") + "</span></div>" +
+      (l.status ? '<div class="last">Your last status: <b id="ls' + i + '">' + esc(l.status) + "</b>" + (l.remark ? " — " + esc(l.remark) : "") + (l.disbursed ? " · " + inr(l.disbursed) : "") + "</div>" : "") +
+      (l.reported ? '<div class="rep">Our partner reports this loan was disbursed' + (l.reported.amount ? " for <b>" + inr(l.reported.amount) + "</b>" : "") + ". Please confirm the status below.</div>" : "") +
+      '<select data-i="' + i + '">' + opts + "</select>" +
+      '<div class="extra" id="x' + i + '"></div><div class="ok" id="ok' + i + '">Saved ✓</div><div class="err" id="er' + i + '"></div></div>';
+  }).join("");
+}
+
+function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+
+function onPick(i, val) {
+  var l = LEADS[i], x = $("x" + i);
+  $("er" + i).textContent = ""; $("ok" + i).classList.remove("show");
+  if (!val) { x.className = "extra"; x.innerHTML = ""; return; }
+  if (val === "Disbursed") {
+    x.className = "extra show";
+    x.innerHTML = '<div class="row2"><div><label>Disbursed amount (₹)</label><input type="number" inputmode="numeric" id="am' + i + '" value="' + (l.reported ? l.reported.amount : "") + '" placeholder="e.g. 1500000"></div><div><label>Disbursal date</label><input type="date" id="dt' + i + '" value="' + (l.reported && l.reported.date ? l.reported.date : today()) + '" max="' + today() + '"></div></div><button class="save" data-save="' + i + '">Save as Disbursed</button>';
+  } else if (val === "Rejected") {
+    x.className = "extra show";
+    x.innerHTML = '<label>Reason for rejection</label><textarea id="rm' + i + '" rows="2" placeholder="Short reason"></textarea><button class="save" data-save="' + i + '">Save as Rejected</button>';
+  } else {
+    x.className = "extra"; x.innerHTML = "";
+    save(i, val);
+  }
+}
+
+function save(i, val) {
+  var l = LEADS[i], p = { action: "dsaLinkUpdate", leadId: l.leadId, status: val };
+  if (val === "Disbursed") { p.amount = ($("am" + i) || {}).value; p.disbDate = ($("dt" + i) || {}).value; }
+  if (val === "Rejected") p.remark = (($("rm" + i) || {}).value || "").trim();
+  var btn = document.querySelector('[data-save="' + i + '"]'), sel = document.querySelector('select[data-i="' + i + '"]');
+  if (btn) btn.disabled = true; if (sel) sel.disabled = true;
+  $("er" + i).textContent = "";
+  api(p).then(function (r) {
+    if (btn) btn.disabled = false; if (sel) sel.disabled = false;
+    if (!r.success) { $("er" + i).textContent = r.error || "Could not save."; return; }
+    l.status = val; l.done = true; l.reported = null;
+    if (val === "Disbursed") l.disbursed = Number(p.amount) || l.disbursed;
+    if (val === "Rejected") l.remark = p.remark;
+    $("x" + i).className = "extra"; $("x" + i).innerHTML = "";
+    $("ok" + i).classList.add("show");
+    var t = $("t" + i); if (t) { t.className = "tag done"; t.textContent = "Updated"; }
+    $("hs").textContent = HOLDER + " · " + LEADS.length + " lead" + (LEADS.length === 1 ? "" : "s") + (pending() ? " · " + pending() + " need a status" : "");
+  }).catch(function (e) {
+    if (btn) btn.disabled = false; if (sel) sel.disabled = false;
+    $("er" + i).textContent = e.message || "Could not save. Please try again.";
+  });
+}
+
+document.addEventListener("change", function (e) {
+  var s = e.target.closest("select[data-i]");
+  if (s) onPick(Number(s.getAttribute("data-i")), s.value);
+});
+document.addEventListener("click", function (e) {
+  var c = e.target.closest("[data-f]");
+  if (c) { FILTER = c.getAttribute("data-f"); draw(); return; }
+  var b = e.target.closest("[data-save]");
+  if (b) { var i = Number(b.getAttribute("data-save")); save(i, document.querySelector('select[data-i="' + i + '"]').value); }
+});
+load();
+</script>
+</body>
+</html>
