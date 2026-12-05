@@ -15,6 +15,8 @@ const CORE = [
   './portal-unified-application.html',
   './privacy-policy.html',
   './refund-policy.html',
+   './brochure.html',
+   './enquiry.html',
   './style.css',
    './dsa.html',
   './config.js',
