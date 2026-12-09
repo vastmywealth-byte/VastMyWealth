@@ -101,16 +101,23 @@
     <p class="small center mt12"><a href="apply.html" style="color:#D4A64A;text-decoration:none;font-weight:600;">Already applied? Track your application</a></p>
   </div>
   <div class="card">
-    <div class="field"><label for="a_pan">PAN number<span class="req">*</span></label>
-      <input type="text" id="a_pan" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="ABCDE1234F"></div>
-    <div class="field"><label for="a_loanType">Loan type<span class="req">*</span></label>
-      <select id="a_loanType"><option value="">Select</option>
-  <option value="PL">Personal Loan</option><option value="BL">Business Loan</option>
-  <option value="HL">Home Loan</option><option value="LAP">Loan Against Property</option>
-  <option value="VL">Vehicle Loan</option><option value="EL">Education Loan</option></select>
+    <div class="field"><label>What do you need?<span class="req">*</span></label>
+      <input type="hidden" id="a_loanType" value="">
+      <div class="loan-toggle" id="adTiles">
+        <button type="button" data-val="PL">💰 Personal Loan</button>
+        <button type="button" data-val="BL">💼 Business Loan</button>
+        <button type="button" data-val="SU">🚀 Startup Loan</button>
+        <button type="button" data-val="HL">🏠 Home Loan</button>
+        <button type="button" data-val="LAP">🏢 Loan Against Property</button>
+        <button type="button" data-val="WC">🏢 Working Capital<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to 150% of property value</small></button>
+        <button type="button" data-val="CC">💳 Credit Card</button>
+      </div>
     </div>
-    <div class="field"><label for="a_amount">Loan amount required (₹)<span class="req">*</span></label>
-      <input type="text" id="a_amount" inputmode="numeric"></div>
+    <div class="field" id="adAmountField"><label for="a_amount">Loan amount required (₹)<span class="req">*</span></label>
+      <input type="text" id="a_amount" inputmode="numeric">
+      <div class="hint" id="adHint" style="display:none;">Up to ₹2 lakh? You will see instant options on the next screen.</div></div>
+    <div class="field" id="adPanField"><label for="a_pan">PAN number<span class="req">*</span></label>
+      <input type="text" id="a_pan" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="ABCDE1234F"></div>
     <div id="adError" class="alert hidden"></div>
     <button class="btn btn-primary btn-block" id="adGoBtn">Check Eligibility</button>
     <p class="small muted center mt12">🔒 Your details are kept confidential.</p>
@@ -149,8 +156,9 @@
       <button type="button" data-val="BL">💼 Business Loan</button>
       <button type="button" data-val="HL">🏠 Home Loan</button>
       <button type="button" data-val="LAP">🏢 Loan Against Property</button>
-      <button type="button" data-val="VL">🚗 Vehicle Loan</button>
-      <button type="button" data-val="EL">🎓 Education Loan</button>
+      <button type="button" data-val="WC">🏢 Working Capital<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to 150% of property value</small></button>
+      <button type="button" data-val="IL">⚡ Instant Loan<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to ₹2 lakh</small></button>
+      <button type="button" data-val="CC">💳 Credit Card</button>
     </div>
     
     <div class="card">
@@ -341,6 +349,24 @@
   if (REF_LINK) localStorage.setItem('vmw_partner_ref', REF_LINK);
   var REF = REF_LINK || SAVED_REF;
 
+  // Ad source (Meta etc.): kept for the whole visit so instant.html / cards.html and the lead can carry it.
+  var ATTR = {};
+  try { ATTR = JSON.parse(sessionStorage.getItem('vmw_attr') || '{}') || {}; } catch (e) { ATTR = {}; }
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (params.get(k)) ATTR[k] = params.get(k); });
+  var CLICK_ID = params.get('fbclid') || params.get('gclid') || params.get('click_id') || '';
+  if (CLICK_ID) ATTR.click_id = CLICK_ID;
+  try { sessionStorage.setItem('vmw_attr', JSON.stringify(ATTR)); } catch (e) {}
+
+  // ?loan=PL|BL|HL|LAP|WC|IL|CC|SU  — lets an ad open straight on one product
+  var LOAN_PARAM = String(params.get('loan') || '').trim().toUpperCase();
+  var INSTANT_LIMIT = 200000;   // PL / BL up to this amount go to the instant page
+  function goExternal(page, seg) {
+    var q = [];
+    if (REF) q.push('ref=' + encodeURIComponent(REF));
+    if (seg) q.push('seg=' + seg);
+    location.href = page + (q.length ? '?' + q.join('&') : '');
+  }
+
   // Contact details come from the server (getRefContact). pname / pmob in old long links
   // are only a fallback until the lookup answers.
   var PNAME = (params.get('pname') || localStorage.getItem('vmw_partner_pname') || '').trim();
@@ -375,24 +401,11 @@
   // no backend lookup, so it is correct the moment the page opens.
   var FULL_MENU_REF = String((window.VMW_CONFIG || {}).FULL_MENU_REF || 'P220576').trim().toUpperCase();
   function applyLoanTypeMenu() {
-    var full = !REF || String(REF).trim().toUpperCase() === FULL_MENU_REF;
-    document.querySelectorAll('#loanToggle button[data-val="HL"], #loanToggle button[data-val="LAP"]').forEach(function (b) { b.style.display = full ? '' : 'none'; });
-    var sel = $('a_loanType');
-    if (sel) {
-      if (full) {
-        [['HL', 'Home Loan'], ['LAP', 'Loan Against Property']].forEach(function (p) {
-          if (!sel.querySelector('option[value="' + p[0] + '"]')) {
-            var o = document.createElement('option'); o.value = p[0]; o.textContent = p[1];
-            var before = sel.querySelector('option[value="VL"]');
-            if (before) sel.insertBefore(o, before); else sel.appendChild(o);
-          }
-        });
-      } else {
-        ['HL', 'LAP'].forEach(function (v) { var o = sel.querySelector('option[value="' + v + '"]'); if (o) o.remove(); });
-      }
-    }
+    // HL / LAP: direct customers and the house code only (an ad link with loan=HL|LAP|WC overrides). WC, Startup, Instant and Credit Card: everyone.
+    var full = !REF || String(REF).trim().toUpperCase() === FULL_MENU_REF || ['HL', 'LAP', 'WC'].indexOf(LOAN_PARAM) !== -1;
+    document.querySelectorAll('#loanToggle button[data-val="HL"], #loanToggle button[data-val="LAP"], #adTiles button[data-val="HL"], #adTiles button[data-val="LAP"]')
+      .forEach(function (b) { b.style.display = full ? '' : 'none'; });
   }
-
   if (REF) {
     VMW.get('getRefContact', { ref: REF }, { tries: 1 }).then(function (r) {
       if (!r || !r.success || !r.name) return;
@@ -426,7 +439,8 @@
   applyLoanTypeMenu();
 
   function setActiveLoanButton() {
-    document.querySelectorAll('#loanToggle button').forEach(function (b) { b.classList.toggle('active', b.dataset.val === S.loanType); });
+    var cur = S.variant ? 'WC' : S.loanType;
+    document.querySelectorAll('#loanToggle button').forEach(function (b) { b.classList.toggle('active', b.dataset.val === cur); });
   }
   function updateIncomeLabel() {
     $('incomeLabel').innerHTML = (S.employmentType === 'Self-Employed' ? 'Monthly business income / turnover (₹)' : 'Monthly net income (₹)') + '<span class="req">*</span>';
@@ -443,15 +457,26 @@
     updateIncomeLabel();
   }
   function setLoanType(v) {
+    S.variant = '';
+    if (v === 'WC') { v = 'LAP'; S.variant = 'Working Capital against property'; }   // Working Capital is handled as a LAP
     S.loanType = v;
     setActiveLoanButton();
     $('propertySection').classList.toggle('hidden', v !== 'LAP' && v !== 'HL');
     if (v === 'PL') setEmployment('Salaried', true);
     else if (v === 'BL') setEmployment('Self-Employed', true);
   }
+  function rememberContact() {   // so instant.html / cards.html open with the details already typed
+    try {
+      if (val('f_name')) localStorage.setItem('vmw_c_name', val('f_name'));
+      if (VMW.mobile10(val('f_mobile')).length === 10) localStorage.setItem('vmw_c_mobile', VMW.mobile10(val('f_mobile')));
+      if (val('f_email')) localStorage.setItem('vmw_c_email', val('f_email'));
+    } catch (e) {}
+  }
   document.querySelectorAll('#loanToggle button').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var v = btn.dataset.val;
+      if (v === 'IL') { rememberContact(); goExternal('instant.html', ''); return; }
+      if (v === 'CC') { rememberContact(); goExternal('cards.html', ''); return; }
       if (v === 'VL' || v === 'EL') {
         var q = '?product=' + v + (REF ? '&ref=' + encodeURIComponent(REF) : '');
         var m = VMW.mobile10(val('f_mobile')); if (m.length === 10) q += '&mobile=' + m;
@@ -587,7 +612,7 @@ $('bounceAdvice').addEventListener('click', function (e) {
       udyam: SE ? val('f_udyam') : '', bankAccountType: SE ? val('f_bankAccountType') : '',
       propertyAddress: secured ? val('f_propertyAddress') : '', propertyPincode: secured ? VMW.digits(val('f_propertyPincode')) : '',
       marketValue: secured ? num('f_marketValue') : '', bounceCleared: S.bounceCleared || '',
-      consentGiven: true, partnerCode: REF, pan: S.pan || ''
+      consentGiven: true, partnerCode: REF, pan: S.pan || '', variant: S.variant || '', attr: ATTR
     };
   }
 
@@ -599,6 +624,11 @@ $('bounceAdvice').addEventListener('click', function (e) {
   $('submitBtn').addEventListener('click', function () {
     VMW.hideMsg($('formError'));
     $('dupNotice').classList.add('hidden');
+    // Personal / Business loans up to Rs 2 lakh go to the instant page (right track from the start)
+    var amtNow = parseFloat(num('f_loanAmount'));
+    if ((S.loanType === 'PL' || S.loanType === 'BL') && amtNow > 0 && amtNow <= INSTANT_LIMIT) {
+      rememberContact(); goExternal('instant.html', S.loanType); return;
+    }
     var profile = validateAndBuild();
     if (!profile) return;
     show(['loadingState']);
@@ -918,11 +948,13 @@ function showQuick() {
     var q = JSON.parse(sessionStorage.getItem('vmw_quick') || 'null');
     if (q) { $('a_loanType').value = q.lt || ''; $('a_amount').value = q.amt || ''; $('a_amount').dispatchEvent(new Event('input')); }
   } catch (e) {}
+  if (LOAN_PARAM && ['PL', 'BL', 'HL', 'LAP', 'WC', 'SU', 'CC'].indexOf(LOAN_PARAM) !== -1) $('a_loanType').value = LOAN_PARAM;
+  updateQuickRoute();
   goStep('ad', false);
 }
 
 function renderQuickLenders(list, lt) {
-  $('adResHeading').textContent = 'Top lenders for ' + VMW.productLabel(lt);
+  $('adResHeading').textContent = 'Top lenders for ' + (lt === 'WC' ? 'Working Capital' : VMW.productLabel(lt));
   $('adLenderCards').innerHTML = (list && list.length) ? list.map(function (l) {
     return '<div class="lender-card"><div class="lender-rank">🏦</div><div class="lender-info"><div class="lender-name">' + esc(l.name) + '</div>' +
       (l.rateBand ? '<div class="lender-rate">' + esc(l.rateBand) + '</div>' : '') + '</div></div>';
@@ -930,17 +962,41 @@ function renderQuickLenders(list, lt) {
   goStep('adres', true);
 }
 
+// Which way does this choice go?  'cc' = cards page, 'inst' = instant page, 'normal' = the usual process
+function quickRoute() {
+  var lt = $('a_loanType').value, amt = parseFloat(num('a_amount'));
+  if (lt === 'CC') return 'cc';
+  if (lt === 'SU') return 'inst';
+  if ((lt === 'PL' || lt === 'BL') && amt > 0 && amt <= INSTANT_LIMIT) return 'inst';
+  return 'normal';
+}
+function updateQuickRoute() {
+  var lt = $('a_loanType').value, r = quickRoute();
+  document.querySelectorAll('#adTiles button').forEach(function (b) { b.classList.toggle('active', b.dataset.val === lt); });
+  $('adAmountField').style.display = (lt === 'CC' || lt === 'SU') ? 'none' : '';
+  $('adPanField').style.display = (!lt || r !== 'normal') ? 'none' : '';
+  $('adHint').style.display = (lt === 'PL' || lt === 'BL') && r === 'normal' ? '' : 'none';
+  $('adGoBtn').textContent = r === 'cc' ? 'See banks and cards →' : r === 'inst' ? 'Continue →' : 'Check Eligibility';
+}
+document.querySelectorAll('#adTiles button').forEach(function (b) {
+  b.addEventListener('click', function () { $('a_loanType').value = b.dataset.val; updateQuickRoute(); });
+});
+$('a_amount').addEventListener('input', updateQuickRoute);
+
 $('adGoBtn').addEventListener('click', function () {
   var err = $('adError'); VMW.hideMsg(err);
-  var pan = val('a_pan').toUpperCase(), lt = val('a_loanType'), amt = num('a_amount');
-  if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) { VMW.showMsg(err, 'Please enter a valid PAN, like ABCDE1234F.', 'error'); return; }
-  if (!lt) { VMW.showMsg(err, 'Please choose a loan type.', 'error'); return; }
+  var pan = val('a_pan').toUpperCase(), lt = val('a_loanType'), amt = num('a_amount'), route = quickRoute();
+  if (!lt) { VMW.showMsg(err, 'Please choose what you need.', 'error'); return; }
+  if (route === 'cc') { goExternal('cards.html', ''); return; }
+  if (route === 'inst') { goExternal('instant.html', lt === 'SU' ? 'SU' : lt); return; }
   if (!(parseFloat(amt) > 0)) { VMW.showMsg(err, 'Please enter the loan amount.', 'error'); return; }
+  if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) { VMW.showMsg(err, 'Please enter a valid PAN, like ABCDE1234F.', 'error'); return; }
   S.pan = pan; S.quickLoan = lt; S.quickAmount = amt;
   try { sessionStorage.setItem('vmw_quick', JSON.stringify({ lt: lt, amt: amt })); } catch (e) {}
   $('loadingText').textContent = 'Finding lenders…';
   show(['loadingState']);
-  VMW.get('getSampleLenders', { product: lt }, { tries: 2 })
+  var prod = lt === 'WC' ? 'LAP' : lt;
+  VMW.get('getSampleLenders', { product: prod }, { tries: 2 })
     .then(function (d) { renderQuickLenders(d && d.success ? d.lenders : [], lt); })
     .catch(function () { renderQuickLenders([], lt); });
 });
@@ -1015,9 +1071,12 @@ $('adProceed').addEventListener('click', function () {
   /* ---------- start ---------- */
   (function boot() {
     var leadId = params.get('leadId'), product = params.get('product'), mobile = VMW.mobile10(params.get('mobile'));
+    // an ad can open straight on the instant or card page: apply.html?loan=IL | CC | SU
+    if (!leadId && LOAN_PARAM === 'CC') { goExternal('cards.html', ''); return; }
+    if (!leadId && (LOAN_PARAM === 'IL' || LOAN_PARAM === 'SU')) { goExternal('instant.html', LOAN_PARAM === 'SU' ? 'SU' : (params.get('seg') || '')); return; }
     if (leadId) { resume(leadId, product); }
     else if (mobile.length === 10) { $('trackMobile').value = mobile; $('f_mobile').value = mobile; runTrack(mobile, true); }
-    else if (params.get('flow') === 'quick' || params.get('ref')) { showQuick(); }
+    else if (params.get('flow') === 'quick' || params.get('ref') || LOAN_PARAM) { showQuick(); }
 else { showForm(); }
     setLoanType('PL');
     setTimeout(function () { VMW.showAnnouncement('Customer'); }, 1500);
