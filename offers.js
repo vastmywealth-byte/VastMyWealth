@@ -1,0 +1,148 @@
+/* offers.js — shared by instant.html (Instant Loans) and cards.html (Credit Cards)
+   Needs: config.js, common.js, style.css.  The page sets  <body data-product="IL"> or "CC". */
+(function () {
+  'use strict';
+  var $ = VMW.$, esc = VMW.esc;
+  var PRODUCT = document.body.getAttribute('data-product') === 'CC' ? 'CC' : 'IL';
+  var params = new URLSearchParams(location.search);
+  var SEGS = { PL: 'Personal loan', BL: 'Business loan', SU: 'Startup loan' };
+  var S = { seg: 'PL', leadId: '', offers: [] };
+
+  function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  /* ----- partner (ref) : link wins over the one saved earlier ----- */
+  var REF_LINK = (params.get('ref') || '').trim();
+  if (REF_LINK && REF_LINK !== lsGet('vmw_partner_ref')) { lsSet('vmw_partner_pname', ''); lsSet('vmw_partner_pmob', ''); }
+  if (REF_LINK) lsSet('vmw_partner_ref', REF_LINK);
+  var REF = REF_LINK || lsGet('vmw_partner_ref');
+  var PNAME = lsGet('vmw_partner_pname'), PMOB = lsGet('vmw_partner_pmob');
+
+  function renderAdvisor() {
+    var box = $('advisorBar');
+    if (!box || !(PNAME || PMOB)) return;
+    var mob = String(PMOB).replace(/\D/g, '').slice(-10);
+    box.innerHTML = '<span class="adv-l">Your advisor</span> <b>' + esc(PNAME || 'Vast My Wealth') + '</b>' +
+      (mob.length === 10 ? ' · <a href="tel:+91' + mob + '">+91 ' + mob.slice(0, 5) + ' ' + mob.slice(5) + '</a>' : '');
+    box.classList.remove('hidden');
+  }
+  renderAdvisor();
+  if (REF) {
+    VMW.get('getRefContact', { ref: REF }, { tries: 1 }).then(function (r) {
+      if (!r || !r.success || !r.name) return;
+      PNAME = r.name; PMOB = r.mobile || PMOB; lsSet('vmw_partner_pname', PNAME); lsSet('vmw_partner_pmob', PMOB); renderAdvisor();
+    }).catch(function () {});
+  }
+
+  /* ----- ad source (kept for the whole visit, so it survives apply.html -> here) ----- */
+  var ATTR = {};
+  try { ATTR = JSON.parse(ssGet('vmw_attr') || '{}') || {}; } catch (e) { ATTR = {}; }
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (params.get(k)) ATTR[k] = params.get(k); });
+  var click = params.get('fbclid') || params.get('gclid') || params.get('click_id') || '';
+  if (click) ATTR.click_id = click;
+  ssSet('vmw_attr', JSON.stringify(ATTR));
+
+  /* ----- segment (Instant Loans only) ----- */
+  var qseg = (params.get('seg') || params.get('loan') || '').toUpperCase();
+  if (SEGS[qseg]) S.seg = qseg;
+  function paintSeg() {
+    var wrap = $('segRow'); if (!wrap) return;
+    wrap.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.seg === S.seg); });
+  }
+  if ($('segRow')) {
+    $('segRow').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-seg]'); if (!b) return;
+      S.seg = b.dataset.seg; paintSeg();
+    });
+    paintSeg();
+    if (SEGS[qseg] && params.get('seg')) $('segField').classList.add('hidden');   // the link already chose it
+  }
+
+  /* ----- form ----- */
+  $('f_name').value = lsGet('vmw_c_name'); $('f_mobile').value = lsGet('vmw_c_mobile'); $('f_email').value = lsGet('vmw_c_email');
+  VMW.wireDigits($('f_mobile'), 10);
+
+  function bad(id, msg) { var f = $(id).closest('.field'); f.classList.add('invalid'); var e = f.querySelector('.err'); if (e) e.textContent = msg; return false; }
+  function clearErr() { document.querySelectorAll('.field.invalid').forEach(function (f) { f.classList.remove('invalid'); }); }
+
+  $('goBtn').addEventListener('click', function () {
+    clearErr();
+    var name = $('f_name').value.trim().replace(/\s+/g, ' '), mobile = VMW.mobile10($('f_mobile').value), email = $('f_email').value.trim();
+    var ok = true;
+    if (name.length < 2) ok = bad('f_name', 'Please enter your name.');
+    if (!/^[6-9]\d{9}$/.test(mobile)) ok = bad('f_mobile', 'Please enter a valid 10-digit mobile number.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) ok = bad('f_email', 'Please enter a valid email address.');
+    if (!$('f_consent').checked) { ok = false; $('consentErr').style.display = 'block'; } else $('consentErr').style.display = 'none';
+    if (!ok) return;
+    var btn = $('goBtn'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Please wait…'; VMW.hideMsg($('formMsg'));
+    VMW.post({ action: 'instantStart', product: PRODUCT, segment: S.seg, name: name, mobile: mobile, email: email,
+      partnerCode: REF, consent: true, attr: ATTR }, { timeout: 60000 }).then(function (r) {
+      btn.disabled = false; btn.textContent = label;
+      if (!r || !r.success) { VMW.showMsg($('formMsg'), (r && r.error) || 'Something went wrong. Please try again.', 'error'); return; }
+      lsSet('vmw_c_name', name); lsSet('vmw_c_mobile', mobile); lsSet('vmw_c_email', email);
+      S.leadId = r.leadId; S.offers = r.offers || [];
+      showOffers(name);
+    }).catch(function (err) { btn.disabled = false; btn.textContent = label; VMW.showMsg($('formMsg'), VMW.errMsg(err), 'error'); });
+  });
+
+  /* ----- offers ----- */
+  function logo(o, cls) {
+    return o.logo ? '<img class="' + cls + '" src="' + esc(o.logo) + '" alt="' + esc(o.lender) + '" onerror="this.style.display=\'none\'">' : '';
+  }
+  function showOffers(name) {
+    $('formWrap').classList.add('hidden'); $('offersWrap').classList.remove('hidden'); window.scrollTo(0, 0);
+    $('hi').textContent = 'Thank you, ' + name.split(' ')[0] + '!';
+    if (PRODUCT === 'IL') paintLenders(); else paintBanks();
+  }
+  function empty() {
+    return '<div class="card"><div class="card-title">Offers are being updated</div><p class="card-sub">Our team will contact you shortly with the best option. You can also call us on +91 95945 92020.</p></div>';
+  }
+  function paintLenders() {
+    var box = $('offerList');
+    if (!S.offers.length) { box.innerHTML = empty(); return; }
+    box.innerHTML = S.offers.map(function (o, i) {
+      return '<div class="offer"><div class="offer-top">' + (logo(o, 'offer-logo') || '<div class="offer-name">' + esc(o.lender) + '</div>') + '</div>' +
+        (o.logo ? '<div class="offer-name">' + esc(o.lender) + '</div>' : '') +
+        (o.note ? '<div class="offer-note">' + esc(o.note) + '</div>' : '') + (o.rate ? '<div class="offer-rate">' + esc(o.rate) + '</div>' : '') +
+        '<button class="btn btn-primary btn-block" data-i="' + i + '">Apply now →</button></div>';
+    }).join('');
+    box.querySelectorAll('button[data-i]').forEach(function (b) {
+      b.addEventListener('click', function () { var o = S.offers[+b.dataset.i]; go(o.link, o.lender, ''); });
+    });
+  }
+  function paintBanks() {
+    var box = $('offerList');
+    if (!S.offers.length) { box.innerHTML = empty(); return; }
+    box.innerHTML = '<div class="bank-grid">' + S.offers.map(function (b, i) {
+      return '<button class="bank" data-b="' + i + '">' + (logo(b, 'bank-logo') || '') + '<span class="bank-name">' + esc(b.lender) + '</span><span class="bank-count">' + b.cards.length + (b.cards.length === 1 ? ' card' : ' cards') + '</span></button>';
+    }).join('') + '</div>';
+    box.querySelectorAll('button[data-b]').forEach(function (b) {
+      b.addEventListener('click', function () { openBank(S.offers[+b.dataset.b]); });
+    });
+    if (S.offers.length === 1) openBank(S.offers[0]);
+  }
+  function openBank(bank) {
+    $('offerList').classList.add('hidden'); $('cardsWrap').classList.remove('hidden'); window.scrollTo(0, 0);
+    $('bankTitle').textContent = bank.lender;
+    $('cardList').innerHTML = bank.cards.map(function (c, i) {
+      return '<div class="offer">' + (c.image ? '<img class="card-img" src="' + esc(c.image) + '" alt="' + esc(c.card) + '" onerror="this.style.display=\'none\'">' : '') +
+        '<div class="offer-name">' + esc(c.card) + '</div>' + (c.note ? '<div class="offer-note">' + esc(c.note) + '</div>' : '') +
+        '<button class="btn btn-primary btn-block" data-c="' + i + '">Apply now →</button></div>';
+    }).join('');
+    $('cardList').querySelectorAll('button[data-c]').forEach(function (b) {
+      b.addEventListener('click', function () { var c = bank.cards[+b.dataset.c]; go(c.link, bank.lender, c.card); });
+    });
+  }
+  if ($('backBanks')) $('backBanks').addEventListener('click', function () {
+    $('cardsWrap').classList.add('hidden'); $('offerList').classList.remove('hidden'); window.scrollTo(0, 0);
+  });
+
+  /* The link opens first (so phones do not block the popup), then the tap is logged. */
+  function go(link, lender, card) {
+    try { VMW.post({ action: 'instantClick', leadId: S.leadId, lender: lender, card: card }, { timeout: 15000 }).catch(function () {}); } catch (e) {}
+    var w = window.open(link, '_blank', 'noopener');
+    if (!w) location.href = link;
+  }
+})();
