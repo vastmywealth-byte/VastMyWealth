@@ -6,7 +6,7 @@
   var PRODUCT = document.body.getAttribute('data-product') === 'CC' ? 'CC' : 'IL';
   var params = new URLSearchParams(location.search);
   var SEGS = { PL: 'Personal loan', BL: 'Business loan', SU: 'Startup loan' };
-  var S = { seg: 'PL', leadId: '', offers: [] };
+  var S = { seg: 'PL', leadId: '', offers: [], pre: {}, startP: null, mobile: '', retry: null };
 
   function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -60,6 +60,17 @@
     if (SEGS[qseg] && params.get('seg')) $('segField').classList.add('hidden');   // the link already chose it
   }
 
+  /* ----- lender list is fetched while the customer types, so it can be shown the moment they tap the button ----- */
+  function preKey() { return PRODUCT === 'IL' ? S.seg : 'CC'; }
+  function prefetch() {
+    var k = preKey(); if (S.pre[k]) return;
+    VMW.get('instantOffers', { product: PRODUCT, seg: PRODUCT === 'IL' ? S.seg : '' }, { tries: 2 }).then(function (r) {
+      if (r && r.success && r.offers) S.pre[k] = r.offers;
+    }).catch(function () {});
+  }
+  prefetch();
+  if ($('segRow')) $('segRow').addEventListener('click', prefetch);
+
   /* ----- form ----- */
   $('f_name').value = lsGet('vmw_c_name'); $('f_mobile').value = lsGet('vmw_c_mobile'); $('f_email').value = lsGet('vmw_c_email');
   VMW.wireDigits($('f_mobile'), 10);
@@ -76,20 +87,35 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) ok = bad('f_email', 'Please enter a valid email address.');
     if (!$('f_consent').checked) { ok = false; $('consentErr').style.display = 'block'; } else $('consentErr').style.display = 'none';
     if (!ok) return;
-    var btn = $('goBtn'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Please wait…'; VMW.hideMsg($('formMsg'));
-    VMW.post({ action: 'instantStart', product: PRODUCT, segment: S.seg, name: name, mobile: mobile, email: email,
-      partnerCode: REF, consent: true, attr: ATTR }, { timeout: 60000 }).then(function (r) {
-      btn.disabled = false; btn.textContent = label;
-      if (!r || !r.success) { VMW.showMsg($('formMsg'), (r && r.error) || 'Something went wrong. Please try again.', 'error'); return; }
-      lsSet('vmw_c_name', name); lsSet('vmw_c_mobile', mobile); lsSet('vmw_c_email', email);
-      S.leadId = r.leadId; S.offers = r.offers || [];
-      showOffers(name);
-    }).catch(function (err) { btn.disabled = false; btn.textContent = label; VMW.showMsg($('formMsg'), VMW.errMsg(err), 'error'); });
+    var btn = $('goBtn'), label = btn.textContent; VMW.hideMsg($('formMsg'));
+    var payload = { action: 'instantStart', product: PRODUCT, segment: S.seg, name: name, mobile: mobile, email: email,
+      partnerCode: REF, consent: true, attr: ATTR };
+    function startLead() {
+      return VMW.post(payload, { timeout: 60000 }).then(function (r) {
+        if (r && r.success) { S.leadId = r.leadId; return r; }
+        throw new Error((r && r.error) || 'Something went wrong. Please try again.');
+      });
+    }
+    lsSet('vmw_c_name', name); lsSet('vmw_c_mobile', mobile); lsSet('vmw_c_email', email);
+    S.mobile = mobile; S.leadId = ''; S.retry = startLead;
+    var pre = S.pre[preKey()];
+    if (pre) {   // lenders already loaded: show them now, save the lead in the background
+      S.offers = pre; S.startP = startLead().catch(function () { return null; });
+      showOffers(name); return;
+    }
+    btn.disabled = true; btn.textContent = 'Please wait…';
+    S.startP = startLead();
+    S.startP.then(function (r) {
+      btn.disabled = false; btn.textContent = label; S.offers = r.offers || []; showOffers(name);
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = label; S.startP = null;
+      VMW.showMsg($('formMsg'), (err && err.message) || VMW.errMsg(err), 'error');
+    });
   });
 
   /* ----- offers ----- */
   function logo(o, cls) {
-    return o.logo ? '<img class="' + cls + '" src="' + esc(o.logo) + '" alt="' + esc(o.lender) + '" onerror="this.style.display=\'none\'">' : '';
+    return o.logo ? '<img class="' + cls + '" referrerpolicy="no-referrer" src="' + esc(o.logo) + '" alt="' + esc(o.lender) + '" onerror="this.style.display=\'none\'">' : '';
   }
   function showOffers(name) {
     $('formWrap').classList.add('hidden'); $('offersWrap').classList.remove('hidden'); window.scrollTo(0, 0);
@@ -127,7 +153,7 @@
     $('offerList').classList.add('hidden'); $('cardsWrap').classList.remove('hidden'); window.scrollTo(0, 0);
     $('bankTitle').textContent = bank.lender;
     $('cardList').innerHTML = bank.cards.map(function (c, i) {
-      return '<div class="offer">' + (c.image ? '<img class="card-img" src="' + esc(c.image) + '" alt="' + esc(c.card) + '" onerror="this.style.display=\'none\'">' : '') +
+      return '<div class="offer">' + (c.image ? '<img class="card-img" referrerpolicy="no-referrer" src="' + esc(c.image) + '" alt="' + esc(c.card) + '" onerror="this.style.display=\'none\'">' : '') +
         '<div class="offer-name">' + esc(c.card) + '</div>' + (c.note ? '<div class="offer-note">' + esc(c.note) + '</div>' : '') +
         '<button class="btn btn-primary btn-block" data-c="' + i + '">Apply now →</button></div>';
     }).join('');
@@ -141,8 +167,14 @@
 
   /* The link opens first (so phones do not block the popup), then the tap is logged. */
   function go(link, lender, card) {
-    try { VMW.post({ action: 'instantClick', leadId: S.leadId, lender: lender, card: card }, { timeout: 15000 }).catch(function () {}); } catch (e) {}
-    var w = window.open(link, '_blank', 'noopener');
+    var w = window.open(link, '_blank', 'noopener');          // open first: the customer never waits for the log
     if (!w) location.href = link;
+    try {
+      (S.startP || Promise.resolve()).then(function () {
+        if (!S.leadId && S.retry) return S.retry().catch(function () {});   // the first save failed: try once more
+      }).then(function () {
+        return VMW.post({ action: 'instantClick', leadId: S.leadId, mobile: S.mobile, product: PRODUCT, lender: lender, card: card }, { timeout: 15000 });
+      }).catch(function () {});
+    } catch (e) {}
   }
 })();
