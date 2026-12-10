@@ -31,6 +31,15 @@
   .bank-name{font-weight:700;font-size:15px;text-align:center}
   .bank-count{font-size:12px;color:var(--gold-light)}
   .sec-title{font:700 20px Poppins,sans-serif;color:#fff;margin:0 0 12px}
+  /* credit-card section: white tiles, so logos and card pictures (white backgrounds) sit cleanly */
+  body[data-product="CC"] .bank, body[data-product="CC"] .offer{background:#fff;border-color:#E2E6EE;color:#0B1A38}
+  body[data-product="CC"] .bank-name, body[data-product="CC"] .offer-name{color:#0B1A38}
+  body[data-product="CC"] .offer-note{color:#4A5568}
+  body[data-product="CC"] .bank-count{color:#8A6A1F}
+  .bank-logo{max-height:46px;max-width:130px;background:transparent!important;padding:0!important}
+  .title-logo{max-height:44px;max-width:170px;object-fit:contain;background:#fff;padding:6px 10px;border-radius:8px}
+  .cimg{position:relative;width:200px;height:126px;margin:0 auto 12px;background:#fff;border-radius:10px;overflow:hidden}
+  .cimg img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}
   .hidden{display:none!important}
 </style>
 </head>
