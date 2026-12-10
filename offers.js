@@ -7,6 +7,8 @@
   var params = new URLSearchParams(location.search);
   var SEGS = { PL: 'Personal loan', BL: 'Business loan', SU: 'Startup loan' };
   var S = { seg: 'PL', leadId: '', offers: [], pre: {}, startP: null, mobile: '', retry: null };
+  var LENDER = (params.get('lender') || '').trim();   // Loan Mela: go to one lender only (instant loans)
+  var BANK = (params.get('bank') || '').trim();       // Loan Mela: open one bank's cards (credit cards)
 
   function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -62,10 +64,32 @@
 
   /* ----- lender list is fetched while the customer types, so it can be shown the moment they tap the button ----- */
   function preKey() { return PRODUCT === 'IL' ? S.seg : 'CC'; }
+  function cacheKey(k) { return 'vmw_inst_cache_' + PRODUCT + '_' + k + '_' + LENDER; }
+  function lsJson(k) { try { return JSON.parse(lsGet(k) || 'null'); } catch (e) { return null; } }
+  var SEG_LIST = ['PL', 'BL', 'SU'];
+  // Loan Mela, one lender: show only the loan types that lender offers
+  function applyLenderSegs(rows) {
+    var have = SEG_LIST.filter(function (g) { return rows.some(function (o) { return o.seg === g; }); });
+    if (!have.length || !$('segRow')) return;
+    SEG_LIST.forEach(function (g) { S.pre[g] = rows.filter(function (o) { return o.seg === g; }); });
+    $('segRow').querySelectorAll('button').forEach(function (b) { b.style.display = have.indexOf(b.dataset.seg) === -1 ? 'none' : ''; });
+    if (have.indexOf(S.seg) === -1) S.seg = have[0];
+    paintSeg();
+    if (have.length === 1) $('segField').classList.add('hidden');
+  }
   function prefetch() {
-    var k = preKey(); if (S.pre[k]) return;
-    VMW.get('instantOffers', { product: PRODUCT, seg: PRODUCT === 'IL' ? S.seg : '' }, { tries: 2 }).then(function (r) {
-      if (r && r.success && r.offers) S.pre[k] = r.offers;
+    var key = PRODUCT === 'IL' && LENDER ? 'ALL' : preKey();
+    if (S.pre[preKey()]) return;
+    // the last list seen on this phone is shown at once; a fresh one replaces it a moment later
+    var saved = lsJson(cacheKey(key));
+    function take(rows) {
+      if (PRODUCT === 'IL' && LENDER) applyLenderSegs(rows); else S.pre[key] = rows;
+    }
+    if (saved && saved.length) take(saved);
+    var q = { product: PRODUCT, seg: PRODUCT === 'IL' ? (LENDER ? 'ALL' : S.seg) : '' };
+    if (PRODUCT === 'IL' && LENDER) q.lender = LENDER;
+    VMW.get('instantOffers', q, { tries: 2 }).then(function (r) {
+      if (r && r.success && r.offers) { take(r.offers); if (r.offers.length) lsSet(cacheKey(key), JSON.stringify(r.offers)); }
     }).catch(function () {});
   }
   prefetch();
@@ -90,6 +114,7 @@
     var btn = $('goBtn'), label = btn.textContent; VMW.hideMsg($('formMsg'));
     var payload = { action: 'instantStart', product: PRODUCT, segment: S.seg, name: name, mobile: mobile, email: email,
       partnerCode: REF, consent: true, attr: ATTR };
+    if (LENDER && PRODUCT === 'IL') payload.lender = LENDER;
     function startLead() {
       return VMW.post(payload, { timeout: 60000 }).then(function (r) {
         if (r && r.success) { S.leadId = r.leadId; return r; }
@@ -145,6 +170,7 @@
     if (!S.offers.length) { box.innerHTML = empty(); return; }
     box.innerHTML = S.offers.map(function (o, i) {
       return '<div class="offer"><div class="offer-top">' + (logo(o, 'offer-logo') || '<div class="offer-name">' + esc(o.lender) + '</div>') + '</div>' +
+        (LENDER && o.seg && SEGS[o.seg] ? '<div class="offer-rate">' + esc(SEGS[o.seg]) + '</div>' : '') +
         (txt(o.note) ? '<div class="offer-note">' + esc(txt(o.note)) + '</div>' : '') + (txt(o.rate) ? '<div class="offer-rate">' + esc(txt(o.rate)) + '</div>' : '') +
         '<button class="btn btn-primary btn-block" data-i="' + i + '">Apply now →</button></div>';
     }).join('');
@@ -161,7 +187,13 @@
     box.querySelectorAll('button[data-b]').forEach(function (b) {
       b.addEventListener('click', function () { openBank(S.offers[+b.dataset.b]); });
     });
-    if (S.offers.length === 1) openBank(S.offers[0]);
+    var only = S.offers.length === 1 ? S.offers[0] : null;
+    if (BANK) {
+      var want = BANK.toLowerCase();
+      var hit = S.offers.filter(function (x) { return String(x.lender).trim().toLowerCase() === want; })[0];
+      if (hit) { only = hit; if ($('backBanks')) $('backBanks').classList.add('hidden'); }
+    }
+    if (only) openBank(only);
   }
   function openBank(bank) {
     $('offerList').classList.add('hidden'); $('cardsWrap').classList.remove('hidden'); window.scrollTo(0, 0);
