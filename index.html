@@ -111,5 +111,16 @@
     <span>24×7 Loan Support</span>
   </a>
 </div>
+
+<!-- Loan Mela floating widget (bottom-left; the chat widget stays bottom-right) -->
+<style>
+  #vmw-mela{position:fixed;left:16px;bottom:20px;z-index:999998;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;text-decoration:none;font:800 15px/1 Poppins,Inter,system-ui,sans-serif;color:#fff;letter-spacing:.2px;background:linear-gradient(135deg,#FF3D77,#FF8A00);box-shadow:0 6px 20px rgba(255,61,119,.55);animation:vmwMela 1.8s ease-in-out infinite}
+  #vmw-mela small{display:block;font:600 10px/1 Inter,system-ui,sans-serif;opacity:.95;margin-top:3px}
+  #vmw-mela .t{display:flex;flex-direction:column}
+  @keyframes vmwMela{0%,100%{transform:scale(1);box-shadow:0 6px 20px rgba(255,61,119,.55)}50%{transform:scale(1.07);box-shadow:0 8px 28px rgba(255,138,0,.75)}}
+  @media (prefers-reduced-motion:reduce){#vmw-mela{animation:none}}
+</style>
+<a id="vmw-mela" href="https://app.vastmywealth.com/loans/" aria-label="Loan Mela"><span style="font-size:20px">🎉</span><span class="t">Loan Mela<small>Loan for All</small></span></a>
+<script>(function(){try{var s=location.search;if(s){var a=document.getElementById('vmw-mela');a.href=a.href+s;}}catch(e){}})();</script>
 </body>
 </html>
