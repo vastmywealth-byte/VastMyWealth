@@ -42,7 +42,7 @@
   .langs button[data-l=kn]{font-family:'Noto Sans Kannada',sans-serif}
 
   /* partner strip */
-  .pstrip{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:#fff;color:#0B1A38}
+  .pstrip{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;padding:10px 12px;border-radius:14px;background:#fff;color:#0B1A38}
   .pstrip img{height:34px;max-width:140px;object-fit:contain}
   .pstrip .mid{font-size:11.5px;font-weight:600;color:#5B6679;text-align:center;line-height:1.25}
   .pstrip .um{display:flex;align-items:center;gap:6px}
@@ -66,7 +66,7 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .tile{display:flex;align-items:center;justify-content:center;min-height:84px;padding:10px;border-radius:14px;background:#fff;border:1px solid #E2E6EE;color:#0B1A38;text-decoration:none;font-weight:700;font-size:15px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .12s}
   .tile:active{transform:scale(.97)}
-  .tile img{max-height:52px;max-width:100%;object-fit:contain;display:block}
+  .tile img{height:auto;width:auto;max-height:52px;max-width:100%;min-width:40px;object-fit:contain;display:block}
   .skel{min-height:84px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.18),rgba(255,255,255,.08));background-size:200% 100%;animation:sk 1.2s infinite}
   @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
   .none{grid-column:1/-1;text-align:center;font-size:14px;color:var(--muted);padding:10px}
@@ -101,15 +101,6 @@
     <button type="button" data-l="te">తెలుగు</button>
     <button type="button" data-l="ta">தமிழ்</button>
     <button type="button" data-l="kn">ಕನ್ನಡ</button>
-  </div>
-
-  <div class="pstrip">
-    <img src="1000550390.png" alt="Vast My Wealth Digital" onerror="this.outerHTML='<span class=umtxt>Vast My Wealth Digital</span>'">
-    <span class="mid" data-k="partner">in partnership with</span>
-    <span class="um">
-      <img src="urbanmoney-logo.png" alt="Urban Money" onerror="this.outerHTML='<span class=umtxt>Urban Money</span>'">
-      <b data-k="offers">Offers</b>
-    </span>
   </div>
 
   <section class="hero">
@@ -180,6 +171,15 @@
     <p data-k="foot2">By continuing you agree to share your details with Vast Wealth Advisors Pvt Ltd and its partner lenders (including Urban Money) so that your enquiry can be processed and you can be contacted, and you accept the Terms and Privacy Policy.</p>
     <p><a href="terms.html" data-k="terms">Terms</a>·<a href="privacy-policy.html" data-k="privacy">Privacy Policy</a></p>
     <p>© Vast Wealth Advisors Pvt Ltd</p>
+  <div class="pstrip">
+    <img src="1000550390.png" alt="Vast My Wealth Digital" onerror="this.outerHTML='<span class=umtxt>Vast My Wealth Digital</span>'">
+    <span class="mid" data-k="partner">in partnership with</span>
+    <span class="um">
+      <img src="urbanmoney-logo.png" alt="Urban Money" onerror="this.outerHTML='<span class=umtxt>Urban Money</span>'">
+      <b data-k="offers">Offers</b>
+    </span>
+  </div>
+
   </footer>
 </div>
 
@@ -334,7 +334,7 @@
     function asText() { a.textContent = name; }
     if (logo) {
       var im = document.createElement('img');
-      im.alt = ''; im.decoding = 'async'; if (!eager) im.loading = 'lazy';
+      im.alt = ''; im.decoding = 'async';
       im.referrerPolicy = 'no-referrer';
       im.onerror = function () { a.innerHTML = ''; asText(); };
       im.src = logo;
@@ -350,11 +350,8 @@
       seen[k] = 1;
       g.appendChild(mk(o, n < eagerCount)); n++;
     });
-    if (!n) {
-      var d = document.createElement('div'); d.className = 'none';
-      d.innerHTML = '📞 <a href="tel:+919594592020">+91 95945 92020</a>';
-      g.appendChild(d);
-    }
+    if (!n) { var sec = g.closest('section'); if (sec) sec.style.display = 'none'; }
+    else { var s2 = g.closest('section'); if (s2) s2.style.display = ''; }
     return n;
   }
   function paintIL(rows) { return paint('ilGrid', rows, function (o, eager) { return tile(o.lender, o.logo, 'instant.html' + qs({ lender: o.lender }), eager); }, 6); }
@@ -364,12 +361,19 @@
     var saved = null;
     try { saved = JSON.parse(lsGet(key) || 'null'); } catch (e) {}
     var had = saved && saved.length ? painter(saved) : 0;     // last list seen on this phone appears at once
+    function ask(bust) {
+      var q = { product: product, seg: seg }; if (bust) q.nc = '1';
+      return VMW.get('instantOffers', q, { tries: 2 }).then(function (r) { return r && r.success && r.offers ? r.offers : []; }, function () { return []; });
+    }
     function go() {
       if (!window.VMW || !VMW.get) { setTimeout(go, 60); return; }
-      VMW.get('instantOffers', { product: product, seg: seg }, { tries: 2 }).then(function (r) {
-        if (r && r.success && r.offers && r.offers.length) { painter(r.offers); lsSet(key, JSON.stringify(r.offers.map(function (o) { return { lender: o.lender, logo: o.logo }; }))); }
+      ask(false).then(function (rows) {
+        if (rows.length) return rows;
+        return ask(true);                 // an empty answer may be an old cached one: ask once more, past the cache
+      }).then(function (rows) {
+        if (rows.length) { painter(rows); lsSet(key, JSON.stringify(rows.map(function (o) { return { lender: o.lender, logo: o.logo }; }))); }
         else if (!had) painter([]);
-      }).catch(function () { if (!had) painter([]); });
+      });
     }
     go();
   }
