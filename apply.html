@@ -159,6 +159,7 @@
       <button type="button" data-val="CC">💳 Credit Card</button>
       <button type="button" data-val="WC">🏢 Working Capital<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to 150% of property value</small></button>
       <button type="button" data-val="IL">⚡ Instant Loan<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to ₹2 lakh</small></button>
+      <button type="button" data-val="SU">🚀 Startup Loan</button>
     </div>
     
     <div class="card">
@@ -476,6 +477,7 @@
     btn.addEventListener('click', function () {
       var v = btn.dataset.val;
       if (v === 'IL') { rememberContact(); goExternal('instant.html', ''); return; }
+      if (v === 'SU') { rememberContact(); goExternal('instant.html', 'SU'); return; }
       if (v === 'CC') { rememberContact(); goExternal('cards.html', ''); return; }
       if (v === 'VL' || v === 'EL') {
         var q = '?product=' + v + (REF ? '&ref=' + encodeURIComponent(REF) : '');
