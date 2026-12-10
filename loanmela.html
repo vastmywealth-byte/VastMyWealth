@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className+=" js";</script>
 <script src="config.js"></script>
 <script defer src="common.js"></script>
 <style>
@@ -41,7 +42,7 @@
   .langs button[data-l=kn]{font-family:'Noto Sans Kannada',sans-serif}
 
   /* partner strip */
-  .pstrip{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:#fff;color:#0B1A38}
+  .pstrip{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;padding:10px 12px;border-radius:14px;background:#fff;color:#0B1A38}
   .pstrip img{height:34px;max-width:140px;object-fit:contain}
   .pstrip .mid{font-size:11.5px;font-weight:600;color:#5B6679;text-align:center;line-height:1.25}
   .pstrip .um{display:flex;align-items:center;gap:6px}
@@ -65,7 +66,7 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .tile{display:flex;align-items:center;justify-content:center;min-height:84px;padding:10px;border-radius:14px;background:#fff;border:1px solid #E2E6EE;color:#0B1A38;text-decoration:none;font-weight:700;font-size:15px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .12s}
   .tile:active{transform:scale(.97)}
-  .tile img{max-height:52px;max-width:100%;object-fit:contain;display:block}
+  .tile img{height:auto;width:auto;max-height:52px;max-width:100%;min-width:40px;object-fit:contain;display:block}
   .skel{min-height:84px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.18),rgba(255,255,255,.08));background-size:200% 100%;animation:sk 1.2s infinite}
   @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
   .none{grid-column:1/-1;text-align:center;font-size:14px;color:var(--muted);padding:10px}
@@ -86,6 +87,60 @@
   footer.mf{padding:16px 4px 4px;font-size:12.5px;line-height:1.55;color:#C9D4EE;text-align:center}
   footer.mf p{margin-bottom:8px}
   footer.mf a{color:var(--gold-light);text-decoration:underline;margin:0 6px}
+
+  /* ---- v3: smaller bank tiles, mela look, motion ---- */
+  .tile{min-height:60px;padding:8px 10px;font-size:13.5px;position:relative;overflow:hidden;animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i,0)*80ms)}
+  .tile img{max-height:30px;max-width:96px;min-width:30px}
+  .tile::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,200,90,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*350ms + 1s)}
+  .grid2{gap:10px}
+  @keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+
+  .bunting{display:block;width:100%;height:34px;margin:6px 0 0}
+  .bunting .flag{transform-box:fill-box;transform-origin:50% 0;animation:sway 2.6s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  body{--bf:'Baloo 2'}
+  body[data-lang=gu]{--bf:'Baloo Bhai 2'}
+  body[data-lang=ml]{--bf:'Baloo Chettan 2'}
+  body[data-lang=te]{--bf:'Baloo Tammudu 2'}
+  body[data-lang=ta]{--bf:'Baloo Thambi 2'}
+  body[data-lang=kn]{--bf:'Baloo Tamma 2'}
+  .hero .brandh{font-family:var(--bf),'Poppins',system-ui,sans-serif;font-weight:800;font-size:60px;line-height:1.02;margin:6px 0 2px;letter-spacing:.5px;color:#fff;filter:drop-shadow(0 3px 0 rgba(120,60,0,.55)) drop-shadow(0 0 14px rgba(255,170,40,.35))}
+  .brandh span{background:linear-gradient(100deg,#FFE9A8 0%,#FFB400 30%,#FF5E7E 55%,#FFB400 75%,#FFE9A8 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite}
+  @keyframes flow{to{background-position:-220% 0}}
+  .badge{animation:bob 3s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .hero .tag{animation:fadeUp .8s .2s both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .js .rv.in{opacity:1;transform:none}
+  .js .trust.rv div{opacity:0;transform:translateX(-18px);transition:opacity .5s ease,transform .5s ease}
+  .js .trust.rv.in div{opacity:1;transform:none}
+  .trust.rv.in div:nth-child(2){transition-delay:.15s}
+  .trust.rv.in div:nth-child(3){transition-delay:.3s}
+  .trust i{display:inline-block;animation:tick 2.4s ease-in-out infinite}
+  @keyframes tick{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+
+  .sec{position:relative}
+  .sec.in{animation:glow 3.2s ease-in-out infinite}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 rgba(217,169,78,0)}50%{box-shadow:0 0 18px rgba(217,169,78,.28)}}
+  .prop .pic{animation:bob 4.5s ease-in-out infinite}
+  .go{position:relative;overflow:hidden;animation:goPulse 2s ease-in-out infinite}
+  .go::after{content:" →";display:inline-block;animation:nudge 1.1s ease-in-out infinite}
+  .go::before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+  @keyframes goPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 rgba(255,180,0,0)}50%{transform:scale(1.03);box-shadow:0 6px 22px rgba(255,170,40,.55)}}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+  .others a{transition:transform .15s,background .15s}
+  .others a:active{transform:scale(.96);background:rgba(217,169,78,.25)}
+
+  /* footer partner line, small */
+  .pstrip{gap:6px;padding:7px 10px;margin:12px 0 4px}
+  .pstrip img{height:20px;max-width:90px}
+  .pstrip .mid{font-size:10.5px;font-weight:600;color:#5B6679}
+  .pstrip .mid:empty{display:none}
+  .umtxt{font-size:12px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .trust.rv div{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body data-lang="en">
@@ -102,20 +157,12 @@
     <button type="button" data-l="kn">ಕನ್ನಡ</button>
   </div>
 
-  <div class="pstrip">
-    <img src="1000550390.png" alt="Vast My Wealth Digital" onerror="this.outerHTML='<span class=umtxt>Vast My Wealth Digital</span>'">
-    <span class="mid" data-k="partner">in partnership with</span>
-    <span class="um">
-      <img src="urbanmoney-logo.png" alt="Urban Money" onerror="this.outerHTML='<span class=umtxt>Urban Money</span>'">
-      <b data-k="offers">Offers</b>
-    </span>
-  </div>
-
   <section class="hero">
+    <svg class="bunting" viewBox="0 0 640 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q320 22 640 6" stroke="#D9A94E" stroke-width="2" fill="none"/><path class="flag" style="animation-delay:0.0s" fill="#FF3D77" d="M18 8 L42 8 L30 30 Z"/><path class="flag" style="animation-delay:0.1s" fill="#FF8A00" d="M52 8 L76 8 L64 30 Z"/><path class="flag" style="animation-delay:0.3s" fill="#F2C94C" d="M86 8 L110 8 L98 30 Z"/><path class="flag" style="animation-delay:0.4s" fill="#3FBE86" d="M120 8 L144 8 L132 30 Z"/><path class="flag" style="animation-delay:0.6s" fill="#4DA3FF" d="M154 8 L178 8 L166 30 Z"/><path class="flag" style="animation-delay:0.8s" fill="#B26BFF" d="M188 8 L212 8 L200 30 Z"/><path class="flag" style="animation-delay:0.9s" fill="#FF3D77" d="M222 8 L246 8 L234 30 Z"/><path class="flag" style="animation-delay:1.1s" fill="#FF8A00" d="M256 8 L280 8 L268 30 Z"/><path class="flag" style="animation-delay:1.2s" fill="#F2C94C" d="M290 8 L314 8 L302 30 Z"/><path class="flag" style="animation-delay:1.3s" fill="#3FBE86" d="M324 8 L348 8 L336 30 Z"/><path class="flag" style="animation-delay:1.5s" fill="#4DA3FF" d="M358 8 L382 8 L370 30 Z"/><path class="flag" style="animation-delay:1.6s" fill="#B26BFF" d="M392 8 L416 8 L404 30 Z"/><path class="flag" style="animation-delay:1.8s" fill="#FF3D77" d="M426 8 L450 8 L438 30 Z"/><path class="flag" style="animation-delay:1.9s" fill="#FF8A00" d="M460 8 L484 8 L472 30 Z"/><path class="flag" style="animation-delay:2.1s" fill="#F2C94C" d="M494 8 L518 8 L506 30 Z"/><path class="flag" style="animation-delay:2.2s" fill="#3FBE86" d="M528 8 L552 8 L540 30 Z"/><path class="flag" style="animation-delay:2.4s" fill="#4DA3FF" d="M562 8 L586 8 L574 30 Z"/><path class="flag" style="animation-delay:2.5s" fill="#B26BFF" d="M596 8 L620 8 L608 30 Z"/></svg>
     <span class="badge" data-k="badge">Loan for All</span>
-    <h1 class="disp"><span data-k="brand">Loan Mela</span></h1>
+    <h1 class="brandh"><span data-k="brand">Loan Mela</span></h1>
     <div class="tag" data-k="tag">One Mela. Many Lenders. Your Loan.</div>
-    <div class="trust">
+    <div class="trust rv">
       <div><i>✓</i><span data-k="t1">Check eligibility with multiple lenders</span></div>
       <div><i>✓</i><span data-k="t2">Loan credited within a few hours after approval*</span></div>
       <div><i>✓</i><span data-k="t3">Simple online process</span></div>
@@ -123,14 +170,14 @@
   </section>
 
   <!-- 1. Instant loans -->
-  <section class="sec" id="s1">
+  <section class="sec rv" id="s1">
     <h2 data-k="s1t">Instant Loans · Loan on KYC · Start-up Loans</h2>
     <p class="sub" data-k="s1s">Tap a lender to apply. You can come back here after applying.</p>
     <div class="grid2" id="ilGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
 
   <!-- 2. Property -->
-  <section class="sec" id="s2">
+  <section class="sec rv" id="s2">
     <div class="prop">
       <h2 data-k="s2t">Unlock your property value!</h2>
       <div class="pic" id="propPic">
@@ -157,14 +204,14 @@
   </section>
 
   <!-- 3. Credit cards -->
-  <section class="sec" id="s3">
+  <section class="sec rv" id="s3">
     <h2 data-k="s3t">Credit Cards</h2>
     <p class="sub" data-k="s3s">Choose your bank to see cards and apply</p>
     <div class="grid2" id="ccGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
 
   <!-- 4. Other loans -->
-  <section class="sec" id="s4">
+  <section class="sec rv" id="s4">
     <h2 data-k="s4t">Other Loans</h2>
     <div class="others" style="margin-top:12px">
       <a data-loan="PL" href="#" data-k="pl">Personal Loan</a>
@@ -174,11 +221,18 @@
     </div>
   </section>
 
-  <footer class="mf">
+  <footer class="mf rv">
     <p data-k="foot1">Final approval, loan amount, interest rate and credit time are decided by the lender. *Credit time depends on the lender's checks and is not guaranteed.</p>
     <p data-k="foot2">By continuing you agree to share your details with Vast Wealth Advisors Pvt Ltd and its partner lenders (including Urban Money) so that your enquiry can be processed and you can be contacted, and you accept the Terms and Privacy Policy.</p>
     <p><a href="terms.html" data-k="terms">Terms</a>·<a href="privacy-policy.html" data-k="privacy">Privacy Policy</a></p>
     <p>© Vast Wealth Advisors Pvt Ltd</p>
+  <div class="pstrip">
+    <img src="1000550390.png" alt="Vast My Wealth Digital" onerror="this.outerHTML='<span class=umtxt>Vast My Wealth</span>'">
+    <span class="mid" data-k="cpA">is a channel partner of</span>
+    <img src="urbanmoney-logo.png" alt="Urban Money" onerror="this.outerHTML='<span class=umtxt>Urban Money</span>'">
+    <span class="mid" data-k="cpB"></span>
+  </div>
+
   </footer>
 </div>
 
@@ -190,7 +244,7 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   var T = {
-    en: { partner:'in partnership with', offers:'Offers', badge:'Loan for All', brand:'Loan Mela', tag:'One Mela. Many Lenders. Your Loan.',
+    en: { cpA:'is a channel partner of', cpB:'', partner:'in partnership with', offers:'Offers', badge:'Loan for All', brand:'Loan Mela', tag:'One Mela. Many Lenders. Your Loan.',
       t1:'Check eligibility with multiple lenders', t2:'Loan credited within a few hours after approval*', t3:'Simple online process',
       s1t:'Instant Loans · Loan on KYC · Start-up Loans', s1s:'Tap a lender to apply. You can come back here after applying.',
       s2t:'Unlock your property value!', s2h:'Working Capital for Business Owners', s2s:'Get up to 150% of property value', s2b:'Apply now',
@@ -199,7 +253,7 @@
       foot1:"Final approval, loan amount, interest rate and credit time are decided by the lender. *Credit time depends on the lender's checks and is not guaranteed.",
       foot2:'By continuing you agree to share your details with Vast Wealth Advisors Pvt Ltd and its partner lenders (including Urban Money) so that your enquiry can be processed and you can be contacted, and you accept the Terms and Privacy Policy.',
       terms:'Terms', privacy:'Privacy Policy' },
-    hi: { partner:'साझेदारी में', offers:'ऑफ़र', badge:'सबके लिए लोन', brand:'लोन मेला', tag:'एक मेला। कई लेंडर। आपका लोन।',
+    hi: { cpA:'', cpB:'का चैनल पार्टनर है', partner:'साझेदारी में', offers:'ऑफ़र', badge:'सबके लिए लोन', brand:'लोन मेला', tag:'एक मेला। कई लेंडर। आपका लोन।',
       t1:'कई लेंडर्स के साथ पात्रता जाँचें', t2:'मंज़ूरी के कुछ घंटों में लोन खाते में*', t3:'आसान ऑनलाइन प्रक्रिया',
       s1t:'इंस्टैंट लोन · KYC पर लोन · स्टार्ट-अप लोन', s1s:'आवेदन के लिए लेंडर चुनें। आवेदन के बाद आप यहाँ वापस आ सकते हैं।',
       s2t:'अपनी प्रॉपर्टी की कीमत का लाभ उठाएँ!', s2h:'व्यापारियों के लिए वर्किंग कैपिटल', s2s:'प्रॉपर्टी की कीमत का 150% तक पाएँ', s2b:'अभी आवेदन करें',
@@ -208,7 +262,7 @@
       foot1:'अंतिम मंज़ूरी, लोन राशि, ब्याज दर और राशि जमा होने का समय संबंधित लेंडर तय करता है। *राशि जमा होने का समय लेंडर की जाँच पर निर्भर है और इसकी गारंटी नहीं है।',
       foot2:'आगे बढ़कर आप अपनी जानकारी Vast Wealth Advisors Pvt Ltd और उसके साझेदार लेंडर्स (Urban Money सहित) के साथ साझा करने तथा संपर्क किए जाने की सहमति देते हैं, और नियम व गोपनीयता नीति स्वीकार करते हैं।',
       terms:'नियम व शर्तें', privacy:'गोपनीयता नीति' },
-    mr: { partner:'भागीदारीत', offers:'ऑफर्स', badge:'सर्वांसाठी कर्ज', brand:'लोन मेळा', tag:'एक मेळा. अनेक कर्जदाते. तुमचं कर्ज.',
+    mr: { cpA:'', cpB:'चा चॅनल पार्टनर आहे', partner:'भागीदारीत', offers:'ऑफर्स', badge:'सर्वांसाठी कर्ज', brand:'लोन मेळा', tag:'एक मेळा. अनेक कर्जदाते. तुमचं कर्ज.',
       t1:'अनेक कर्जदात्यांकडे पात्रता तपासा', t2:'मंजुरीनंतर काही तासांत कर्ज खात्यात*', t3:'सोपी ऑनलाइन प्रक्रिया',
       s1t:'इन्स्टंट लोन · KYC वर कर्ज · स्टार्ट-अप लोन', s1s:'अर्जासाठी कर्जदाता निवडा. अर्ज केल्यानंतर तुम्ही इथे परत येऊ शकता.',
       s2t:'तुमच्या मालमत्तेच्या मूल्याचा लाभ घ्या!', s2h:'व्यावसायिकांसाठी खेळते भांडवल', s2s:'मालमत्तेच्या मूल्याच्या 150% पर्यंत मिळवा', s2b:'आता अर्ज करा',
@@ -217,7 +271,7 @@
       foot1:'अंतिम मंजुरी, कर्जाची रक्कम, व्याजदर आणि रक्कम जमा होण्याची वेळ संबंधित कर्जदाता ठरवतो. *रक्कम जमा होण्याची वेळ कर्जदात्याच्या तपासणीवर अवलंबून असून तिची हमी नाही.',
       foot2:'पुढे जाऊन तुम्ही तुमची माहिती Vast Wealth Advisors Pvt Ltd आणि त्यांच्या भागीदार कर्जदात्यांसोबत (Urban Money सह) शेअर करण्यास व संपर्क साधण्यास संमती देता, तसेच अटी व गोपनीयता धोरण मान्य करता.',
       terms:'अटी व शर्ती', privacy:'गोपनीयता धोरण' },
-    gu: { partner:'ભાગીદારીમાં', offers:'ઑફર્સ', badge:'બધા માટે લોન', brand:'લોન મેળો', tag:'એક મેળો. અનેક લેન્ડર. તમારી લોન.',
+    gu: { cpA:'', cpB:'ના ચેનલ પાર્ટનર છે', partner:'ભાગીદારીમાં', offers:'ઑફર્સ', badge:'બધા માટે લોન', brand:'લોન મેળો', tag:'એક મેળો. અનેક લેન્ડર. તમારી લોન.',
       t1:'અનેક લેન્ડર્સ સાથે પાત્રતા તપાસો', t2:'મંજૂરી પછી થોડા કલાકોમાં લોન ખાતામાં*', t3:'સરળ ઑનલાઇન પ્રક્રિયા',
       s1t:'ઇન્સ્ટન્ટ લોન · KYC પર લોન · સ્ટાર્ટ-અપ લોન', s1s:'અરજી માટે લેન્ડર પસંદ કરો. અરજી પછી તમે અહીં પાછા આવી શકો છો.',
       s2t:'તમારી મિલકતની કિંમતનો લાભ લો!', s2h:'વ્યવસાયીઓ માટે વર્કિંગ કેપિટલ', s2s:'મિલકતની કિંમતના 150% સુધી મેળવો', s2b:'હમણાં અરજી કરો',
@@ -226,7 +280,7 @@
       foot1:'અંતિમ મંજૂરી, લોનની રકમ, વ્યાજ દર અને રકમ જમા થવાનો સમય સંબંધિત લેન્ડર નક્કી કરે છે. *રકમ જમા થવાનો સમય લેન્ડરની તપાસ પર આધારિત છે અને તેની ખાતરી નથી.',
       foot2:'આગળ વધીને તમે તમારી વિગતો Vast Wealth Advisors Pvt Ltd અને તેના ભાગીદાર લેન્ડર્સ (Urban Money સહિત) સાથે શેર કરવા અને સંપર્ક કરવા માટે સંમતિ આપો છો, તેમજ શરતો અને ગોપનીયતા નીતિ સ્વીકારો છો.',
       terms:'શરતો', privacy:'ગોપનીયતા નીતિ' },
-    ml: { partner:'പങ്കാളിത്തത്തോടെ', offers:'ഓഫറുകൾ', badge:'എല്ലാവർക്കും വായ്പ', brand:'ലോൺ മേള', tag:'ഒരു മേള. ഒട്ടേറെ ലെൻഡർമാർ. നിങ്ങളുടെ വായ്പ.',
+    ml: { cpA:'', cpB:'-ന്റെ ചാനൽ പാർട്ണർ ആണ്', partner:'പങ്കാളിത്തത്തോടെ', offers:'ഓഫറുകൾ', badge:'എല്ലാവർക്കും വായ്പ', brand:'ലോൺ മേള', tag:'ഒരു മേള. ഒട്ടേറെ ലെൻഡർമാർ. നിങ്ങളുടെ വായ്പ.',
       t1:'ഒന്നിലധികം ലെൻഡർമാരുമായി യോഗ്യത പരിശോധിക്കുക', t2:'അംഗീകാരത്തിന് ശേഷം ഏതാനും മണിക്കൂറിനുള്ളിൽ വായ്പ അക്കൗണ്ടിൽ*', t3:'ലളിതമായ ഓൺലൈൻ നടപടി',
       s1t:'ഇൻസ്റ്റന്റ് ലോൺ · KYC-യിൽ ലോൺ · സ്റ്റാർട്ടപ്പ് ലോൺ', s1s:'അപേക്ഷിക്കാൻ ലെൻഡറെ തിരഞ്ഞെടുക്കുക. അപേക്ഷിച്ച ശേഷം ഇവിടേക്ക് മടങ്ങാം.',
       s2t:'നിങ്ങളുടെ വസ്തുവിന്റെ മൂല്യം പ്രയോജനപ്പെടുത്തൂ!', s2h:'ബിസിനസുകാർക്ക് വർക്കിംഗ് ക്യാപിറ്റൽ', s2s:'വസ്തുവിന്റെ മൂല്യത്തിന്റെ 150% വരെ നേടൂ', s2b:'ഇപ്പോൾ അപേക്ഷിക്കുക',
@@ -235,7 +289,7 @@
       foot1:'അന്തിമ അംഗീകാരം, വായ്പാ തുക, പലിശ നിരക്ക്, തുക ലഭിക്കുന്ന സമയം എന്നിവ ബന്ധപ്പെട്ട ലെൻഡർ തീരുമാനിക്കുന്നതാണ്. *തുക ലഭിക്കുന്ന സമയം ലെൻഡറുടെ പരിശോധനയെ ആശ്രയിച്ചിരിക്കും, ഉറപ്പു നൽകുന്നില്ല.',
       foot2:'തുടരുന്നതിലൂടെ നിങ്ങളുടെ വിവരങ്ങൾ Vast Wealth Advisors Pvt Ltd, അതിന്റെ പങ്കാളി ലെൻഡർമാർ (Urban Money ഉൾപ്പെടെ) എന്നിവരുമായി പങ്കിടാനും ബന്ധപ്പെടാനും നിങ്ങൾ സമ്മതിക്കുന്നു; നിബന്ധനകളും സ്വകാര്യതാ നയവും അംഗീകരിക്കുന്നു.',
       terms:'നിബന്ധനകൾ', privacy:'സ്വകാര്യതാ നയം' },
-    te: { partner:'భాగస్వామ్యంతో', offers:'ఆఫర్లు', badge:'అందరికీ లోన్', brand:'లోన్ మేళా', tag:'ఒకే మేళా. ఎన్నో లెండర్లు. మీ లోన్.',
+    te: { cpA:'', cpB:'యొక్క ఛానల్ పార్టనర్', partner:'భాగస్వామ్యంతో', offers:'ఆఫర్లు', badge:'అందరికీ లోన్', brand:'లోన్ మేళా', tag:'ఒకే మేళా. ఎన్నో లెండర్లు. మీ లోన్.',
       t1:'అనేక లెండర్లతో అర్హతను తనిఖీ చేయండి', t2:'ఆమోదం తర్వాత కొన్ని గంటల్లో లోన్ ఖాతాలో*', t3:'సులభమైన ఆన్‌లైన్ ప్రక్రియ',
       s1t:'ఇన్‌స్టంట్ లోన్ · KYCపై లోన్ · స్టార్టప్ లోన్', s1s:'దరఖాస్తు కోసం లెండర్‌ను ఎంచుకోండి. దరఖాస్తు తర్వాత ఇక్కడికి తిరిగి రావచ్చు.',
       s2t:'మీ ఆస్తి విలువను ఉపయోగించుకోండి!', s2h:'వ్యాపారులకు వర్కింగ్ క్యాపిటల్', s2s:'ఆస్తి విలువలో 150% వరకు పొందండి', s2b:'ఇప్పుడే దరఖాస్తు చేయండి',
@@ -244,7 +298,7 @@
       foot1:'తుది ఆమోదం, లోన్ మొత్తం, వడ్డీ రేటు, డబ్బు జమ అయ్యే సమయం సంబంధిత లెండర్ నిర్ణయిస్తారు. *డబ్బు జమ అయ్యే సమయం లెండర్ తనిఖీలపై ఆధారపడి ఉంటుంది, హామీ లేదు.',
       foot2:'కొనసాగడం ద్వారా మీ వివరాలను Vast Wealth Advisors Pvt Ltd మరియు దాని భాగస్వామ్య లెండర్లు (Urban Money సహా)తో పంచుకోవడానికి, సంప్రదించడానికి మీరు అంగీకరిస్తున్నారు; నిబంధనలు, గోప్యతా విధానాన్ని ఆమోదిస్తున్నారు.',
       terms:'నిబంధనలు', privacy:'గోప్యతా విధానం' },
-    ta: { partner:'கூட்டாண்மையில்', offers:'சலுகைகள்', badge:'அனைவருக்கும் கடன்', brand:'லோன் மேளா', tag:'ஒரே மேளா. பல கடன் வழங்குநர்கள். உங்கள் கடன்.',
+    ta: { cpA:'', cpB:'நிறுவனத்தின் சேனல் பார்ட்னர்', partner:'கூட்டாண்மையில்', offers:'சலுகைகள்', badge:'அனைவருக்கும் கடன்', brand:'லோன் மேளா', tag:'ஒரே மேளா. பல கடன் வழங்குநர்கள். உங்கள் கடன்.',
       t1:'பல கடன் வழங்குநர்களுடன் தகுதியைச் சரிபார்க்கவும்', t2:'ஒப்புதலுக்குப் பிறகு சில மணி நேரத்தில் கடன் வரவு*', t3:'எளிய ஆன்லைன் செயல்முறை',
       s1t:'இன்ஸ்டன்ட் லோன் · KYC-யில் கடன் · ஸ்டார்ட்-அப் லோன்', s1s:'விண்ணப்பிக்க கடன் வழங்குநரைத் தேர்ந்தெடுக்கவும். விண்ணப்பித்த பின் இங்கே திரும்பலாம்.',
       s2t:'உங்கள் சொத்தின் மதிப்பைப் பயன்படுத்துங்கள்!', s2h:'தொழிலதிபர்களுக்கு வொர்க்கிங் கேப்பிடல்', s2s:'சொத்து மதிப்பில் 150% வரை பெறுங்கள்', s2b:'இப்போது விண்ணப்பிக்கவும்',
@@ -253,7 +307,7 @@
       foot1:'இறுதி ஒப்புதல், கடன் தொகை, வட்டி விகிதம் மற்றும் தொகை வரவு வைக்கும் நேரத்தை சம்பந்தப்பட்ட கடன் வழங்குநரே தீர்மானிப்பார். *தொகை வரவு நேரம் கடன் வழங்குநரின் சரிபார்ப்பைப் பொறுத்தது; அதற்கு உத்தரவாதம் இல்லை.',
       foot2:'தொடர்வதன் மூலம் உங்கள் விவரங்களை Vast Wealth Advisors Pvt Ltd மற்றும் அதன் கூட்டாளி கடன் வழங்குநர்களுடன் (Urban Money உட்பட) பகிரவும், தொடர்பு கொள்ளப்படவும் ஒப்புக்கொள்கிறீர்கள்; விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறீர்கள்.',
       terms:'விதிமுறைகள்', privacy:'தனியுரிமைக் கொள்கை' },
-    kn: { partner:'ಸಹಭಾಗಿತ್ವದಲ್ಲಿ', offers:'ಆಫರ್‌ಗಳು', badge:'ಎಲ್ಲರಿಗೂ ಸಾಲ', brand:'ಲೋನ್ ಮೇಳ', tag:'ಒಂದೇ ಮೇಳ. ಹಲವು ಸಾಲದಾತರು. ನಿಮ್ಮ ಸಾಲ.',
+    kn: { cpA:'', cpB:'ನ ಚಾನೆಲ್ ಪಾರ್ಟ್ನರ್', partner:'ಸಹಭಾಗಿತ್ವದಲ್ಲಿ', offers:'ಆಫರ್‌ಗಳು', badge:'ಎಲ್ಲರಿಗೂ ಸಾಲ', brand:'ಲೋನ್ ಮೇಳ', tag:'ಒಂದೇ ಮೇಳ. ಹಲವು ಸಾಲದಾತರು. ನಿಮ್ಮ ಸಾಲ.',
       t1:'ಹಲವು ಸಾಲದಾತರೊಂದಿಗೆ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ', t2:'ಅನುಮೋದನೆಯ ನಂತರ ಕೆಲವೇ ಗಂಟೆಗಳಲ್ಲಿ ಸಾಲ ಖಾತೆಗೆ*', t3:'ಸರಳ ಆನ್‌ಲೈನ್ ಪ್ರಕ್ರಿಯೆ',
       s1t:'ಇನ್‌ಸ್ಟಂಟ್ ಲೋನ್ · KYC ಮೇಲೆ ಲೋನ್ · ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಲೋನ್', s1s:'ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಸಾಲದಾತರನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಅರ್ಜಿ ಸಲ್ಲಿಸಿದ ನಂತರ ಇಲ್ಲಿಗೆ ಮರಳಬಹುದು.',
       s2t:'ನಿಮ್ಮ ಆಸ್ತಿಯ ಮೌಲ್ಯವನ್ನು ಬಳಸಿಕೊಳ್ಳಿ!', s2h:'ವ್ಯಾಪಾರಿಗಳಿಗೆ ವರ್ಕಿಂಗ್ ಕ್ಯಾಪಿಟಲ್', s2s:'ಆಸ್ತಿ ಮೌಲ್ಯದ 150% ವರೆಗೆ ಪಡೆಯಿರಿ', s2b:'ಈಗ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ',
@@ -296,6 +350,16 @@
     document.head.appendChild(l);
   }
 
+  // brand word "Loan Mela" in a festive font (Baloo family, one per script); only the letters needed are fetched
+  var BRANDF = { en:'Baloo+2', hi:'Baloo+2', mr:'Baloo+2', gu:'Baloo+Bhai+2', ml:'Baloo+Chettan+2', te:'Baloo+Tammudu+2', ta:'Baloo+Thambi+2', kn:'Baloo+Tamma+2' };
+  var brandDone = {};
+  function loadBrandFont(l) {
+    if (brandDone[l] || !T[l]) return; brandDone[l] = 1;
+    var lk = document.createElement('link'); lk.rel = 'stylesheet';
+    lk.href = 'https://fonts.googleapis.com/css2?family=' + BRANDF[l] + ':wght@800&text=' + encodeURIComponent(T[l].brand) + '&display=swap';
+    document.head.appendChild(lk);
+  }
+
   // ---- language ----
   var LANG = 'en';
   function setLang(l, fromUser) {
@@ -303,9 +367,9 @@
     LANG = l;
     document.documentElement.lang = l;
     document.body.setAttribute('data-lang', l);
-    loadFont(l);
+    loadFont(l); loadBrandFont(l);
     var d = T[l];
-    document.querySelectorAll('[data-k]').forEach(function (el) { var v = d[el.getAttribute('data-k')]; if (v) el.textContent = v; });
+    document.querySelectorAll('[data-k]').forEach(function (el) { var v = d[el.getAttribute('data-k')]; if (v !== undefined) el.textContent = v; });
     document.querySelectorAll('#langs button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
     document.title = (d.brand || 'Loan Mela') + ' — ' + (d.badge || 'Loan for All') + ' | VastMyWealth Digital';
     lsSet('vmw_lang', l);
@@ -321,9 +385,14 @@
 
   // ---- optional photo for the property section: upload mela-property.jpg next to this page to replace the drawing ----
   (function () {
-    var im = new Image();
-    im.onload = function () { var p = $('propPic'); p.innerHTML = ''; im.alt = ''; p.appendChild(im); };
-    im.src = 'mela-property.jpg';
+    var names = ['working-capital.png', 'working-capital.jpg', 'working-capital.webp', 'mela-property.jpg'], i = 0;
+    (function tryNext() {
+      if (i >= names.length) return;
+      var im = new Image();
+      im.onload = function () { var p = $('propPic'); p.innerHTML = ''; im.alt = ''; p.appendChild(im); };
+      im.onerror = tryNext;
+      im.src = names[i++];
+    })();
   })();
 
   // ---- lender / bank tiles ----
@@ -333,7 +402,7 @@
     function asText() { a.textContent = name; }
     if (logo) {
       var im = document.createElement('img');
-      im.alt = ''; im.decoding = 'async'; if (!eager) im.loading = 'lazy';
+      im.alt = ''; im.decoding = 'async';
       im.referrerPolicy = 'no-referrer';
       im.onerror = function () { a.innerHTML = ''; asText(); };
       im.src = logo;
@@ -347,13 +416,10 @@
     (rows || []).forEach(function (o) {
       var k = norm(o.lender); if (!k || seen[k]) return;
       seen[k] = 1;
-      g.appendChild(mk(o, n < eagerCount)); n++;
+      var t = mk(o, n < eagerCount); t.style.setProperty('--i', n); g.appendChild(t); n++;
     });
-    if (!n) {
-      var d = document.createElement('div'); d.className = 'none';
-      d.innerHTML = '📞 <a href="tel:+919594592020">+91 95945 92020</a>';
-      g.appendChild(d);
-    }
+    if (!n) { var sec = g.closest('section'); if (sec) sec.style.display = 'none'; }
+    else { var s2 = g.closest('section'); if (s2) s2.style.display = ''; }
     return n;
   }
   function paintIL(rows) { return paint('ilGrid', rows, function (o, eager) { return tile(o.lender, o.logo, 'instant.html' + qs({ lender: o.lender }), eager); }, 6); }
@@ -363,15 +429,50 @@
     var saved = null;
     try { saved = JSON.parse(lsGet(key) || 'null'); } catch (e) {}
     var had = saved && saved.length ? painter(saved) : 0;     // last list seen on this phone appears at once
+    function ask(how) {
+      var q = { product: product, seg: seg }; if (how === 'bust') q.nc = '1';
+      var req = how === 'post' ? VMW.post({ action: 'instantOffers', product: product, seg: seg }, { timeout: 20000 })
+                               : VMW.get('instantOffers', q, { tries: 2 });
+      return req.then(function (r) {
+        var rows = r && r.success && r.offers ? r.offers : [];
+        dbg(product + ' ' + how + ': ' + (r ? (r.success ? rows.length + ' offers' : 'success=false ' + (r.error || r.message || '')) : 'no reply'));
+        return rows;
+      }, function (e) { dbg(product + ' ' + how + ': failed ' + (e && e.message || e)); return []; });
+    }
     function go() {
       if (!window.VMW || !VMW.get) { setTimeout(go, 60); return; }
-      VMW.get('instantOffers', { product: product, seg: seg }, { tries: 2 }).then(function (r) {
-        if (r && r.success && r.offers && r.offers.length) { painter(r.offers); lsSet(key, JSON.stringify(r.offers.map(function (o) { return { lender: o.lender, logo: o.logo }; }))); }
+      ask('get').then(function (rows) {
+        if (rows.length) return rows;
+        return ask('bust');               // an empty answer may be an old cached one: ask once more, past the cache
+      }).then(function (rows) {
+        if (rows.length) return rows;
+        return ask('post');               // last try: the same list through the POST route
+      }).then(function (rows) {
+        if (rows.length) { painter(rows); lsSet(key, JSON.stringify(rows.map(function (o) { return { lender: o.lender, logo: o.logo }; }))); }
         else if (!had) painter([]);
-      }).catch(function () { if (!had) painter([]); });
+      });
     }
     go();
   }
+
+  // add ?debug=1 to the page address to see what the backend answered
+  function dbg(msg) {
+    if (P.get('debug') !== '1') return;
+    var b = $('dbgBox');
+    if (!b) { b = document.createElement('pre'); b.id = 'dbgBox'; b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;margin:0;padding:8px;background:#000;color:#9f9;font:11px/1.4 monospace;white-space:pre-wrap'; document.body.appendChild(b); }
+    b.textContent += msg + '\n';
+  }
+  // scroll reveal
+  (function () {
+    var els = document.querySelectorAll('.rv');
+    function all() { els.forEach(function (e) { e.classList.add('in'); }); }
+    if (!('IntersectionObserver' in window)) { all(); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+    setTimeout(all, 4000);   // safety: never leave anything hidden
+  })();
 
   // start
   var start = P.get('lang') || lsGet('vmw_lang') || 'en';
