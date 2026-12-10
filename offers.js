@@ -114,9 +114,24 @@
   });
 
   /* ----- offers ----- */
-  function logo(o, cls) {
-    return o.logo ? '<img class="' + cls + '" referrerpolicy="no-referrer" src="' + esc(o.logo) + '" alt="' + esc(o.lender) + '" onerror="this.style.display=\'none\'">' : '';
+  // A logo replaces the bank / lender name; if the picture fails to load the name is shown instead.
+  window.vmwLogoFail = function (img) {
+    var sp = document.createElement('span'); sp.className = img.getAttribute('data-nm') || 'offer-name'; sp.textContent = img.alt;
+    if (img.parentNode) img.parentNode.replaceChild(sp, img);
+  };
+  function logo(o, cls, nameCls) {
+    return o.logo ? '<img class="' + cls + '" data-nm="' + (nameCls || 'offer-name') + '" referrerpolicy="no-referrer" src="' + esc(o.logo) + '" alt="' + esc(o.lender) + '" onerror="vmwLogoFail(this)">' : '';
   }
+  function txt(t) { t = String(t || '').trim(); return /^(https?:\/\/|www\.|drive\.google)/i.test(t) ? '' : t; }   // never print a web address
+  // Card pictures: one fixed landscape box; a portrait picture is turned sideways so every card sits horizontally.
+  window.vmwCardFit = function (img) {
+    var box = img.parentNode, bw = box.clientWidth, bh = box.clientHeight, w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) return;
+    var rot = h > w * 1.08, vw = rot ? h : w, vh = rot ? w : h, k = Math.min(bw / vw, bh / vh), dw = w * k, dh = h * k;
+    img.style.width = dw + 'px'; img.style.height = dh + 'px'; img.style.maxWidth = 'none';
+    img.style.transform = 'translate(-50%,-50%)' + (rot ? ' rotate(90deg)' : '');
+    img.style.opacity = 1;
+  };
   function showOffers(name) {
     $('formWrap').classList.add('hidden'); $('offersWrap').classList.remove('hidden'); window.scrollTo(0, 0);
     $('hi').textContent = 'Thank you, ' + name.split(' ')[0] + '!';
@@ -130,8 +145,7 @@
     if (!S.offers.length) { box.innerHTML = empty(); return; }
     box.innerHTML = S.offers.map(function (o, i) {
       return '<div class="offer"><div class="offer-top">' + (logo(o, 'offer-logo') || '<div class="offer-name">' + esc(o.lender) + '</div>') + '</div>' +
-        (o.logo ? '<div class="offer-name">' + esc(o.lender) + '</div>' : '') +
-        (o.note ? '<div class="offer-note">' + esc(o.note) + '</div>' : '') + (o.rate ? '<div class="offer-rate">' + esc(o.rate) + '</div>' : '') +
+        (txt(o.note) ? '<div class="offer-note">' + esc(txt(o.note)) + '</div>' : '') + (txt(o.rate) ? '<div class="offer-rate">' + esc(txt(o.rate)) + '</div>' : '') +
         '<button class="btn btn-primary btn-block" data-i="' + i + '">Apply now →</button></div>';
     }).join('');
     box.querySelectorAll('button[data-i]').forEach(function (b) {
@@ -142,7 +156,7 @@
     var box = $('offerList');
     if (!S.offers.length) { box.innerHTML = empty(); return; }
     box.innerHTML = '<div class="bank-grid">' + S.offers.map(function (b, i) {
-      return '<button class="bank" data-b="' + i + '">' + (logo(b, 'bank-logo') || '') + '<span class="bank-name">' + esc(b.lender) + '</span><span class="bank-count">' + b.cards.length + (b.cards.length === 1 ? ' card' : ' cards') + '</span></button>';
+      return '<button class="bank" data-b="' + i + '">' + (logo(b, 'bank-logo', 'bank-name') || '<span class="bank-name">' + esc(b.lender) + '</span>') + '<span class="bank-count">' + b.cards.length + (b.cards.length === 1 ? ' card' : ' cards') + '</span></button>';
     }).join('') + '</div>';
     box.querySelectorAll('button[data-b]').forEach(function (b) {
       b.addEventListener('click', function () { openBank(S.offers[+b.dataset.b]); });
@@ -151,10 +165,10 @@
   }
   function openBank(bank) {
     $('offerList').classList.add('hidden'); $('cardsWrap').classList.remove('hidden'); window.scrollTo(0, 0);
-    $('bankTitle').textContent = bank.lender;
+    $('bankTitle').innerHTML = logo(bank, 'title-logo', 'sec-title-t') || esc(bank.lender);
     $('cardList').innerHTML = bank.cards.map(function (c, i) {
-      return '<div class="offer">' + (c.image ? '<img class="card-img" referrerpolicy="no-referrer" src="' + esc(c.image) + '" alt="' + esc(c.card) + '" onerror="this.style.display=\'none\'">' : '') +
-        '<div class="offer-name">' + esc(c.card) + '</div>' + (c.note ? '<div class="offer-note">' + esc(c.note) + '</div>' : '') +
+      return '<div class="offer">' + (c.image ? '<div class="cimg"><img referrerpolicy="no-referrer" style="opacity:0" src="' + esc(c.image) + '" alt="' + esc(c.card) + '" onload="vmwCardFit(this)" onerror="this.parentNode.style.display=\'none\'"></div>' : '') +
+        '<div class="offer-name">' + esc(c.card) + '</div>' + (txt(c.note) ? '<div class="offer-note">' + esc(txt(c.note)) + '</div>' : '') +
         '<button class="btn btn-primary btn-block" data-c="' + i + '">Apply now →</button></div>';
     }).join('');
     $('cardList').querySelectorAll('button[data-c]').forEach(function (b) {
