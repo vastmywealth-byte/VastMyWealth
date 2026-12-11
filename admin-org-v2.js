@@ -20,7 +20,7 @@
 
   var GROUPS = [
     { id: 'people', label: 'People', subs: [['orgSeats', 'Team tree'], ['orgAppr', 'Move requests']] },
-    { id: 'money', label: 'Money', subs: [['orgCheck', 'Month-end checklist'], ['orgComm', 'Record commission'], ['orgStmt', 'Statements'], ['orgAwait', 'Payout awaited'], ['orgDisc', 'Discrepancies'], ['orgClaims', 'Claims & lender updates']] },
+    { id: 'money', label: 'Money', subs: [['orgCheck', 'Month-end checklist'], ['orgComm', 'Record commission'], ['orgStmt', 'Statements'], ['orgAwait', 'Payout awaited'], ['orgDisc', 'Discrepancies'], ['orgClaims', 'Claims & lender updates'], ['orgMela', 'Mela Mitra']] },
     { id: 'ranks', label: 'Ranks', subs: [['orgRank', 'Rules & close month']] },
     { id: 'reports', label: 'Reports', subs: [['orgMis', 'MIS'], ['orgLog', 'Sign-ups & action log']] }
   ];
@@ -120,14 +120,87 @@
     }).catch(function (er) { showToast(er.message, true); });
   });
 
+  /* ---------- Mela Mitra: lender report, earnings, "lender has paid us" ---------- */
+  var mel = document.createElement('div');
+  mel.id = 'orgMela'; mel.className = 'org-sec hidden';
+  mel.innerHTML = '<div id="melBox"><div class="empty">Loading…</div></div>';
+  tab.appendChild(mel);
+
+  function melLoad(msg) {
+    var box = $('melBox');
+    orgCall('adminMelaOverview', {}).then(function (r) {
+      if (!r.success) { box.innerHTML = '<div class="empty">' + esc(r.error || 'Could not load. Add the adminMela routes in AdminPortal.gs and run setupMelaMitra().') + '</div>'; return; }
+      var h = '';
+      h += '<div class="sub" style="margin-bottom:8px">Mela Mitras: <b>' + r.mitras + '</b> · Instant-loan and card leads: <b>' + r.leads.total + '</b> (this month ' + r.leads.month + ', went to a lender ' + r.leads.clicked + ') · Waiting for lender payment: <b>' + orgInr(r.expected) + '</b> · Payable: <b>' + orgInr(r.payable) + '</b>' +
+        ' · Rates: ' + r.rates.ilPct + '% instant loans, ' + orgInr(r.rates.ccFlat) + ' per card activated</div>';
+      h += '<div class="sec" style="margin:10px 0 6px;font-weight:650">1. Lender report</div>' +
+        '<div class="sub" style="margin-bottom:6px">Paste the rows Urban Money sent (copy from Excel, or CSV). A header row is best: Mobile, Product, Status, Amount, Date. Rows are matched to leads by mobile number.</div>' +
+        '<textarea id="melText" rows="6" style="width:100%;font:13px monospace" placeholder="Mobile,Product,Status,Amount,Date\n9812345678,IL,Disbursed,150000,12/12/2026\n9812345679,CC,Activated,,13/12/2026"></textarea>' +
+        '<div style="display:flex;gap:6px;margin-top:6px"><button class="btn btn-sm btn-gold" id="melGo">Process report</button><button class="btn btn-sm btn-line" id="melSheet">Process rows already on the Lender Report tab</button></div>' +
+        '<div id="melRes" class="sub" style="margin-top:8px">' + (msg || '') + '</div>';
+      var open = (r.earnings || []).filter(function (x) { return !x.released; }), done = (r.earnings || []).filter(function (x) { return x.released; });
+      h += '<div class="sec" style="margin:16px 0 6px;font-weight:650">2. Waiting for the lender to pay us (' + open.length + ')</div>';
+      if (open.length) {
+        h += '<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left;color:#667085"><th></th><th>Partner</th><th>Product</th><th>Customer</th><th>Loan</th><th>Earning</th><th></th></tr>' +
+          open.map(function (x) {
+            return '<tr style="border-top:1px solid #E3E7EF"><td><input type="checkbox" class="melck" value="' + esc(x['Earning ID']) + '"></td><td>' + esc(x['Payee']) + ' <span class="sub">' + esc(x['Seat Code']) + '</span></td><td>' + esc(x['Product']) + '<div class="sub">' + esc(x['Lender'] || '') + '</div></td><td>' + esc(x['Customer']) + '</td><td>' + (x['Disbursed Amount'] ? orgInr(x['Disbursed Amount']) : '—') + '</td><td><b>' + orgInr(x['Earning']) + '</b><div class="sub">' + esc(x['Basis']) + '</div></td><td><button class="btn btn-sm btn-line" data-melrev="' + esc(x['Earning ID']) + '">Reverse</button></td></tr>';
+          }).join('') + '</table></div>' +
+          '<div style="display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap"><label class="sub">Lender paid us on <input type="date" id="melDate" value="' + new Date().toISOString().slice(0, 10) + '"></label><button class="btn btn-sm btn-gold" id="melPaid">Lender has paid us: make payable</button><button class="btn btn-sm btn-line" id="melAll">Tick all</button></div>' +
+          '<div class="sub" style="margin-top:6px">Ticked earnings go onto the Commission Ledger as Accrued. The month-end "Statements" step then pays them.</div>';
+      } else h += '<div class="empty">Nothing waiting.</div>';
+      if (done.length) h += '<details style="margin:12px 0"><summary class="sub" style="cursor:pointer">Already payable or paid (' + done.length + ')</summary>' + done.slice(0, 60).map(function (x) {
+        return '<div class="sub" style="padding:3px 0">' + esc(x['Payee']) + ' · ' + esc(x['Product']) + ' · ' + esc(x['Customer']) + ' · ' + orgInr(x['Earning']) + '</div>'; }).join('') + '</details>';
+      box.innerHTML = h;
+    }).catch(function (e) { box.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
+  }
+  function melShow(s) {
+    var l = (s.lines || []).map(function (x) { return '<div>' + esc(x) + '</div>'; }).join('');
+    return '<b>' + s.rows + ' rows read, ' + s.updated + ' leads updated, ' + s.earned + ' earnings booked, ' + s.check + ' need checking.</b>' + (l ? '<div style="margin-top:4px">' + l + '</div>' : '');
+  }
+  $('melBox').addEventListener('click', function (e) {
+    var go = e.target.closest('#melGo'), sh = e.target.closest('#melSheet'), paid = e.target.closest('#melPaid'), all = e.target.closest('#melAll'), rev = e.target.closest('[data-melrev]');
+    if (all) { var cks = document.querySelectorAll('.melck'), on = !Array.prototype.every.call(cks, function (c) { return c.checked; }); cks.forEach(function (c) { c.checked = on; }); return; }
+    if (go || sh) {
+      var text = go ? ($('melText').value || '').trim() : '';
+      if (go && !text) return showToast('Paste the report rows first', true);
+      withBusy(go || sh, 'Processing…', function () {
+        return orgCall('adminMelaReport', { text: text, processOnly: !!sh }).then(function (r) {
+          if (!r.success) return showToast(r.error || 'Failed', true);
+          melLoad(melShow(r.summary));
+        });
+      }).catch(function (er) { showToast(er.message, true); });
+    }
+    if (paid) {
+      var ids = Array.prototype.map.call(document.querySelectorAll('.melck:checked'), function (c) { return c.value; });
+      if (!ids.length) return showToast('Tick at least one earning', true);
+      if (!confirm('Mark ' + ids.length + ' earning(s) as paid to us by the lender? They become payable in the next statement.')) return;
+      withBusy(paid, 'Saving…', function () {
+        return orgCall('adminMelaRelease', { ids: ids, paidOn: ($('melDate') || {}).value }).then(function (r) {
+          if (!r.success) return showToast(r.error || 'Failed', true);
+          var x = r.result || {};
+          showToast(x.moved + ' moved to payable' + ((x.skipped || []).length ? ', ' + x.skipped.length + ' skipped: ' + x.skipped.join('; ') : ''), (x.skipped || []).length > 0);
+          melLoad();
+        });
+      }).catch(function (er) { showToast(er.message, true); });
+    }
+    if (rev) {
+      var reason = prompt('Reason for cancelling this earning (recorded in the action log):');
+      if (!reason || !reason.trim()) return;
+      orgCall('adminMelaReverse', { id: rev.getAttribute('data-melrev'), reason: reason.trim() }).then(function (r) {
+        if (!r.success) return showToast(r.error || 'Failed', true);
+        showToast('Cancelled'); melLoad();
+      }).catch(function (er) { showToast(er.message, true); });
+    }
+  });
+
   var _show = orgShow;
   orgShow = function (id) {
-    if (id === 'orgCheck' || id === 'orgClaims') {
+    if (id === 'orgCheck' || id === 'orgClaims' || id === 'orgMela') {
       // the base function knows only its own sections: hide everything, show the checklist
       ORG.sec = id;
       document.querySelectorAll('.org-sec').forEach(function (e) { e.classList.toggle('hidden', e.id !== id); });
       if (!ORG.loaded) ORG.loaded = true;
-      if (id === 'orgClaims') clmLoad(); else chkLoad();
+      if (id === 'orgClaims') clmLoad(); else if (id === 'orgMela') melLoad(); else chkLoad();
     } else if (id === 'orgAppr' || id === 'orgSeats') {
       _show(id);
       var other = id === 'orgAppr' ? 'orgSeats' : 'orgAppr';
