@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Become a Mela Mitra | Vast My Wealth</title>
+<meta name="description" content="Share Loan Mela with friends and family. Earn 1% on every instant loan disbursed and Rs 1,000 on every credit card activated. Free to join.">
+<meta name="theme-color" content="#16233F">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0E1628;--panel:#16233F;--panel-2:#1D2D4F;--line:#2A3C63;--text:#EAF0FF;--muted:#9FB0D3;--gold:#D4A64A;--ok:#4CC38A;--ok-bg:rgba(76,195,138,.14);--bad:#F0665E;--bad-bg:rgba(240,102,94,.14);--info-bg:rgba(90,140,255,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:calc(14px + env(safe-area-inset-top)) 0 calc(30px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:24px;line-height:1.2;color:var(--gold)} h2{font-size:18px;margin:18px 0 6px}
+.sub{color:var(--muted);font-size:13.5px}
+.hidden{display:none!important}
+.head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.head img{width:48px;height:48px;border-radius:50%}
+.hero{background:linear-gradient(135deg,#1D2D4F,#16233F);border:1.5px solid var(--gold);border-radius:16px;padding:16px;margin:8px 0;animation:rise .6s ease both}
+.hero .big{font-size:20px;font-weight:800;line-height:1.25;margin-bottom:10px}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate{background:var(--panel-2);border-radius:12px;padding:12px;text-align:center}
+.rate b{display:block;font-size:26px;color:var(--gold);line-height:1.1}
+.rate span{font-size:12.5px;color:var(--muted)}
+.ex{margin-top:10px;font-size:13px;color:var(--muted)}
+.steps{display:grid;gap:8px;margin:8px 0}
+.st{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;animation:rise .6s ease both}
+.st:nth-child(2){animation-delay:.12s}.st:nth-child(3){animation-delay:.24s}
+.st i{font-style:normal;flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:800;display:flex;align-items:center;justify-content:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+ol.rules{padding-left:20px} ol.rules li{margin:8px 0;font-size:14px}
+.field{margin:11px 0}.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font:16px system-ui}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14.5px}
+.chk input{width:22px;height:22px;margin-top:2px;flex-shrink:0}
+.btn{border:0;border-radius:12px;padding:14px 16px;font:800 16px system-ui;cursor:pointer;background:var(--gold);color:#1a1405;width:100%;margin-top:10px;animation:pulse 2s ease-in-out infinite}
+.btn:disabled{opacity:.5;cursor:not-allowed;animation:none}
+.btn.line{background:transparent;border:1px solid var(--line);color:var(--text);animation:none}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.okbox{background:var(--ok-bg);color:var(--ok);border-radius:10px;padding:12px;margin:10px 0}
+.linkbox{word-break:break-all;font-weight:700;padding:10px;border:1px dashed var(--line);border-radius:10px;background:var(--panel-2);margin:8px 0}
+.hp{position:absolute;left:-5000px;height:0;overflow:hidden}
+.fine{font-size:12.5px;color:var(--muted);margin-top:8px}
+a{color:var(--gold)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(212,166,74,0)}50%{box-shadow:0 4px 20px rgba(212,166,74,.5)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><img src="logo.jpg" alt="" onerror="this.style.display='none'"><div><h1>Become a Mela Mitra</h1><div class="sub">Free to join. Share Loan Mela, earn on every loan and card.</div></div></div>
+  <noscript><div class="err">Please turn on JavaScript to use this page.</div></noscript>
+  <div id="loading" class="sub">Loading…</div>
+  <div id="loadErr" class="err hidden"></div>
+
+  <div id="main" class="hidden">
+    <div class="hero">
+      <div class="big">🎉 Share Loan Mela with friends and family. Earn when they get a loan or a card.</div>
+      <div class="rates">
+        <div class="rate"><b id="ilPct">1%</b><span>on every instant loan disbursed</span></div>
+        <div class="rate"><b id="ccFlat">₹1,000</b><span>on every credit card activated</span></div>
+      </div>
+      <div class="ex"><b>Example only:</b> <span id="example"></span>. Earnings depend on loans actually disbursed and cards activated. They are not guaranteed.</div>
+    </div>
+
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="st"><i>1</i><div><b>Join free</b><div class="sub">Fill the form below. Your login PIN and your personal Loan Mela link come by e-mail.</div></div></div>
+      <div class="st"><i>2</i><div><b>Share your link</b><div class="sub">Send it on WhatsApp or post it. Every enquiry through it is recorded under your name.</div></div></div>
+      <div class="st"><i>3</i><div><b>Earn</b><div class="sub">Track customers and earnings in the app. You are paid in the monthly payout by the 15th of the next month, after we receive the commission from the lender.</div></div></div>
+    </div>
+
+    <h2>The rules</h2>
+    <div class="card"><ol class="rules" id="terms"></ol></div>
+
+    <div id="formBox">
+      <h2>Join now</h2>
+      <div class="card">
+        <div class="field"><label for="fName">Full name</label><input id="fName" autocomplete="name"></div>
+        <div class="field"><label for="fMobile">Mobile number</label><input id="fMobile" inputmode="numeric" maxlength="14" autocomplete="tel"></div>
+        <div class="field"><label for="fEmail">E-mail (your PIN is sent here)</label><input id="fEmail" type="email" autocomplete="email"></div>
+        <div class="field"><label for="fRef">Referred by (optional)</label><input id="fRef" autocapitalize="characters" placeholder="Partner ID, if someone invited you"></div>
+        <div class="hp" aria-hidden="true"><label>Website</label><input id="fWebsite" tabindex="-1" autocomplete="off"></div>
+        <label class="chk"><input type="checkbox" id="agree"><span>I have read the rules above and I agree.</span></label>
+        <div id="regErr" class="err hidden"></div>
+        <button class="btn" id="submit" disabled>Join as Mela Mitra</button>
+        <div class="fine">Already registered? <a href="./">Log in</a> (tap "Forgot PIN" if you need a new PIN).</div>
+      </div>
+    </div>
+
+    <div id="done" class="hidden">
+      <div class="okbox" id="doneMsg"></div>
+      <div class="card">
+        <b>Your Loan Mela link</b>
+        <div class="linkbox" id="myLink"></div>
+        <button class="btn line" id="copyBtn">Copy link</button>
+        <p class="fine" id="doneNext"></p>
+        <a href="./"><button class="btn" style="animation:none">Open the app and log in</button></a>
+      </div>
+    </div>
+    <p class="fine" style="text-align:center;margin-top:18px">Vast Wealth Advisors Pvt Ltd</p>
+  </div>
+</div>
+
+<script>
+var API_URL = "https://vmw-portal-api.vastmywealth.workers.dev/";
+var S = { info: null };
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+function inr(n) { return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"); }
+function api(action, extra) {
+  var p = { action: action }; Object.keys(extra || {}).forEach(function (k) { p[k] = extra[k]; });
+  return fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p) })
+    .then(function (r) { return r.text(); })
+    .then(function (t) { try { return JSON.parse(t); } catch (e) { throw new Error("The server sent an unexpected reply. Please try again."); } });
+}
+function showErr(m) { var e = $("regErr"); e.textContent = m; e.classList.toggle("hidden", !m); }
+
+function register() {
+  showErr("");
+  var body = { name: $("fName").value.trim(), mobile: $("fMobile").value.replace(/\D/g, "").slice(-10), email: $("fEmail").value.trim(), ref: $("fRef").value.trim(),
+    termsVersion: S.info.version, accepted: $("agree").checked, website: $("fWebsite").value };
+  if (body.name.length < 2) return showErr("Please enter your full name.");
+  if (!/^[6-9]\d{9}$/.test(body.mobile)) return showErr("Please enter a valid 10-digit mobile number.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) return showErr("Please enter a valid e-mail address. Your PIN is sent there.");
+  var btn = $("submit"); btn.disabled = true; var old = btn.textContent; btn.textContent = "Creating…";
+  api("melaRegister", body).then(function (r) {
+    if (!r.success) {
+      showErr(r.error || "Could not complete the sign-up.");
+      if (r.rulesChanged) { var b = el("button", "btn", "Reload the page"); b.onclick = function () { location.reload(); }; $("regErr").appendChild(b); }
+      return;
+    }
+    $("formBox").classList.add("hidden");
+    $("done").classList.remove("hidden");
+    $("doneMsg").textContent = r.message || "Your login has been created.";
+    $("myLink").textContent = r.link || "";
+    $("doneNext").textContent = "Your ID is " + r.code + ". Log in with your mobile number and the PIN from the e-mail, then change the PIN under Me. Open the Loan Mela tab to copy your link, see your customers and track your earnings.";
+    $("copyBtn").onclick = function () {
+      try { navigator.clipboard.writeText(r.link).then(function () { $("copyBtn").textContent = "Copied"; }, function () { prompt("Copy this link", r.link); }); } catch (e) { prompt("Copy this link", r.link); }
+    };
+    window.scrollTo(0, 0);
+  }).catch(function (e) { showErr(e.message || "Network problem. Please try again."); })
+    .then(function () { btn.disabled = !$("agree").checked; btn.textContent = old; });
+}
+
+$("agree").onchange = function () { $("submit").disabled = !this.checked; };
+$("submit").onclick = register;
+
+function start() {
+  $("loading").classList.remove("hidden"); $("loadErr").classList.add("hidden");
+  api("melaInfo").then(function (r) {
+    if (!r.success) throw new Error(r.error || "Could not load.");
+    S.info = r;
+    $("ilPct").textContent = r.ilPct + "%";
+    $("ccFlat").textContent = inr(r.ccFlat);
+    $("example").textContent = r.example;
+    var ul = $("terms"); clear(ul); r.terms.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+    var m = /[?&]ref=([^&]+)/.exec(location.search);
+    if (m) $("fRef").value = decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9\-]/g, "").slice(0, 24);
+    $("loading").classList.add("hidden"); $("main").classList.remove("hidden");
+  }).catch(function (e) {
+    $("loading").classList.add("hidden");
+    var box = $("loadErr"); box.classList.remove("hidden"); box.textContent = (e.message || "Could not load.") + " ";
+    var b = el("button", "btn", "Try again"); b.onclick = start; box.appendChild(b);
+  });
+}
+start();
+</script>
+</body>
+</html>
