@@ -3,7 +3,7 @@
    Network-first for HTML/JS/CSS, cache fallback for offline,
    cache-first for images.
    ============================================================ */
-const CACHE_NAME = 'vmw-cache-v18';
+const CACHE_NAME = 'vmw-cache-v19';
 const CORE = [
   './',
   './index.html',
