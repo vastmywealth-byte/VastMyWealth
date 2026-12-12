@@ -21,6 +21,7 @@
   var GROUPS = [
     { id: 'people', label: 'People', subs: [['orgSeats', 'Team tree'], ['orgAppr', 'Move requests']] },
     { id: 'money', label: 'Money', subs: [['orgCheck', 'Month-end checklist'], ['orgComm', 'Record commission'], ['orgStmt', 'Statements'], ['orgAwait', 'Payout awaited'], ['orgDisc', 'Discrepancies'], ['orgClaims', 'Claims & lender updates'], ['orgMela', 'Mela Mitra']] },
+    { id: 'instant', label: 'Instant & Card leads', subs: [['orgInst', 'Instant & Card leads']] },
     { id: 'ranks', label: 'Ranks', subs: [['orgRank', 'Rules & close month']] },
     { id: 'reports', label: 'Reports', subs: [['orgMis', 'MIS'], ['orgLog', 'Sign-ups & action log']] }
   ];
@@ -193,14 +194,103 @@
     }
   });
 
+
+  /* ---------- Instant Loan and Credit Card leads (tab "Instant Leads") ---------- */
+  var ins = document.createElement('div');
+  ins.id = 'orgInst'; ins.className = 'org-sec hidden';
+  ins.innerHTML = '<div id="insBox"><div class="empty">Loading…</div></div>';
+  tab.appendChild(ins);
+  var INS = { rows: [], q: '', prod: '', status: '', days: '' };
+
+  function insLoad() {
+    var box = $('insBox');
+    orgCall('adminInstantLeads', {}).then(function (r) {
+      if (!r.success) { box.innerHTML = '<div class="empty">' + esc(r.error || 'Could not load. Add the adminInstant routes in AdminPortal.gs and add InstantAdmin.gs.') + '</div>'; return; }
+      INS.rows = r.leads || [];
+      var s = r.summary || {};
+      box.innerHTML =
+        '<div class="sub" style="margin-bottom:8px">Total <b>' + s.total + '</b> (instant loans ' + s.il + ', cards ' + s.cc + ') · this month ' + s.month + ' · went to a lender <b>' + s.clicked + '</b> · approved ' + s.approved + ' · rejected ' + s.rejected + ' · disbursed or activated <b>' + s.done + '</b>' + (r.truncated ? ' · showing the newest 3000' : '') + '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
+        '<input id="insQ" placeholder="Search name, mobile, partner, lender" style="flex:1;min-width:180px">' +
+        '<select id="insP"><option value="">All products</option><option value="IL">Instant loans</option><option value="CC">Credit cards</option></select>' +
+        '<select id="insS"><option value="">All status</option><option value="__click">Went to lender</option><option value="__noclick">Did not go to lender</option><option value="__new">No status yet</option><option>In process</option><option>Approved</option><option>Rejected</option><option>Disbursed</option><option>Activated</option></select>' +
+        '<select id="insD"><option value="">All dates</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>' +
+        '<button class="btn btn-sm btn-line" id="insCsv">Download</button></div>' +
+        '<div id="insList"></div>';
+      insDraw();
+    }).catch(function (e) { box.innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; });
+  }
+  function insFiltered() {
+    var q = INS.q.trim().toLowerCase(), cut = INS.days ? Date.now() - Number(INS.days) * 864e5 : 0;
+    return INS.rows.filter(function (x) {
+      if (INS.prod && x.product !== INS.prod) return false;
+      if (cut && x.at < cut) return false;
+      var f = INS.status;
+      if (f === '__click' && !(x.clicks > 0)) return false;
+      if (f === '__noclick' && x.clicks > 0) return false;
+      if (f === '__new' && x.status) return false;
+      if (f && f.charAt(0) !== '_' && x.status !== f) return false;
+      if (q && (x.name + ' ' + x.mobile + ' ' + x.partner + ' ' + x.owner + ' ' + x.ownerName + ' ' + x.lender + ' ' + x.card + ' ' + x.source + ' ' + x.campaign).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function insDraw() {
+    var rows = insFiltered(), shown = rows.slice(0, 200);
+    var h = '<div class="sub" style="margin-bottom:6px">' + rows.length + ' lead' + (rows.length === 1 ? '' : 's') + (rows.length > 200 ? ' (first 200 shown; the download has all)' : '') + '</div>';
+    if (!rows.length) { $('insList').innerHTML = h + '<div class="empty">No leads match.</div>'; return; }
+    h += '<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left;color:#667085"><th>When</th><th>Customer</th><th>Product</th><th>Lender / card</th><th>Partner</th><th>Source</th><th>Status</th><th></th></tr>' +
+      shown.map(function (x) {
+        var went = x.clicks > 0 ? '<span style="color:#1a7f4b">Tapped Apply' + (x.clicks > 1 ? ' ×' + x.clicks : '') + '</span>' : '<span class="sub">Did not tap Apply</span>';
+        return '<tr style="border-top:1px solid #E3E7EF;vertical-align:top"><td>' + fmtDate(x.at) + '</td>' +
+          '<td><b>' + esc(x.name) + '</b><div class="sub">' + esc(x.mobile) + (x.email ? ' · ' + esc(x.email) : '') + '</div></td>' +
+          '<td>' + (x.product === 'CC' ? 'Credit card' : esc(x.loanType || 'Instant loan')) + (x.amount ? '<div class="sub">' + orgInr(x.amount) + '</div>' : '') + '</td>' +
+          '<td>' + esc(x.lender || '—') + (x.card ? '<div class="sub">' + esc(x.card) + '</div>' : '') + '<div>' + went + '</div></td>' +
+          '<td>' + (x.owner ? esc(x.ownerName || x.owner) + '<div class="sub">' + esc(x.owner) + '</div>' : '<span class="sub">' + esc(x.partner || 'Direct') + '</span>') + '</td>' +
+          '<td>' + esc(x.source || '—') + (x.campaign ? '<div class="sub">' + esc(x.campaign) + '</div>' : '') + '</td>' +
+          '<td><b>' + esc(x.status || '—') + '</b>' + (x.disbursed ? '<div class="sub">' + orgInr(x.disbursed) + '</div>' : '') + '</td>' +
+          '<td><button class="btn btn-sm btn-line" data-insset="' + escA(x.id) + '">Change status</button></td></tr>';
+      }).join('') + '</table></div>';
+    $('insList').innerHTML = h;
+  }
+  function insCsv() {
+    var rows = insFiltered(), cols = [['at', 'Date'], ['name', 'Name'], ['mobile', 'Mobile'], ['email', 'Email'], ['product', 'Product'], ['loanType', 'Loan type'], ['amount', 'Amount'], ['lender', 'Lender'], ['card', 'Card'], ['clicks', 'Apply taps'], ['status', 'Status'], ['disbursed', 'Disbursed amount'], ['partner', 'Partner code'], ['owner', 'Owner seat'], ['ownerName', 'Owner name'], ['source', 'Source'], ['campaign', 'Campaign']];
+    function c(v) { v = String(v === undefined || v === null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    var out = [cols.map(function (k) { return k[1]; }).join(',')].concat(rows.map(function (x) {
+      return cols.map(function (k) { return c(k[0] === 'at' ? (x.at ? new Date(x.at).toISOString().slice(0, 19).replace('T', ' ') : '') : (k[0] === 'mobile' ? '\t' + x.mobile : x[k[0]])); }).join(',');
+    })).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + out], { type: 'text/csv' })); a.download = 'instant-card-leads.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  $('insBox').addEventListener('input', function (e) { if (e.target.id === 'insQ') { INS.q = e.target.value; insDraw(); } });
+  $('insBox').addEventListener('change', function (e) {
+    if (e.target.id === 'insP') INS.prod = e.target.value; else if (e.target.id === 'insS') INS.status = e.target.value; else if (e.target.id === 'insD') INS.days = e.target.value; else return;
+    insDraw();
+  });
+  $('insBox').addEventListener('click', function (e) {
+    if (e.target.id === 'insCsv') { insCsv(); return; }
+    var b = e.target.closest('[data-insset]'); if (!b) return;
+    var id = b.getAttribute('data-insset'), lead = INS.rows.filter(function (x) { return x.id === id; })[0]; if (!lead) return;
+    var opts = lead.product === 'CC' ? ['In process', 'Approved', 'Activated', 'Rejected', 'New'] : ['In process', 'Approved', 'Disbursed', 'Rejected', 'New'];
+    var pick = prompt('Status for ' + lead.name + ' (' + (lead.product === 'CC' ? 'credit card' : 'instant loan') + '):\n' + opts.join(' / ') + '\n("New" clears the status)', lead.status || opts[0]);
+    if (pick === null) return;
+    pick = opts.filter(function (o) { return o.toLowerCase() === pick.trim().toLowerCase(); })[0];
+    if (!pick) { showToast('Please type one of the listed statuses', true); return; }
+    var amt = '';
+    if (pick === 'Disbursed') { amt = prompt('Disbursed amount in rupees:', lead.amount || ''); if (amt === null) return; }
+    if (pick === 'Disbursed' || pick === 'Activated') { if (!confirm('This books the partner\'s earning (if the lead belongs to a partner). Continue?')) return; }
+    orgCall('adminInstantSetStatus', { leadId: id, status: pick, amount: amt }).then(function (r) {
+      if (!r.success) { showToast(r.error || 'Not saved', true); return; }
+      showToast('Saved' + (r.earned ? ' · earning booked' : '')); insLoad();
+    }).catch(function (er) { showToast(er.message, true); });
+  });
+
   var _show = orgShow;
   orgShow = function (id) {
-    if (id === 'orgCheck' || id === 'orgClaims' || id === 'orgMela') {
+    if (id === 'orgCheck' || id === 'orgClaims' || id === 'orgMela' || id === 'orgInst') {
       // the base function knows only its own sections: hide everything, show the checklist
       ORG.sec = id;
       document.querySelectorAll('.org-sec').forEach(function (e) { e.classList.toggle('hidden', e.id !== id); });
       if (!ORG.loaded) ORG.loaded = true;
-      if (id === 'orgClaims') clmLoad(); else if (id === 'orgMela') melLoad(); else chkLoad();
+      if (id === 'orgClaims') clmLoad(); else if (id === 'orgMela') melLoad(); else if (id === 'orgInst') insLoad(); else chkLoad();
     } else if (id === 'orgAppr' || id === 'orgSeats') {
       _show(id);
       var other = id === 'orgAppr' ? 'orgSeats' : 'orgAppr';
