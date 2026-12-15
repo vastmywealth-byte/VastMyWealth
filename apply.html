@@ -181,6 +181,10 @@
           <button type="button" class="toggle-btn" data-val="Self-Employed">Self-Employed</button>
         </div>
       </div>
+      <div class="alert hidden" id="wcOffer" style="margin-bottom:14px">
+        <b>Own a business? Try Working Capital.</b> Get up to 150% of your property value, and up to 25% of your annual turnover.
+        <div class="mt12"><button type="button" class="btn btn-primary btn-sm" id="wcOfferBtn">Switch to Working Capital</button></div>
+      </div>
       <div class="field hidden" id="companyTypeField">
         <label for="f_companyType">Type of company<span class="req">*</span></label>
         <select id="f_companyType">
@@ -397,14 +401,9 @@
   }
   renderPartnerBanner();
 
-  // Home Loan & Loan Against Property are offered to DIRECT customers (no referrer)
-  // and on the house partner code's link (FULL_MENU_REF, set in config.js). Every
-  // other partner/banker code keeps HL/LAP hidden. Decided from the code alone —
-  // no backend lookup, so it is correct the moment the page opens.
-  var FULL_MENU_REF = String((window.VMW_CONFIG || {}).FULL_MENU_REF || 'P220576').trim().toUpperCase();
+  // Every loan type (Home Loan and Loan Against Property included) is offered on every link, partner links too.
   function applyLoanTypeMenu() {
-    // HL / LAP: direct customers and the house code only (an ad link with loan=HL|LAP|WC overrides). WC, Startup, Instant and Credit Card: everyone.
-    var full = !REF || String(REF).trim().toUpperCase() === FULL_MENU_REF || ['HL', 'LAP', 'WC'].indexOf(LOAN_PARAM) !== -1;
+    var full = true;
     document.querySelectorAll('#loanToggle button[data-val="HL"], #loanToggle button[data-val="LAP"], #adTiles button[data-val="HL"], #adTiles button[data-val="LAP"]')
       .forEach(function (b) { b.style.display = full ? '' : 'none'; });
   }
@@ -457,6 +456,12 @@
     if (!SE) { S.companyType = null; $('f_companyType').value = ''; $('personCountField').classList.add('hidden'); }
     if (!fromLoanType && (S.loanType === 'PL' || S.loanType === 'BL')) { S.loanType = SE ? 'BL' : 'PL'; setActiveLoanButton(); }
     updateIncomeLabel();
+    updateWcOffer();
+  }
+  // A self-employed customer who chose Loan Against Property is told about Working Capital.
+  function updateWcOffer() {
+    var el = $('wcOffer');
+    if (el) el.classList.toggle('hidden', !(S.loanType === 'LAP' && !S.variant && S.employmentType === 'Self-Employed'));
   }
   function setLoanType(v) {
     S.variant = '';
@@ -466,7 +471,9 @@
     $('propertySection').classList.toggle('hidden', v !== 'LAP' && v !== 'HL');
     if (v === 'PL') setEmployment('Salaried', true);
     else if (v === 'BL') setEmployment('Self-Employed', true);
+    updateWcOffer();
   }
+  if ($('wcOfferBtn')) $('wcOfferBtn').addEventListener('click', function () { setLoanType('WC'); });
   function rememberContact() {   // so instant.html / cards.html open with the details already typed
     try {
       if (val('f_name')) localStorage.setItem('vmw_c_name', val('f_name'));
@@ -532,7 +539,7 @@ function vintageYearsFromStart(v) {
 }
 
 /* ---------- bounce follow-up: cleared? if not, suggest LAP ---------- */
-function canOfferLap() { return !REF || String(REF).trim().toUpperCase() === FULL_MENU_REF; }
+function canOfferLap() { return true; }
 
 function updateBounceAdvice() {
   var b = val('f_bounces'), has = !!b && b !== 'No';
