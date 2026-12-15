@@ -147,6 +147,7 @@ main{padding:14px 12px 60px;max-width:1180px;margin:0 auto}
           <option value="PL">Personal Loan</option><option value="BL">Business Loan</option>
           <option value="HL">Home Loan</option><option value="LAP">Loan Against Property</option>
           <option value="VL">Vehicle Loan</option><option value="EL">Education Loan</option>
+          <option value="IL">Instant Loan</option><option value="CC">Credit Card</option>
         </select>
         <select id="stageFilter">
           <option value="">All stages</option>
@@ -817,17 +818,18 @@ function renderLeads() {
   }).join('');
     if (!leads.length) { container.innerHTML = '<div class="empty">No leads match your filters.</div>'; return; }
 
-  var sent = [], pending = [], hold = [], verify = [];
+  var sent = [], pending = [], hold = [], verify = [], inst = [];
   leads.forEach(function (l) {
     var b = leadBucket(l);
-    (b === 'sent' ? sent : b === 'hold' ? hold : b === 'verify' ? verify : pending).push(l);
+    (b === 'inst' ? inst : b === 'sent' ? sent : b === 'hold' ? hold : b === 'verify' ? verify : pending).push(l);
   });
 
   var buckets = [
     { key: 'verify', label: 'Verify documents', list: verify },
     { key: 'sent', label: 'Sent to DSA', list: sent },
     { key: 'pending', label: 'Pending documents', list: pending },
-    { key: 'hold', label: 'Hold / Reject', list: hold }
+    { key: 'hold', label: 'Hold / Reject', list: hold },
+    { key: 'inst', label: 'Instant & Cards', list: inst }
   ];
   if (!buckets.some(function (b) { return b.key === LEAD_BUCKET; })) LEAD_BUCKET = 'pending';
   var tabsHtml = '<div class="bucket-tabs" style="display:flex;gap:6px;margin:14px 0 4px;">' + buckets.map(function (b) {
@@ -844,6 +846,7 @@ function setLeadBucket(k) { LEAD_BUCKET = k; renderLeads(); }
 
 /* Which of the 3 sections a lead belongs to (state comes from the backend rules engine) */
 function leadBucket(l) {
+  if (l.instant) return 'inst';   // Instant Loan / Credit Card customers: no documents, they apply on the lender's own page
   if (l.leadState === 'Sent to DSA' || sentDsaNames(l).length) return 'sent';
   if (l.leadState === 'Hold' || l.leadState === 'Rejected') return 'hold';
   if (l.leadState === 'Needs Verification') return 'verify';
@@ -889,7 +892,42 @@ function sentDsaNames(l) {
   return out;
 }
 
+/* Instant Loan / Credit Card customer card: lender or card tapped, status drop-down, no documents or DSA actions */
+function instantCardHtml(l) {
+  var idx = ALL_LEADS.indexOf(l), isCC = l.product === 'CC';
+  var isDirect = (l.partnerName === 'Direct' || !l.partnerName);
+  var displayName = isDirect ? esc(l.name || '—') : '<span class="cp">' + esc(l.partnerName) + '</span> — ' + esc(l.name || '—');
+  var opts = ['', 'In process', 'Approved', 'Rejected', isCC ? 'Activated' : 'Disbursed'].map(function (s) {
+    var cur = String(l.status || '');
+    return '<option value="' + esc(s || 'New') + '"' + (s === cur || (!s && !cur) ? ' selected' : '') + '>' + esc(s || 'No status yet') + '</option>';
+  }).join('');
+  return '<div class="card"><div class="card-row" onclick="toggleDetail(this);">' +
+    '<div><div class="name">' + displayName + '</div>' +
+    '<div class="sub">' + esc(l.productLabel || (isCC ? 'Credit Card' : 'Instant Loan')) + (l.loanAmount ? ' · ' + inr(l.loanAmount) : '') + (l.lender ? ' · ' + esc(l.lender) + (l.card ? ' · ' + esc(l.card) : '') : '') + '</div></div>' +
+    '<span class="caret">▼</span></div>' +
+    '<div class="card-detail"><div class="meta-line"><span class="tag ' + stageTagClass(l.stage) + '">' + esc(l.status || l.stage) + '</span>' +
+      '<span class="tag' + (l.clicks > 0 ? ' info' : '') + '">' + (l.clicks > 0 ? 'Went to lender · ' + l.clicks + ' tap' + (l.clicks === 1 ? '' : 's') : 'Has not tapped Apply') + '</span>' +
+      (l.source ? '<span class="tag">' + esc(l.source) + (l.campaign ? ' · ' + esc(l.campaign) : '') + '</span>' : '') + '</div>' +
+    '<div class="meta-line">' + esc(l.mobile || '') + (l.email ? (' · ' + esc(l.email)) : '') + '</div>' +
+    '<div class="icon-row" style="margin-bottom:10px;">' +
+      (l.mobile ? '<a class="icon-btn" href="tel:' + esc(l.mobile) + '" title="Call">☎</a>' : '') +
+      (l.mobile ? '<a class="icon-btn" href="https://wa.me/91' + esc(String(l.mobile).replace(/\D/g, '')) + '" target="_blank" rel="noopener" title="WhatsApp">✓</a>' : '') + '</div>' +
+    '<div class="section-label">Status from the lender\'s report</div>' +
+    '<div style="display:flex;gap:8px;"><select id="instSt_' + idx + '" style="flex:1;" onclick="event.stopPropagation()">' + opts + '</select>' +
+    '<button class="btn btn-line" onclick="event.stopPropagation(); setInstantStatus(' + idx + ')">Update</button></div></div></div>';
+}
+function setInstantStatus(idx) {
+  var l = ALL_LEADS[idx]; if (!l) return;
+  var st = $('instSt_' + idx).value, amount = '';
+  if (st === 'Disbursed') { amount = window.prompt('Disbursed amount (₹):', l.loanAmount || ''); if (!amount) return; }
+  else if (st === 'Activated' && !window.confirm('Mark this card as activated? The partner earning is booked once.')) return;
+  apiPost({ action: 'adminInstantSetStatus', password: ADMIN_PASSWORD, leadId: l.leadId, status: st, amount: amount }).then(function (r) {
+    if (r && r.success) { showToast('Status updated'); reloadLeadsOnly(); } else { showToast((r && r.error) || 'Could not update.', true); }
+  }).catch(function (e) { showToast('Connection error: ' + e.message, true); });
+}
+
 function leadCardHtml(l) {
+  if (l.instant) return instantCardHtml(l);
   var idx = ALL_LEADS.indexOf(l);
   var isDirect = (l.partnerName === 'Direct' || !l.partnerName);
   var displayName = isDirect ? esc(l.name || '—') : '<span class="cp">' + esc(l.partnerName) + '</span> — ' + esc(l.name || '—');
