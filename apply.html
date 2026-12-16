@@ -114,9 +114,16 @@
         <button type="button" data-val="WC">🏢 Working Capital<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to 150% of property value</small></button>
       </div>
     </div>
+    <div class="field hidden" id="adBand"><label>Business turnover last year<span class="req">*</span></label>
+      <div class="loan-toggle band-toggle" id="adBandBtns">
+        <button type="button" data-b="LOW">Below ₹1 crore</button>
+        <button type="button" data-b="HIGH">₹1 crore or more</button>
+        <button type="button" data-b="SAL">I'm salaried</button>
+      </div></div>
+    <div class="alert hidden" id="adGuide" style="margin-bottom:14px"></div>
     <div class="field" id="adAmountField"><label for="a_amount">Loan amount required (₹)<span class="req">*</span></label>
       <input type="text" id="a_amount" inputmode="numeric">
-      <div class="hint" id="adHint" style="display:none;">Up to ₹2 lakh? You will see instant options on the next screen.</div></div>
+      <div class="hint" id="adHint" style="display:none;"></div></div>
     <div class="field" id="adPanField"><label for="a_pan">PAN number<span class="req">*</span></label>
       <input type="text" id="a_pan" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="ABCDE1234F"></div>
     <div id="adError" class="alert hidden"></div>
@@ -163,6 +170,14 @@
       <button type="button" data-val="SU">🚀 Startup Loan</button>
     </div>
     
+    <div class="field hidden" id="fBand"><label>Business turnover last year<span class="req">*</span></label>
+      <div class="loan-toggle band-toggle" id="fBandBtns">
+        <button type="button" data-b="LOW">Below ₹1 crore</button>
+        <button type="button" data-b="HIGH">₹1 crore or more</button>
+        <button type="button" data-b="SAL">I'm salaried</button>
+      </div></div>
+    <div class="alert hidden" id="fGuide" style="margin-bottom:14px"></div>
+
     <div class="card">
       <div class="card-title">Basic details</div>
       <div class="field" style="margin-top:14px;"><label for="f_name">Full name<span class="req">*</span></label><input type="text" id="f_name" autocomplete="name"></div>
@@ -365,12 +380,39 @@
 
   // ?loan=PL|BL|HL|LAP|WC|IL|CC|SU  — lets an ad open straight on one product
   var LOAN_PARAM = String(params.get('loan') || '').trim().toUpperCase();
-  var INSTANT_LIMIT = 200000;   // PL / BL up to this amount go to the instant page
+  var INSTANT_LIMIT = 200000;   // (kept for reference: instant lenders usually offer up to Rs 2 lakh)
   function goExternal(page, seg) {
     var q = [];
     if (REF) q.push('ref=' + encodeURIComponent(REF));
     if (seg) q.push('seg=' + seg);
     location.href = page + (q.length ? '?' + q.join('&') : '');
+  }
+
+  // ---- guided routing: advise first, then show the right option ----
+  //   instant page : Credit Card is its own page; Personal Loan (any amount), Instant, Startup, and Business Loan with turnover below Rs 1 crore
+  //   normal (our team) : Business Loan with turnover of Rs 1 crore or more, Loan Against Property, Home Loan, Working Capital
+  var GUIDE = {
+    PL: 'For a personal loan, the quickest way is our instant lenders. They check eligibility in minutes with very little paperwork. Compare a few lenders and choose the best fit. Instant lenders usually offer up to ₹2 lakh.',
+    BL_LOW: 'For businesses with a turnover below ₹1 crore, instant business-loan lenders are usually the best fit: a quick eligibility check with minimal paperwork. Compare a few lenders and choose the best fit.',
+    BL_HIGH: 'With a turnover of ₹1 crore or more you can look for a bigger limit. Share a few details and our advisor will match you with the right lender.',
+    BL_SAL: 'Business loans are for business owners. For a salaried person the quickest way is a personal loan from our instant lenders. Compare a few and choose the best fit.',
+    LAP: 'A loan against property usually gives a larger amount than an unsecured loan. Share a few details and our advisor will match you with the best lender.',
+    HL: 'Share a few details and our advisor will match you with the best home loan lender for your profile.',
+    WC: 'Working Capital for business owners: get up to 150% of your property value, and up to 25% of your annual turnover.',
+    CC: 'Compare the free cards with no joining fee. Renewal fees are listed on each bank\'s page before you apply.',
+    IL: 'Instant lenders check eligibility in minutes with very little paperwork, usually for up to ₹2 lakh. Compare a few and choose the best fit.',
+    SU: 'Startup loans need only KYC to check eligibility. Compare the lenders and choose the best fit.'
+  };
+  function guideRoute(lt, band) {
+    if (lt === 'CC') return 'cc';
+    if (lt === 'PL' || lt === 'IL' || lt === 'SU') return 'inst';
+    if (lt === 'BL') return band === 'LOW' || band === 'SAL' ? 'inst' : band === 'HIGH' ? 'normal' : 'ask';
+    return 'normal';
+  }
+  function guideSeg(lt, band) { return lt === 'IL' ? '' : (lt === 'BL' && band === 'SAL') ? 'PL' : lt; }
+  function guideText(lt, band) {
+    if (lt === 'BL') return band === 'LOW' ? GUIDE.BL_LOW : band === 'HIGH' ? GUIDE.BL_HIGH : band === 'SAL' ? GUIDE.BL_SAL : 'Tell us your business turnover for last year, so we can suggest the best route.';
+    return GUIDE[lt] || '';
   }
 
   // Contact details come from the server (getRefContact). pname / pmob in old long links
@@ -471,8 +513,26 @@
     $('propertySection').classList.toggle('hidden', v !== 'LAP' && v !== 'HL');
     if (v === 'PL') setEmployment('Salaried', true);
     else if (v === 'BL') setEmployment('Self-Employed', true);
+    if (v !== 'BL') FBAND = '';
     updateWcOffer();
+    updateFormGuide();
   }
+  var FBAND = '';
+  // Advice for the chosen loan type, shown before the form. Instant routes get a button straight to the lenders.
+  function updateFormGuide() {
+    var lt = S.loanType, g = guideText(lt, FBAND), r = guideRoute(lt, FBAND), box = $('fGuide');
+    $('fBand').classList.toggle('hidden', lt !== 'BL');
+    document.querySelectorAll('#fBandBtns button').forEach(function (b) { b.classList.toggle('active', b.dataset.b === FBAND); });
+    if (!g) { box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    box.innerHTML = '<b>' + (r === 'inst' ? 'Our suggestion' : 'How we will help') + '</b><br>' + g.replace(/</g, '&lt;') +
+      (r === 'inst' ? '<div class="mt12"><button type="button" class="btn btn-primary btn-sm" id="fGuideGo">See instant lenders →</button></div>' : '');
+    var go = $('fGuideGo');
+    if (go) go.addEventListener('click', function () { rememberContact(); goExternal('instant.html', guideSeg(lt, FBAND)); });
+  }
+  document.querySelectorAll('#fBandBtns button').forEach(function (b) {
+    b.addEventListener('click', function () { FBAND = b.dataset.b; updateFormGuide(); });
+  });
   if ($('wcOfferBtn')) $('wcOfferBtn').addEventListener('click', function () { setLoanType('WC'); });
   function rememberContact() {   // so instant.html / cards.html open with the details already typed
     try {
@@ -634,11 +694,10 @@ $('bounceAdvice').addEventListener('click', function (e) {
   $('submitBtn').addEventListener('click', function () {
     VMW.hideMsg($('formError'));
     $('dupNotice').classList.add('hidden');
-    // Personal / Business loans up to Rs 2 lakh go to the instant page (right track from the start)
-    var amtNow = parseFloat(num('f_loanAmount'));
-    if ((S.loanType === 'PL' || S.loanType === 'BL') && amtNow > 0 && amtNow <= INSTANT_LIMIT) {
-      rememberContact(); goExternal('instant.html', S.loanType); return;
-    }
+    // Personal Loans and Business Loans with turnover below Rs 1 crore go to the instant page (right track from the start)
+    var fr = guideRoute(S.loanType, FBAND);
+    if (fr === 'inst') { rememberContact(); goExternal('instant.html', guideSeg(S.loanType, FBAND)); return; }
+    if (fr === 'ask') { VMW.showMsg($('formError'), 'Please tell us your business turnover for last year (above, under the loan type).', 'error'); $('fBand').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     var profile = validateAndBuild();
     if (!profile) return;
     show(['loadingState']);
@@ -972,24 +1031,28 @@ function renderQuickLenders(list, lt) {
   goStep('adres', true);
 }
 
-// Which way does this choice go?  'cc' = cards page, 'inst' = instant page, 'normal' = the usual process
-function quickRoute() {
-  var lt = $('a_loanType').value, amt = parseFloat(num('a_amount'));
-  if (lt === 'CC') return 'cc';
-  if (lt === 'SU' || lt === 'IL') return 'inst';
-  if ((lt === 'PL' || lt === 'BL') && amt > 0 && amt <= INSTANT_LIMIT) return 'inst';
-  return 'normal';
-}
+// Which way does this choice go?  'cc' = cards page, 'inst' = instant page, 'ask' = Business Loan needs the turnover answer first, 'normal' = our team
+var QBAND = '';
+function quickRoute() { return guideRoute($('a_loanType').value, QBAND); }
 function updateQuickRoute() {
-  var lt = $('a_loanType').value, r = quickRoute();
+  var lt = $('a_loanType').value, r = quickRoute(), g = guideText(lt, QBAND);
+  if (lt !== 'BL') QBAND = '';
   document.querySelectorAll('#adTiles button').forEach(function (b) { b.classList.toggle('active', b.dataset.val === lt); });
-  $('adAmountField').style.display = (lt === 'CC' || lt === 'SU' || lt === 'IL') ? 'none' : '';
+  $('adBand').classList.toggle('hidden', lt !== 'BL');
+  document.querySelectorAll('#adBandBtns button').forEach(function (b) { b.classList.toggle('active', b.dataset.b === QBAND); });
+  $('adAmountField').style.display = (!lt || r !== 'normal' || lt === 'BL' && !QBAND) ? 'none' : '';
   $('adPanField').style.display = (!lt || r !== 'normal') ? 'none' : '';
-  $('adHint').style.display = (lt === 'PL' || lt === 'BL') && r === 'normal' ? '' : 'none';
-  $('adGoBtn').textContent = r === 'cc' ? 'See banks and cards →' : r === 'inst' ? 'Continue →' : 'Check Eligibility';
+  $('adHint').style.display = 'none';
+  var box = $('adGuide');
+  if (g) { box.classList.remove('hidden'); box.innerHTML = '<b>' + (r === 'inst' || r === 'cc' ? 'Our suggestion' : 'How we will help') + '</b><br>' + g.replace(/</g, '&lt;'); }
+  else box.classList.add('hidden');
+  $('adGoBtn').textContent = r === 'cc' ? 'See banks and cards →' : r === 'inst' ? (lt === 'IL' || lt === 'SU' || lt === 'PL' || lt === 'BL' ? 'See instant lenders →' : 'Continue →') : r === 'ask' ? 'Continue' : 'Check Eligibility';
 }
 document.querySelectorAll('#adTiles button').forEach(function (b) {
   b.addEventListener('click', function () { $('a_loanType').value = b.dataset.val; updateQuickRoute(); });
+});
+document.querySelectorAll('#adBandBtns button').forEach(function (b) {
+  b.addEventListener('click', function () { QBAND = b.dataset.b; updateQuickRoute(); });
 });
 $('a_amount').addEventListener('input', updateQuickRoute);
 
@@ -998,7 +1061,8 @@ $('adGoBtn').addEventListener('click', function () {
   var pan = val('a_pan').toUpperCase(), lt = val('a_loanType'), amt = num('a_amount'), route = quickRoute();
   if (!lt) { VMW.showMsg(err, 'Please choose what you need.', 'error'); return; }
   if (route === 'cc') { goExternal('cards.html', ''); return; }
-  if (route === 'inst') { goExternal('instant.html', lt === 'IL' ? '' : lt); return; }
+  if (route === 'inst') { goExternal('instant.html', guideSeg(lt, QBAND)); return; }
+  if (route === 'ask') { VMW.showMsg(err, 'Please tell us your business turnover for last year.', 'error'); return; }
   if (!(parseFloat(amt) > 0)) { VMW.showMsg(err, 'Please enter the loan amount.', 'error'); return; }
   if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) { VMW.showMsg(err, 'Please enter a valid PAN, like ABCDE1234F.', 'error'); return; }
   S.pan = pan; S.quickLoan = lt; S.quickAmount = amt;
