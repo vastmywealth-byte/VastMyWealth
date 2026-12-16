@@ -505,7 +505,13 @@
   // start
   var start = P.get('lang') || lsGet('vmw_lang') || 'en';
   setLang(start, false);
-  load('IL', 'ALL', 'vmw_mela_il', paintIL);
+  // ?seg=PL / BL / SU (from a WhatsApp button) opens on that category
+  var seg0 = String(P.get('seg') || '').toUpperCase();
+  if (seg0 === 'PL' || seg0 === 'BL' || seg0 === 'SU') {
+    SEG = seg0;
+    document.querySelectorAll('#segTabs button').forEach(function (x) { x.classList.toggle('on', x.dataset.seg === SEG); });
+  }
+  load('IL', SEG, 'vmw_mela_il' + (SEG === 'ALL' ? '' : '_' + SEG), paintIL);
   // Instant Loan / Personal / Business / Startup buttons: each shows its own lenders and opens the instant page on that segment
   $('segTabs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.dataset.seg === SEG) return;
