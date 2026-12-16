@@ -140,31 +140,8 @@ main{padding:14px 12px 60px;max-width:1180px;margin:0 auto}
   <main>
     <!-- ============ LEADS ============ -->
     <div id="tabLeads" class="tab-pane">
-      <div class="stats-row" id="leadsStats"></div>
       <div class="toolbar">
-        <select id="productFilter">
-          <option value="">All loan types</option>
-          <option value="PL">Personal Loan</option><option value="BL">Business Loan</option>
-          <option value="HL">Home Loan</option><option value="LAP">Loan Against Property</option>
-          <option value="VL">Vehicle Loan</option><option value="EL">Education Loan</option>
-          <option value="IL">Instant Loan</option><option value="CC">Credit Card</option>
-        </select>
-        <select id="stageFilter">
-          <option value="">All stages</option>
-          <option value="No activity yet">No activity yet</option>
-          <option value="In process">In process</option>
-          <option value="Approved">Approved</option>
-          <option value="Disbursed">Disbursed</option>
-          <option value="Rejected">Rejected</option>
-        </select>
-        <select id="docFilter">
-          <option value="">All documents</option>
-          <option value="Pending">Documents pending</option>
-          <option value="Submitted">Documents submitted</option>
-        </select>
         <input type="text" id="stateFilter" placeholder="State">
-        <label><input type="checkbox" id="attentionFilter"> Needs attention only</label>
-        <label><input type="checkbox" id="awaitingFilter"> Awaiting updates only</label>
         <label><input type="checkbox" id="showHiddenCheckbox"> Show hidden</label>
       </div>
       <div id="leadsContainer"><div class="empty">Loading leads…</div></div>
@@ -791,62 +768,53 @@ function stageTagClass(stage) {
 
 function renderLeads() {
   var q = ($('globalSearch').value || '').toLowerCase();
-  var productF = $('productFilter').value, stageF = $('stageFilter').value, docF = $('docFilter').value, stateF = ($('stateFilter').value || '').toLowerCase();
+  var stateF = ($('stateFilter').value || '').toLowerCase();
   var container = $('leadsContainer');
   var leads = ALL_LEADS.filter(function (l) {
     if (q) { var hay = ((l.name || '') + ' ' + (l.companyName || '') + ' ' + (l.mobile || '')).toLowerCase(); if (hay.indexOf(q) === -1) return false; }
-    if (productF && l.product !== productF) return false;
-    if (stageF && l.stage !== stageF) return false;
-    if (docF && l.documentStatus !== docF) return false;
     if (stateF && (l.state || '').toLowerCase().indexOf(stateF) === -1) return false;
-    if ($('attentionFilter').checked && !l.needsAttention) return false;
-    if ($('awaitingFilter').checked && !l.pendingParties) return false;
     return true;
   });
   leads.sort(function (a, b) { return idSortKey(b.leadId) - idSortKey(a.leadId); });
-  var counts = { total: ALL_LEADS.length, pending: 0, attention: 0, awaiting: 0, disbursed: 0, rejected: 0 };
-  ALL_LEADS.forEach(function (l) {
-  if (l.documentStatus === 'Pending') counts.pending++;
-  if (l.stage === 'Disbursed') counts.disbursed++;
-  if (l.stage === 'Rejected') counts.rejected++;
-  if (l.needsAttention) counts.attention++;
-  if (l.pendingParties) counts.awaiting++;
-});
-  $('leadsStats').innerHTML = ['total', 'pending', 'attention', 'awaiting', 'disbursed', 'rejected'].map(function (k) {
-    var lbl = { total: 'Total leads', pending: 'Docs pending', attention: 'Needs attention', disbursed: 'Disbursed', rejected: 'Rejected', awaiting: 'Awaiting updates' }[k];
-    return '<div class="stat-box"><b>' + counts[k] + '</b><span>' + lbl + '</span></div>';
-  }).join('');
-    if (!leads.length) { container.innerHTML = '<div class="empty">No leads match your filters.</div>'; return; }
+  var nAttn = leads.filter(function (l) { return l.needsAttention; }).length, nAwait = leads.filter(function (l) { return l.pendingParties; }).length;
+  var shown = leads.filter(function (l) { return (!LEAD_FLAG_ATTN || l.needsAttention) && (!LEAD_FLAG_AWAIT || l.pendingParties); });
 
-  var sent = [], pending = [], hold = [], verify = [], inst = [];
-  leads.forEach(function (l) {
-    var b = leadBucket(l);
-    (b === 'inst' ? inst : b === 'sent' ? sent : b === 'hold' ? hold : b === 'verify' ? verify : pending).push(l);
-  });
-
+  // ONE menu, in the order a lead travels: verify -> pending documents -> sent to DSA -> disbursed; Hold / Reject and Instant & Cards beside it
+  var groups = { verify: [], pending: [], sent: [], done: [], hold: [], inst: [] };
+  shown.forEach(function (l) { groups[leadBucket(l)].push(l); });
   var buckets = [
-    { key: 'verify', label: 'Verify documents', list: verify },
-    { key: 'sent', label: 'Sent to DSA', list: sent },
-    { key: 'pending', label: 'Pending documents', list: pending },
-    { key: 'hold', label: 'Hold / Reject', list: hold },
-    { key: 'inst', label: 'Instant & Cards', list: inst }
+    { key: 'verify', label: 'Verify documents' }, { key: 'pending', label: 'Pending documents' },
+    { key: 'sent', label: 'Sent to DSA' }, { key: 'done', label: 'Disbursed' },
+    { key: 'hold', label: 'Hold / Rejected' }, { key: 'inst', label: 'Instant & Cards' }
   ];
+  if (!LEAD_BUCKET_SET) { LEAD_BUCKET_SET = true; LEAD_BUCKET = groups.verify.length ? 'verify' : 'pending'; }
   if (!buckets.some(function (b) { return b.key === LEAD_BUCKET; })) LEAD_BUCKET = 'pending';
-  var tabsHtml = '<div class="bucket-tabs" style="display:flex;gap:6px;margin:14px 0 4px;">' + buckets.map(function (b) {
-    var on = b.key === LEAD_BUCKET;
-    return '<button type="button" onclick="setLeadBucket(\'' + b.key + '\')" style="flex:1;padding:10px 6px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;border:1px solid ' +
+  function chip(on, label, n, fn, cls) {
+    return '<button type="button" onclick="' + fn + '" style="padding:7px 11px;border-radius:999px;font-weight:600;font-size:12.5px;cursor:pointer;border:1px solid ' + (on ? '#B42318' : 'var(--line,#d0d5dd)') +
+      ';background:' + (on ? '#FDECEA' : 'transparent') + ';color:' + (on ? '#B42318' : 'inherit') + ';">' + label + ' (' + n + ')</button>';
+  }
+  var tabsHtml = '<div class="bucket-tabs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px;">' + buckets.map(function (b) {
+    var on = b.key === LEAD_BUCKET, n = groups[b.key].length;
+    return '<button type="button" onclick="setLeadBucket(\'' + b.key + '\')" style="padding:10px 6px;border-radius:10px;font-weight:600;font-size:13px;line-height:1.25;cursor:pointer;border:1px solid ' +
       (on ? 'var(--navy,#16233F)' : 'var(--line,#d0d5dd)') + ';background:' + (on ? 'var(--navy,#16233F)' : 'transparent') + ';color:' + (on ? '#fff' : 'inherit') + ';">' +
-      esc(b.label) + ' (' + b.list.length + ')</button>';
-  }).join('') + '</div>';
-  var cur = buckets.filter(function (b) { return b.key === LEAD_BUCKET; })[0];
-  container.innerHTML = tabsHtml + (cur.list.length ? cur.list.map(leadCardHtml).join('') : '<div class="empty">No leads in this section.</div>');
+      esc(b.label) + '<br><b style="font-size:15px;">' + n + '</b></button>';
+  }).join('') + '</div>' +
+  '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-size:12.5px;color:var(--muted,#667085);">' +
+    '<span>Total ' + leads.length + ' leads</span>' +
+    chip(LEAD_FLAG_ATTN, 'Needs attention', nAttn, 'toggleLeadFlag(\'attn\')') + chip(LEAD_FLAG_AWAIT, 'Awaiting updates', nAwait, 'toggleLeadFlag(\'await\')') + '</div>';
+  var cur = groups[LEAD_BUCKET];
+  container.innerHTML = tabsHtml + (cur.length ? cur.map(leadCardHtml).join('') : '<div class="empty">No leads in this section.</div>');
 }
+var LEAD_FLAG_ATTN = false, LEAD_FLAG_AWAIT = false, LEAD_BUCKET_SET = false;
+function toggleLeadFlag(k) { if (k === 'attn') LEAD_FLAG_ATTN = !LEAD_FLAG_ATTN; else LEAD_FLAG_AWAIT = !LEAD_FLAG_AWAIT; renderLeads(); }
 var LEAD_BUCKET = 'pending';
 function setLeadBucket(k) { LEAD_BUCKET = k; renderLeads(); }
 
 /* Which of the 3 sections a lead belongs to (state comes from the backend rules engine) */
 function leadBucket(l) {
   if (l.instant) return 'inst';   // Instant Loan / Credit Card customers: no documents, they apply on the lender's own page
+  if (l.stage === 'Disbursed') return 'done';                                   // a DSA or lender disbursed it
+  if (l.stage === 'Rejected' && (sentDsaNames(l).length || (l.pipeline || []).length)) return 'hold';   // every DSA / lender rejected it
   if (l.leadState === 'Sent to DSA' || sentDsaNames(l).length) return 'sent';
   if (l.leadState === 'Hold' || l.leadState === 'Rejected') return 'hold';
   if (l.leadState === 'Needs Verification') return 'verify';
@@ -859,6 +827,7 @@ function leadStateTags(l) {
   else if (l.leadState === 'Ready') t += '<span class="tag ok">Ready — sends at next 9 AM run</span>';
   else if (l.leadState === 'Hold') t += '<span class="tag bad">Hold</span>';
   else if (l.leadState === 'Rejected') t += '<span class="tag bad">Rejected</span>';
+  else if (l.stage === 'Rejected' && leadBucket(l) === 'hold') t += '<span class="tag bad">Rejected by ' + esc(sentDsaNames(l).join(', ') || 'lender') + '</span>';
   else if (l.leadState === 'Sent to DSA') t += '<span class="tag info">Sent to DSA</span>';
   else if (!l.leadState && leadBucket(l) === 'pending') t += '<span class="tag">Older lead — send manually</span>';
   if (l.startup) t += '<span class="tag info">Startup</span>';
@@ -950,6 +919,7 @@ function leadCardHtml(l) {
           (l.hidden ? '<span class="tag">Hidden</span>' : '') +
           (l.processingBank ? '<span class="tag info">' + esc(l.processingBank) + '</span>' : '') +
           dsas.map(function (n) { return '<span class="tag info">DSA: ' + esc(n) + '</span>'; }).join('') +
+          (leadBucket(l) === 'sent' ? (l.pipeline || []).filter(function (p) { return p.status === 'Rejected'; }).map(function (p) { return '<span class="tag bad">Rejected by ' + esc(p.assignedDsa || p.lender || 'lender') + '</span>'; }).join('') : '') +
           (activeClaim ? '<span class="tag info">With ' + esc(activeClaim.bankerName) + (activeClaim.dsaName ? (' · DSA ' + esc(activeClaim.dsaName)) : '') + '</span>' : '') +
           (l.category ? '<span class="tag">Cat ' + esc(l.category) + '</span>' : '') +
           '<span class="tag' + (l.commissionPercent === 100 ? ' ok' : '') + '">VMW share ' + esc(l.commissionPercent) + '%</span>' +
@@ -969,7 +939,7 @@ function leadCardHtml(l) {
         (l.leadState === 'Needs Verification' ? ('<div style="display:flex;gap:8px;margin-top:8px;">' +
           '<button class="btn btn-line" style="flex:1;" onclick="event.stopPropagation(); verifyLead(' + idx + ', true)">✅ Documents OK — release</button>' +
           '<button class="btn btn-line" style="flex:1;" onclick="event.stopPropagation(); verifyLead(' + idx + ', false)">Documents not OK</button></div>') : '') +
-        (leadBucket(l) !== 'sent' ? ('<div style="display:flex;gap:8px;margin-top:8px;">' +
+        (['verify', 'pending', 'hold'].indexOf(leadBucket(l)) !== -1 ? ('<div style="display:flex;gap:8px;margin-top:8px;">' +
           '<button class="btn btn-line" style="flex:1;" onclick="event.stopPropagation(); setLeadState(' + idx + ', \'Release\')">Release to DSA</button>' +
           '<button class="btn btn-line" style="flex:1;" onclick="event.stopPropagation(); setLeadState(' + idx + ', \'Hold\')">Hold</button>' +
           '<button class="btn btn-line" style="flex:1;" onclick="event.stopPropagation(); setLeadState(' + idx + ', \'Rejected\')">Reject</button></div>') : '') +
@@ -1362,7 +1332,6 @@ $('followUpRows').addEventListener('change', function (e) {
 $('remindPendingBtn').addEventListener('click', function () {
   sendReminders(CURRENT_LEAD._followUps.filter(function (f) { return f.pending && f.email; }), this);
 });
-$('awaitingFilter').addEventListener('change', renderLeads);
 /* ================= BANKERS ================= */
 function loadBankers() {
   $('bankersContainer').innerHTML = '<div class="empty">Loading bankers…</div>';
@@ -2010,11 +1979,7 @@ $("logoutBtn").addEventListener("click", function () {
   localStorage.removeItem('vmw_admin_cache');
   location.reload();
 });
-$("productFilter").addEventListener("change", renderLeads);
-$("stageFilter").addEventListener("change", renderLeads);
-$("docFilter").addEventListener("change", renderLeads);
 $("stateFilter").addEventListener("input", renderLeads);
-$("attentionFilter").addEventListener("change", renderLeads);
 $("showHiddenCheckbox").addEventListener("change", reloadLeadsOnly);
 </script>
 <script src="admin-org-ranks.js"></script>
