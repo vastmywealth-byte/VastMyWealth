@@ -3,7 +3,6 @@
 <head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56DBKLSD"></script>
 <meta charset="UTF-8">
-<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Loan Mela — Loan for All | VastMyWealth Digital</title>
 <meta name="description" content="Loan for All. Check eligibility with multiple lenders: instant loans, working capital against property, credit cards and more.">
@@ -66,6 +65,10 @@
   .sec h2{font-size:21px;line-height:1.25;color:#fff;margin-bottom:4px}
   .sec .sub{font-size:14px;color:var(--muted);margin-bottom:14px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .segtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .segtabs button{font:inherit;font-weight:700;font-size:13.5px;padding:10px 6px;border-radius:12px;border:1.5px solid #E2E6EE;background:#fff;color:#0B1A38;cursor:pointer;transition:transform .15s,background .15s,color .15s,border-color .15s}
+  .segtabs button:active{transform:scale(.97)}
+  .segtabs button.on{background:#0B1A38;color:#F2DFB0;border-color:#B8863B;box-shadow:0 2px 10px rgba(184,134,59,.35)}
   .tile{display:flex;align-items:center;justify-content:center;min-height:84px;padding:10px;border-radius:14px;background:#fff;border:1px solid #E2E6EE;color:#0B1A38;text-decoration:none;font-weight:700;font-size:15px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .12s}
   .tile:active{transform:scale(.97)}
   .tile img{height:auto;width:auto;max-height:52px;max-width:100%;min-width:40px;object-fit:contain;display:block}
@@ -175,6 +178,12 @@
   <section class="sec rv" id="s1">
     <h2 data-k="s1t">Instant Loans · Loan on KYC · Start-up Loans</h2>
     <p class="sub" data-k="s1s">Tap a lender to apply. You can come back here after applying.</p>
+    <div class="segtabs" id="segTabs" role="tablist">
+      <button type="button" class="on" data-seg="ALL" data-k="tIL">Instant Loan</button>
+      <button type="button" data-seg="PL" data-k="pl">Personal Loan</button>
+      <button type="button" data-seg="BL" data-k="bl">Business Loan</button>
+      <button type="button" data-seg="SU" data-k="tSU">Startup Loan</button>
+    </div>
     <div class="grid2" id="ilGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
 
@@ -216,7 +225,6 @@
   <section class="sec rv" id="s4">
     <h2 data-k="s4t">Other Loans</h2>
     <div class="others" style="margin-top:12px">
-      <a data-loan="PL" href="#" data-k="pl">Personal Loan</a>
       <a data-loan="BL" href="#" data-k="bl">Business Loan</a>
       <a data-loan="HL" href="#" data-k="hl">Home Loan</a>
       <a data-loan="LAP" href="#" data-k="lap">Loan Against Property</a>
@@ -257,7 +265,7 @@
       s1t:'Instant Loans · Loan on KYC · Start-up Loans', s1s:'Tap a lender to apply. You can come back here after applying.',
       s2t:'Unlock your property value!', s2h:'Working Capital for Business Owners', s2s:'Get up to 150% of property value', s2b:'Apply now',
       s3t:'Credit Cards', s3s:'Choose your bank to see cards and apply', s4t:'Other Loans',
-      pl:'Personal Loan', bl:'Business Loan', hl:'Home Loan', lap:'Loan Against Property',
+      tIL:'Instant Loan', tSU:'Startup Loan', pl:'Personal Loan', bl:'Business Loan', hl:'Home Loan', lap:'Loan Against Property',
       foot1:"Final approval, loan amount, interest rate and credit time are decided by the lender. *Credit time depends on the lender's checks and is not guaranteed.",
       foot2:'By continuing you agree to share your details with Vast Wealth Advisors Pvt Ltd and its partner lenders (including Urban Money) so that your enquiry can be processed and you can be contacted, and you accept the Terms and Privacy Policy.',
       terms:'Terms', privacy:'Privacy Policy' },
@@ -266,7 +274,7 @@
       s1t:'इंस्टैंट लोन · KYC पर लोन · स्टार्ट-अप लोन', s1s:'आवेदन के लिए लेंडर चुनें। आवेदन के बाद आप यहाँ वापस आ सकते हैं।',
       s2t:'अपनी प्रॉपर्टी की कीमत का लाभ उठाएँ!', s2h:'व्यापारियों के लिए वर्किंग कैपिटल', s2s:'प्रॉपर्टी की कीमत का 150% तक पाएँ', s2b:'अभी आवेदन करें',
       s3t:'क्रेडिट कार्ड', s3s:'कार्ड देखने और आवेदन के लिए अपना बैंक चुनें', s4t:'अन्य लोन',
-      pl:'पर्सनल लोन', bl:'बिज़नेस लोन', hl:'होम लोन', lap:'प्रॉपर्टी पर लोन',
+      tIL:'इंस्टैंट लोन', tSU:'स्टार्ट-अप लोन', pl:'पर्सनल लोन', bl:'बिज़नेस लोन', hl:'होम लोन', lap:'प्रॉपर्टी पर लोन',
       foot1:'अंतिम मंज़ूरी, लोन राशि, ब्याज दर और राशि जमा होने का समय संबंधित लेंडर तय करता है। *राशि जमा होने का समय लेंडर की जाँच पर निर्भर है और इसकी गारंटी नहीं है।',
       foot2:'आगे बढ़कर आप अपनी जानकारी Vast Wealth Advisors Pvt Ltd और उसके साझेदार लेंडर्स (Urban Money सहित) के साथ साझा करने तथा संपर्क किए जाने की सहमति देते हैं, और नियम व गोपनीयता नीति स्वीकार करते हैं।',
       terms:'नियम व शर्तें', privacy:'गोपनीयता नीति' },
@@ -275,7 +283,7 @@
       s1t:'इन्स्टंट लोन · KYC वर कर्ज · स्टार्ट-अप लोन', s1s:'अर्जासाठी कर्जदाता निवडा. अर्ज केल्यानंतर तुम्ही इथे परत येऊ शकता.',
       s2t:'तुमच्या मालमत्तेच्या मूल्याचा लाभ घ्या!', s2h:'व्यावसायिकांसाठी खेळते भांडवल', s2s:'मालमत्तेच्या मूल्याच्या 150% पर्यंत मिळवा', s2b:'आता अर्ज करा',
       s3t:'क्रेडिट कार्ड', s3s:'कार्ड पाहण्यासाठी आणि अर्ज करण्यासाठी बँक निवडा', s4t:'इतर कर्जे',
-      pl:'वैयक्तिक कर्ज', bl:'बिझनेस लोन', hl:'होम लोन', lap:'मालमत्तेवर कर्ज',
+      tIL:'इन्स्टंट लोन', tSU:'स्टार्ट-अप लोन', pl:'वैयक्तिक कर्ज', bl:'बिझनेस लोन', hl:'होम लोन', lap:'मालमत्तेवर कर्ज',
       foot1:'अंतिम मंजुरी, कर्जाची रक्कम, व्याजदर आणि रक्कम जमा होण्याची वेळ संबंधित कर्जदाता ठरवतो. *रक्कम जमा होण्याची वेळ कर्जदात्याच्या तपासणीवर अवलंबून असून तिची हमी नाही.',
       foot2:'पुढे जाऊन तुम्ही तुमची माहिती Vast Wealth Advisors Pvt Ltd आणि त्यांच्या भागीदार कर्जदात्यांसोबत (Urban Money सह) शेअर करण्यास व संपर्क साधण्यास संमती देता, तसेच अटी व गोपनीयता धोरण मान्य करता.',
       terms:'अटी व शर्ती', privacy:'गोपनीयता धोरण' },
@@ -284,7 +292,7 @@
       s1t:'ઇન્સ્ટન્ટ લોન · KYC પર લોન · સ્ટાર્ટ-અપ લોન', s1s:'અરજી માટે લેન્ડર પસંદ કરો. અરજી પછી તમે અહીં પાછા આવી શકો છો.',
       s2t:'તમારી મિલકતની કિંમતનો લાભ લો!', s2h:'વ્યવસાયીઓ માટે વર્કિંગ કેપિટલ', s2s:'મિલકતની કિંમતના 150% સુધી મેળવો', s2b:'હમણાં અરજી કરો',
       s3t:'ક્રેડિટ કાર્ડ', s3s:'કાર્ડ જોવા અને અરજી કરવા તમારી બેંક પસંદ કરો', s4t:'અન્ય લોન',
-      pl:'પર્સનલ લોન', bl:'બિઝનેસ લોન', hl:'હોમ લોન', lap:'પ્રોપર્ટી સામે લોન',
+      tIL:'ઇન્સ્ટન્ટ લોન', tSU:'સ્ટાર્ટ-અપ લોન', pl:'પર્સનલ લોન', bl:'બિઝનેસ લોન', hl:'હોમ લોન', lap:'પ્રોપર્ટી સામે લોન',
       foot1:'અંતિમ મંજૂરી, લોનની રકમ, વ્યાજ દર અને રકમ જમા થવાનો સમય સંબંધિત લેન્ડર નક્કી કરે છે. *રકમ જમા થવાનો સમય લેન્ડરની તપાસ પર આધારિત છે અને તેની ખાતરી નથી.',
       foot2:'આગળ વધીને તમે તમારી વિગતો Vast Wealth Advisors Pvt Ltd અને તેના ભાગીદાર લેન્ડર્સ (Urban Money સહિત) સાથે શેર કરવા અને સંપર્ક કરવા માટે સંમતિ આપો છો, તેમજ શરતો અને ગોપનીયતા નીતિ સ્વીકારો છો.',
       terms:'શરતો', privacy:'ગોપનીયતા નીતિ' },
@@ -293,7 +301,7 @@
       s1t:'ഇൻസ്റ്റന്റ് ലോൺ · KYC-യിൽ ലോൺ · സ്റ്റാർട്ടപ്പ് ലോൺ', s1s:'അപേക്ഷിക്കാൻ ലെൻഡറെ തിരഞ്ഞെടുക്കുക. അപേക്ഷിച്ച ശേഷം ഇവിടേക്ക് മടങ്ങാം.',
       s2t:'നിങ്ങളുടെ വസ്തുവിന്റെ മൂല്യം പ്രയോജനപ്പെടുത്തൂ!', s2h:'ബിസിനസുകാർക്ക് വർക്കിംഗ് ക്യാപിറ്റൽ', s2s:'വസ്തുവിന്റെ മൂല്യത്തിന്റെ 150% വരെ നേടൂ', s2b:'ഇപ്പോൾ അപേക്ഷിക്കുക',
       s3t:'ക്രെഡിറ്റ് കാർഡുകൾ', s3s:'കാർഡുകൾ കാണാനും അപേക്ഷിക്കാനും ബാങ്ക് തിരഞ്ഞെടുക്കുക', s4t:'മറ്റ് വായ്പകൾ',
-      pl:'പേഴ്സണൽ ലോൺ', bl:'ബിസിനസ് ലോൺ', hl:'ഹോം ലോൺ', lap:'വസ്തുവിന്മേൽ വായ്പ',
+      tIL:'ഇൻസ്റ്റന്റ് ലോൺ', tSU:'സ്റ്റാർട്ട്-അപ് ലോൺ', pl:'പേഴ്സണൽ ലോൺ', bl:'ബിസിനസ് ലോൺ', hl:'ഹോം ലോൺ', lap:'വസ്തുവിന്മേൽ വായ്പ',
       foot1:'അന്തിമ അംഗീകാരം, വായ്പാ തുക, പലിശ നിരക്ക്, തുക ലഭിക്കുന്ന സമയം എന്നിവ ബന്ധപ്പെട്ട ലെൻഡർ തീരുമാനിക്കുന്നതാണ്. *തുക ലഭിക്കുന്ന സമയം ലെൻഡറുടെ പരിശോധനയെ ആശ്രയിച്ചിരിക്കും, ഉറപ്പു നൽകുന്നില്ല.',
       foot2:'തുടരുന്നതിലൂടെ നിങ്ങളുടെ വിവരങ്ങൾ Vast Wealth Advisors Pvt Ltd, അതിന്റെ പങ്കാളി ലെൻഡർമാർ (Urban Money ഉൾപ്പെടെ) എന്നിവരുമായി പങ്കിടാനും ബന്ധപ്പെടാനും നിങ്ങൾ സമ്മതിക്കുന്നു; നിബന്ധനകളും സ്വകാര്യതാ നയവും അംഗീകരിക്കുന്നു.',
       terms:'നിബന്ധനകൾ', privacy:'സ്വകാര്യതാ നയം' },
@@ -302,7 +310,7 @@
       s1t:'ఇన్‌స్టంట్ లోన్ · KYCపై లోన్ · స్టార్టప్ లోన్', s1s:'దరఖాస్తు కోసం లెండర్‌ను ఎంచుకోండి. దరఖాస్తు తర్వాత ఇక్కడికి తిరిగి రావచ్చు.',
       s2t:'మీ ఆస్తి విలువను ఉపయోగించుకోండి!', s2h:'వ్యాపారులకు వర్కింగ్ క్యాపిటల్', s2s:'ఆస్తి విలువలో 150% వరకు పొందండి', s2b:'ఇప్పుడే దరఖాస్తు చేయండి',
       s3t:'క్రెడిట్ కార్డులు', s3s:'కార్డులు చూసి దరఖాస్తు చేయడానికి బ్యాంకును ఎంచుకోండి', s4t:'ఇతర లోన్లు',
-      pl:'పర్సనల్ లోన్', bl:'బిజినెస్ లోన్', hl:'హోమ్ లోన్', lap:'ఆస్తిపై లోన్',
+      tIL:'ఇన్‌స్టంట్ లోన్', tSU:'స్టార్టప్ లోన్', pl:'పర్సనల్ లోన్', bl:'బిజినెస్ లోన్', hl:'హోమ్ లోన్', lap:'ఆస్తిపై లోన్',
       foot1:'తుది ఆమోదం, లోన్ మొత్తం, వడ్డీ రేటు, డబ్బు జమ అయ్యే సమయం సంబంధిత లెండర్ నిర్ణయిస్తారు. *డబ్బు జమ అయ్యే సమయం లెండర్ తనిఖీలపై ఆధారపడి ఉంటుంది, హామీ లేదు.',
       foot2:'కొనసాగడం ద్వారా మీ వివరాలను Vast Wealth Advisors Pvt Ltd మరియు దాని భాగస్వామ్య లెండర్లు (Urban Money సహా)తో పంచుకోవడానికి, సంప్రదించడానికి మీరు అంగీకరిస్తున్నారు; నిబంధనలు, గోప్యతా విధానాన్ని ఆమోదిస్తున్నారు.',
       terms:'నిబంధనలు', privacy:'గోప్యతా విధానం' },
@@ -311,7 +319,7 @@
       s1t:'இன்ஸ்டன்ட் லோன் · KYC-யில் கடன் · ஸ்டார்ட்-அப் லோன்', s1s:'விண்ணப்பிக்க கடன் வழங்குநரைத் தேர்ந்தெடுக்கவும். விண்ணப்பித்த பின் இங்கே திரும்பலாம்.',
       s2t:'உங்கள் சொத்தின் மதிப்பைப் பயன்படுத்துங்கள்!', s2h:'தொழிலதிபர்களுக்கு வொர்க்கிங் கேப்பிடல்', s2s:'சொத்து மதிப்பில் 150% வரை பெறுங்கள்', s2b:'இப்போது விண்ணப்பிக்கவும்',
       s3t:'கிரெடிட் கார்டுகள்', s3s:'கார்டுகளைப் பார்த்து விண்ணப்பிக்க வங்கியைத் தேர்ந்தெடுக்கவும்', s4t:'மற்ற கடன்கள்',
-      pl:'பர்சனல் லோன்', bl:'பிசினஸ் லோன்', hl:'ஹோம் லோன்', lap:'சொத்து மீது கடன்',
+      tIL:'இன்ஸ்டன்ட் லோன்', tSU:'ஸ்டார்ட்-அப் லோன்', pl:'பர்சனல் லோன்', bl:'பிசினஸ் லோன்', hl:'ஹோம் லோன்', lap:'சொத்து மீது கடன்',
       foot1:'இறுதி ஒப்புதல், கடன் தொகை, வட்டி விகிதம் மற்றும் தொகை வரவு வைக்கும் நேரத்தை சம்பந்தப்பட்ட கடன் வழங்குநரே தீர்மானிப்பார். *தொகை வரவு நேரம் கடன் வழங்குநரின் சரிபார்ப்பைப் பொறுத்தது; அதற்கு உத்தரவாதம் இல்லை.',
       foot2:'தொடர்வதன் மூலம் உங்கள் விவரங்களை Vast Wealth Advisors Pvt Ltd மற்றும் அதன் கூட்டாளி கடன் வழங்குநர்களுடன் (Urban Money உட்பட) பகிரவும், தொடர்பு கொள்ளப்படவும் ஒப்புக்கொள்கிறீர்கள்; விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறீர்கள்.',
       terms:'விதிமுறைகள்', privacy:'தனியுரிமைக் கொள்கை' },
@@ -320,7 +328,7 @@
       s1t:'ಇನ್‌ಸ್ಟಂಟ್ ಲೋನ್ · KYC ಮೇಲೆ ಲೋನ್ · ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಲೋನ್', s1s:'ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಸಾಲದಾತರನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಅರ್ಜಿ ಸಲ್ಲಿಸಿದ ನಂತರ ಇಲ್ಲಿಗೆ ಮರಳಬಹುದು.',
       s2t:'ನಿಮ್ಮ ಆಸ್ತಿಯ ಮೌಲ್ಯವನ್ನು ಬಳಸಿಕೊಳ್ಳಿ!', s2h:'ವ್ಯಾಪಾರಿಗಳಿಗೆ ವರ್ಕಿಂಗ್ ಕ್ಯಾಪಿಟಲ್', s2s:'ಆಸ್ತಿ ಮೌಲ್ಯದ 150% ವರೆಗೆ ಪಡೆಯಿರಿ', s2b:'ಈಗ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ',
       s3t:'ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್‌ಗಳು', s3s:'ಕಾರ್ಡ್‌ಗಳನ್ನು ನೋಡಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಬ್ಯಾಂಕ್ ಆಯ್ಕೆಮಾಡಿ', s4t:'ಇತರ ಸಾಲಗಳು',
-      pl:'ಪರ್ಸನಲ್ ಲೋನ್', bl:'ಬಿಸಿನೆಸ್ ಲೋನ್', hl:'ಹೋಮ್ ಲೋನ್', lap:'ಆಸ್ತಿ ಮೇಲೆ ಸಾಲ',
+      tIL:'ಇನ್‌ಸ್ಟಂಟ್ ಲೋನ್', tSU:'ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಲೋನ್', pl:'ಪರ್ಸನಲ್ ಲೋನ್', bl:'ಬಿಸಿನೆಸ್ ಲೋನ್', hl:'ಹೋಮ್ ಲೋನ್', lap:'ಆಸ್ತಿ ಮೇಲೆ ಸಾಲ',
       foot1:'ಅಂತಿಮ ಅನುಮೋದನೆ, ಸಾಲದ ಮೊತ್ತ, ಬಡ್ಡಿ ದರ ಮತ್ತು ಹಣ ಜಮೆಯಾಗುವ ಸಮಯವನ್ನು ಸಂಬಂಧಿತ ಸಾಲದಾತರು ನಿರ್ಧರಿಸುತ್ತಾರೆ. *ಹಣ ಜಮೆಯ ಸಮಯ ಸಾಲದಾತರ ಪರಿಶೀಲನೆಯ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿದ್ದು ಖಾತರಿಯಲ್ಲ.',
       foot2:'ಮುಂದುವರಿಯುವ ಮೂಲಕ ನಿಮ್ಮ ವಿವರಗಳನ್ನು Vast Wealth Advisors Pvt Ltd ಮತ್ತು ಅದರ ಪಾಲುದಾರ ಸಾಲದಾತರೊಂದಿಗೆ (Urban Money ಸೇರಿ) ಹಂಚಿಕೊಳ್ಳಲು ಮತ್ತು ಸಂಪರ್ಕಿಸಲು ನೀವು ಒಪ್ಪುತ್ತೀರಿ; ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿಯನ್ನು ಒಪ್ಪುತ್ತೀರಿ.',
       terms:'ನಿಯಮಗಳು', privacy:'ಗೌಪ್ಯತಾ ನೀತಿ' }
@@ -431,7 +439,18 @@
     else { var s2 = g.closest('section'); if (s2) s2.style.display = ''; }
     return n;
   }
-  function paintIL(rows) { return paint('ilGrid', rows, function (o, eager) { return tile(o.lender, o.logo, 'instant.html' + qs({ lender: o.lender }), eager); }, 6); }
+  var SEG = 'ALL';
+  function paintIL(rows) {
+    var q = function (o) { var x = { lender: o.lender }; if (SEG !== 'ALL') x.seg = SEG; return qs(x); };
+    var n = paint('ilGrid', rows, function (o, eager) { return tile(o.lender, o.logo, 'instant.html' + q(o), eager); }, 6);
+    if (!n && SEG !== 'ALL') {     // keep the buttons visible when one category has no lender yet
+      $('s1').style.display = '';
+      var g = $('ilGrid'); g.innerHTML = '';
+      var p = document.createElement('p'); p.className = 'sub'; p.style.gridColumn = '1 / -1';
+      p.textContent = 'Lenders for this category will be added soon. Please try another button above.'; g.appendChild(p);
+    }
+    return n;
+  }
   function paintCC(rows) { return paint('ccGrid', rows, function (o, eager) { return tile(o.lender, o.logo, 'cards.html' + qs({ bank: o.lender }), eager); }, 0); }
 
   function load(product, seg, key, painter) {
@@ -487,6 +506,14 @@
   var start = P.get('lang') || lsGet('vmw_lang') || 'en';
   setLang(start, false);
   load('IL', 'ALL', 'vmw_mela_il', paintIL);
+  // Instant Loan / Personal / Business / Startup buttons: each shows its own lenders and opens the instant page on that segment
+  $('segTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.dataset.seg === SEG) return;
+    SEG = b.dataset.seg;
+    document.querySelectorAll('#segTabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    var g = $('ilGrid'); g.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    load('IL', SEG, 'vmw_mela_il' + (SEG === 'ALL' ? '' : '_' + SEG), paintIL);
+  });
   load('CC', '', 'vmw_mela_cc', paintCC);
 })();
 </script>
