@@ -16,6 +16,7 @@
 <script defer src="common.js"></script>
 <script defer src="offers.js"></script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="offers.css">
 <style>
   .advisor{max-width:560px;margin:0 auto 12px;padding:9px 14px;border:1px solid rgba(212,166,74,.38);border-radius:12px;background:linear-gradient(135deg,#17305E,#10224A);font-size:13.5px;color:#fff}
   .advisor .adv-l{font-size:10px;letter-spacing:.9px;text-transform:uppercase;color:#D4A64A;font-weight:700;margin-right:4px}
@@ -84,7 +85,15 @@
   </section>
 
   <section id="offersWrap" class="hidden">
-    <div class="hero" style="padding-bottom:12px;"><h1 id="hi"></h1><p>Choose a lender and apply on their page.</p></div>
+    <div class="ohero">
+      <svg class="bunting" viewBox="0 0 640 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q320 22 640 6" stroke="#D9A94E" stroke-width="2" fill="none"/><path class="flag" style="animation-delay:0.0s" fill="#FF3D77" d="M18 8 L42 8 L30 30 Z"/><path class="flag" style="animation-delay:0.1s" fill="#FF8A00" d="M52 8 L76 8 L64 30 Z"/><path class="flag" style="animation-delay:0.3s" fill="#F2C94C" d="M86 8 L110 8 L98 30 Z"/><path class="flag" style="animation-delay:0.4s" fill="#3FBE86" d="M120 8 L144 8 L132 30 Z"/><path class="flag" style="animation-delay:0.6s" fill="#4DA3FF" d="M154 8 L178 8 L166 30 Z"/><path class="flag" style="animation-delay:0.8s" fill="#B26BFF" d="M188 8 L212 8 L200 30 Z"/><path class="flag" style="animation-delay:0.9s" fill="#FF3D77" d="M222 8 L246 8 L234 30 Z"/><path class="flag" style="animation-delay:1.1s" fill="#FF8A00" d="M256 8 L280 8 L268 30 Z"/><path class="flag" style="animation-delay:1.2s" fill="#F2C94C" d="M290 8 L314 8 L302 30 Z"/><path class="flag" style="animation-delay:1.3s" fill="#3FBE86" d="M324 8 L348 8 L336 30 Z"/><path class="flag" style="animation-delay:1.5s" fill="#4DA3FF" d="M358 8 L382 8 L370 30 Z"/><path class="flag" style="animation-delay:1.6s" fill="#B26BFF" d="M392 8 L416 8 L404 30 Z"/><path class="flag" style="animation-delay:1.8s" fill="#FF3D77" d="M426 8 L450 8 L438 30 Z"/><path class="flag" style="animation-delay:1.9s" fill="#FF8A00" d="M460 8 L484 8 L472 30 Z"/><path class="flag" style="animation-delay:2.1s" fill="#F2C94C" d="M494 8 L518 8 L506 30 Z"/><path class="flag" style="animation-delay:2.2s" fill="#3FBE86" d="M528 8 L552 8 L540 30 Z"/><path class="flag" style="animation-delay:2.4s" fill="#4DA3FF" d="M562 8 L586 8 L574 30 Z"/><path class="flag" style="animation-delay:2.5s" fill="#B26BFF" d="M596 8 L620 8 L608 30 Z"/></svg>
+      <span class="obadge">🎉 Details received</span>
+      <h1 id="hi"></h1>
+      <p id="hiSub">Choose a lender and apply on their page.</p>
+    </div>
+    <div class="oprog" aria-hidden="true"><b class="done">✓ Your details</b><i>›</i><b class="now">2 · Choose &amp; apply</b></div>
+    <div class="otip">Tip: apply with 2–3 lenders and compare. You don't need to enter your details again.</div>
+    <div style="height:12px"></div>
     <div id="offerList"></div>
     <p class="small muted center mt12">Approval and final terms are decided by the lender.</p>
   </section>
