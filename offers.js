@@ -162,7 +162,11 @@
   };
   function showOffers(name) {
     $('formWrap').classList.add('hidden'); $('offersWrap').classList.remove('hidden'); window.scrollTo(0, 0);
-    $('hi').textContent = 'Thank you, ' + name.split(' ')[0] + '!';
+    $('hi').innerHTML = 'Thank you, <span>' + esc(name.split(' ')[0]) + '</span>!';
+    var n = S.offers.length;
+    if ($('hiSub') && n) $('hiSub').textContent = PRODUCT === 'IL'
+      ? n + (n === 1 ? ' lender is' : ' lenders are') + ' ready for you. Choose one and apply on their page.'
+      : n + (n === 1 ? ' bank is' : ' banks are') + ' ready for you. Choose a bank to see its cards.';
     if (PRODUCT === 'IL') paintLenders(); else paintBanks();
   }
   function empty() {
@@ -177,12 +181,12 @@
       var pa = String(S.offers[a].lender).trim().toLowerCase() === PIN ? 0 : 1, pb = String(S.offers[b].lender).trim().toLowerCase() === PIN ? 0 : 1;
       return pa - pb || a - b;
     });
-    box.innerHTML = order.map(function (i) {
-      var o = S.offers[i];
-      return '<div class="offer"' + (PIN && String(o.lender).trim().toLowerCase() === PIN ? ' style="border-color:#B8863B;box-shadow:0 0 0 2px rgba(184,134,59,.35)"' : '') + '>' +
-        (PIN && String(o.lender).trim().toLowerCase() === PIN ? '<div class="offer-rate" style="margin:0 0 6px">★ Your pick</div>' : '') + '<div class="offer-top">' + (logo(o, 'offer-logo') || '<div class="offer-name">' + esc(o.lender) + '</div>') + '</div>' +
-        (txt(o.note) ? '<div class="offer-note">' + esc(txt(o.note)) + '</div>' : '') + (txt(o.rate) ? '<div class="offer-rate">' + esc(txt(o.rate)) + '</div>' : '') +
-        '<button class="btn btn-primary btn-block" data-i="' + i + '">Apply now →</button></div>';
+    box.innerHTML = order.map(function (i, k) {
+      var o = S.offers[i], pick = PIN && String(o.lender).trim().toLowerCase() === PIN;
+      return '<div class="ocard' + (pick ? ' pick' : '') + '" style="--i:' + k + '">' + (pick ? '<div class="ribbon">★ Your pick</div>' : '') +
+        '<div class="olog">' + (logo(o, 'offer-logo') || '<div class="offer-name">' + esc(o.lender) + '</div>') + '</div>' +
+        (txt(o.note) ? '<div class="onote">' + esc(txt(o.note)) + '</div>' : '') + (txt(o.rate) ? '<div class="orate">' + esc(txt(o.rate)) + '</div>' : '') +
+        '<button class="oapply" data-i="' + i + '">Apply now <span class="arr">→</span></button></div>';
     }).join('');
     box.querySelectorAll('button[data-i]').forEach(function (b) {
       b.addEventListener('click', function () { var o = S.offers[+b.dataset.i]; go(o.link, o.lender, ''); });
@@ -192,7 +196,7 @@
     var box = $('offerList');
     if (!S.offers.length) { box.innerHTML = empty(); return; }
     box.innerHTML = '<div class="bank-grid">' + S.offers.map(function (b, i) {
-      return '<button class="bank" data-b="' + i + '">' + (logo(b, 'bank-logo', 'bank-name') || '<span class="bank-name">' + esc(b.lender) + '</span>') + '<span class="bank-count">' + b.cards.length + (b.cards.length === 1 ? ' card' : ' cards') + '</span></button>';
+      return '<button class="bank" style="--i:' + i + '" data-b="' + i + '">' + (logo(b, 'bank-logo', 'bank-name') || '<span class="bank-name">' + esc(b.lender) + '</span>') + '<span class="bank-count">' + b.cards.length + (b.cards.length === 1 ? ' card' : ' cards') + '</span></button>';
     }).join('') + '</div>';
     box.querySelectorAll('button[data-b]').forEach(function (b) {
       b.addEventListener('click', function () { openBank(S.offers[+b.dataset.b]); });
@@ -209,9 +213,9 @@
     $('offerList').classList.add('hidden'); $('cardsWrap').classList.remove('hidden'); window.scrollTo(0, 0);
     $('bankTitle').innerHTML = logo(bank, 'title-logo', 'sec-title-t') || esc(bank.lender);
     $('cardList').innerHTML = bank.cards.map(function (c, i) {
-      return '<div class="offer">' + (c.image ? '<div class="cimg"><img referrerpolicy="no-referrer" style="opacity:0" src="' + esc(c.image) + '" alt="' + esc(c.card) + '" onload="vmwCardFit(this)" onerror="this.parentNode.style.display=\'none\'"></div>' : '') +
-        '<div class="offer-name">' + esc(c.card) + '</div>' + (txt(c.note) ? '<div class="offer-note">' + esc(txt(c.note)) + '</div>' : '') +
-        '<button class="btn btn-primary btn-block" data-c="' + i + '">Apply now →</button></div>';
+      return '<div class="ocard" style="--i:' + i + '">' + (c.image ? '<div class="cimg"><img referrerpolicy="no-referrer" style="opacity:0" src="' + esc(c.image) + '" alt="' + esc(c.card) + '" onload="vmwCardFit(this)" onerror="this.parentNode.style.display=\'none\'"></div>' : '') +
+        '<div class="offer-name">' + esc(c.card) + '</div>' + (txt(c.note) ? '<div class="onote">' + esc(txt(c.note)) + '</div>' : '') +
+        '<button class="oapply" data-c="' + i + '">Apply now <span class="arr">→</span></button></div>';
     }).join('');
     $('cardList').querySelectorAll('button[data-c]').forEach(function (b) {
       b.addEventListener('click', function () { var c = bank.cards[+b.dataset.c]; go(c.link, bank.lender, c.card); });
