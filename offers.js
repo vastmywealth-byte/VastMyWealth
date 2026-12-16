@@ -7,8 +7,11 @@
   var params = new URLSearchParams(location.search);
   var SEGS = { PL: 'Personal loan', BL: 'Business loan', SU: 'Startup loan' };
   var S = { seg: 'PL', leadId: '', offers: [], pre: {}, startP: null, mobile: '', retry: null };
-  var LENDER = (params.get('lender') || '').trim();   // Loan Mela: go to one lender only (instant loans)
-  var BANK = (params.get('bank') || '').trim();       // Loan Mela: open one bank's cards (credit cards)
+  // Loan Mela: the lender the customer tapped is only a "pick" (shown first); they always see every lender of the type
+  // after giving their details once, and can apply to as many as they like.
+  var PIN = (params.get('lender') || params.get('first') || '').trim().toLowerCase();
+  var LENDER = '';
+  var BANK = (params.get('bank') || '').trim();       // Loan Mela: the bank tapped opens first; "all banks" stays one tap away
 
   function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -168,9 +171,16 @@
   function paintLenders() {
     var box = $('offerList');
     if (!S.offers.length) { box.innerHTML = empty(); return; }
-    box.innerHTML = S.offers.map(function (o, i) {
-      return '<div class="offer"><div class="offer-top">' + (logo(o, 'offer-logo') || '<div class="offer-name">' + esc(o.lender) + '</div>') + '</div>' +
-        (LENDER && o.seg && SEGS[o.seg] ? '<div class="offer-rate">' + esc(SEGS[o.seg]) + '</div>' : '') +
+    // the lender tapped on Loan Mela goes first, with a small label; everyone else follows in sheet order
+    var order = S.offers.map(function (o, i) { return i; });
+    if (PIN) order.sort(function (a, b) {
+      var pa = String(S.offers[a].lender).trim().toLowerCase() === PIN ? 0 : 1, pb = String(S.offers[b].lender).trim().toLowerCase() === PIN ? 0 : 1;
+      return pa - pb || a - b;
+    });
+    box.innerHTML = order.map(function (i) {
+      var o = S.offers[i];
+      return '<div class="offer"' + (PIN && String(o.lender).trim().toLowerCase() === PIN ? ' style="border-color:#B8863B;box-shadow:0 0 0 2px rgba(184,134,59,.35)"' : '') + '>' +
+        (PIN && String(o.lender).trim().toLowerCase() === PIN ? '<div class="offer-rate" style="margin:0 0 6px">★ Your pick</div>' : '') + '<div class="offer-top">' + (logo(o, 'offer-logo') || '<div class="offer-name">' + esc(o.lender) + '</div>') + '</div>' +
         (txt(o.note) ? '<div class="offer-note">' + esc(txt(o.note)) + '</div>' : '') + (txt(o.rate) ? '<div class="offer-rate">' + esc(txt(o.rate)) + '</div>' : '') +
         '<button class="btn btn-primary btn-block" data-i="' + i + '">Apply now →</button></div>';
     }).join('');
@@ -191,7 +201,7 @@
     if (BANK) {
       var want = BANK.toLowerCase();
       var hit = S.offers.filter(function (x) { return String(x.lender).trim().toLowerCase() === want; })[0];
-      if (hit) { only = hit; if ($('backBanks')) $('backBanks').classList.add('hidden'); }
+      if (hit) only = hit;
     }
     if (only) openBank(only);
   }
