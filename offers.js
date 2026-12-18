@@ -141,6 +141,17 @@
     });
   });
 
+  // Came from Loan Mela after "Enter Loan Mela" (?e=1): the details are already given, so go straight to the lenders
+  if (params.get('e') === '1') {
+    setTimeout(function () {
+      var n = lsGet('vmw_c_name'), m = lsGet('vmw_c_mobile'), em = lsGet('vmw_c_email');
+      if (n.length > 1 && /^[6-9]\d{9}$/.test(m) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) && $('f_consent')) {
+        $('f_name').value = n; $('f_mobile').value = m; $('f_email').value = em; $('f_consent').checked = true;
+        $('goBtn').click();
+      }
+    }, 0);
+  }
+
   /* ----- offers ----- */
   // A logo replaces the bank / lender name; if the picture fails to load the name is shown instead.
   window.vmwLogoFail = function (img) {
