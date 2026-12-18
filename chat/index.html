@@ -66,10 +66,16 @@
   .sec h2{font-size:21px;line-height:1.25;color:#fff;margin-bottom:4px}
   .sec .sub{font-size:14px;color:var(--muted);margin-bottom:14px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .segtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-  .segtabs button{font:inherit;font-weight:700;font-size:13.5px;padding:10px 6px;border-radius:12px;border:1.5px solid #E2E6EE;background:#fff;color:#0B1A38;cursor:pointer;transition:transform .15s,background .15s,color .15s,border-color .15s}
+  .step{display:flex;align-items:center;gap:9px;margin:0 0 9px;font-size:14px;font-weight:700;color:#fff}
+  .step span{font-weight:700}
+  .stp{flex:none;width:22px;height:22px;border-radius:50%;background:#B8863B;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+  .segtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;padding:6px;border-radius:16px;background:#F3EBDD}
+  .segtabs button{font:inherit;font-weight:700;font-size:13px;line-height:1.2;padding:10px 6px;border-radius:12px;border:0;background:transparent;color:#5A4A2A;cursor:pointer;transition:transform .15s,background .15s,color .15s,box-shadow .15s}
   .segtabs button:active{transform:scale(.97)}
-  .segtabs button.on{background:#0B1A38;color:#F2DFB0;border-color:#B8863B;box-shadow:0 2px 10px rgba(184,134,59,.35)}
+  .segtabs button.on{background:#0B1A38;color:#F2DFB0;box-shadow:0 3px 10px rgba(11,26,56,.35)}
+  .chkall{display:block;margin-top:14px;padding:14px 12px;border-radius:14px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;color:#0B1A38;background:linear-gradient(135deg,#F2DFB0,#D9A94E 55%,#B8863B);box-shadow:0 4px 14px rgba(184,134,59,.45)}
+  .chkall:active{transform:scale(.98)}
+  .segdiv{height:1px;margin:14px 0 12px;background:linear-gradient(90deg,transparent,#D9C79C,transparent)}
   .tile{display:flex;align-items:center;justify-content:center;min-height:84px;padding:10px;border-radius:14px;background:#fff;border:1px solid #E2E6EE;color:#0B1A38;text-decoration:none;font-weight:700;font-size:15px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .12s}
   .tile:active{transform:scale(.97)}
   .tile img{height:auto;width:auto;max-height:52px;max-width:100%;min-width:40px;object-fit:contain;display:block}
@@ -147,6 +153,35 @@
   .pstrip .mid:empty{display:none}
   .umtxt{font-size:12px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .trust.rv div{opacity:1!important;transform:none!important}}
+
+  /* ---- v4: entry window, chips, bottom bar ---- */
+  .chips{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px -16px 0;padding:8px 16px;background:rgba(11,26,56,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(217,169,78,.25)}
+  .chips a{display:block;text-align:center;padding:9px 4px;border-radius:10px;border:1.5px solid rgba(217,169,78,.45);color:#F2DFB0;text-decoration:none;font-weight:700;font-size:13px;line-height:1.2}
+  .chips a:active{background:rgba(217,169,78,.25)}
+  html{scroll-behavior:smooth}
+  .sec{scroll-margin-top:62px}
+  .prop h2{font-size:18px;color:var(--gold-light)}
+  .hello{margin:-6px 0 10px;font-weight:700;color:#fff;font-size:15px}
+  .gate{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(5,10,24,.72)}
+  .gate.open{display:flex}
+  .gate .card{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px 18px 20px;border-radius:22px 22px 0 0;background:#fff;color:#0B1A38;animation:slideUp .35s cubic-bezier(.2,.9,.3,1.1) both}
+  @media(min-width:640px){.gate{align-items:center}.gate .card{border-radius:22px}}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .gate h3{color:#0B1A38;font-size:22px;font-weight:800;margin:0 24px 4px 0;font-family:var(--bf),'Poppins',sans-serif}
+  .gate p.gs{font-size:14px;color:#5B6679;margin:0 0 14px}
+  .gate .x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:#EEF1F6;color:#0B1A38;font-size:20px;line-height:1;cursor:pointer}
+  .gate input[type=text],.gate input[type=tel],.gate input[type=email]{display:block;width:100%;margin:0 0 10px;padding:13px 12px;border-radius:12px;border:1.5px solid #CBD3E1;font:inherit;font-size:16px;color:#0B1A38;background:#fff}
+  .gate input.bad{border-color:#D6334A}
+  .gate label.cs{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:#445;margin:4px 0 10px}
+  .gate label.cs input{margin-top:3px;flex:none;width:18px;height:18px}
+  .gate .gerr{min-height:18px;color:#D6334A;font-size:13px;font-weight:600;margin-bottom:6px}
+  .gate .go{margin-top:2px;animation:none}
+  .gate .go::after{content:none}
+  .gate .go[disabled]{opacity:.7}
+  .gbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:536px;margin:0 auto;display:none}
+  .gbar.show{display:block;animation:slideUp .4s both}
+  .gbar button{width:100%;padding:14px;border:0;border-radius:14px;font-weight:800;font-size:15.5px;color:#0B1A38;background:linear-gradient(135deg,#F2DFB0,#D9A94E);box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;font-family:inherit}
+  .wrap{padding-bottom:78px}
 </style>
 </head>
 <body data-lang="en">
@@ -168,6 +203,7 @@
     <span class="badge" data-k="badge">Loan for All</span>
     <h1 class="brandh"><span data-k="brand">Loan Mela</span></h1>
     <div class="tag" data-k="tag">One Mela. Many Lenders. Your Loan.</div>
+    <div class="hello" id="hello" hidden></div>
     <div class="trust rv">
       <div><i>✓</i><span data-k="t1">Check eligibility with multiple lenders</span></div>
       <div><i>✓</i><span data-k="t2">Loan credited within a few hours after approval*</span></div>
@@ -175,21 +211,12 @@
     </div>
   </section>
 
-  <!-- 1. Instant loans -->
-  <section class="sec rv" id="s1">
-    <h2 data-k="s1t">Instant Loans · Loan on KYC · Start-up Loans</h2>
-    <p class="sub" data-k="s1s">Tap a lender to apply. You can come back here after applying.</p>
-    <div class="segtabs" id="segTabs" role="tablist">
-      <button type="button" class="on" data-seg="ALL" data-k="tIL">Instant Loan</button>
-      <button type="button" data-seg="PL" data-k="pl">Personal Loan</button>
-      <button type="button" data-seg="BL" data-k="bl">Business Loan</button>
-      <button type="button" data-seg="SU" data-k="tSU">Startup Loan</button>
-    </div>
-    <div class="grid2" id="ilGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-  </section>
+  <nav class="chips" id="chips"><a href="#s2" data-k="chS">Secured & Business</a><a href="#s1" data-k="chI">Instant Loans</a><a href="#s3" data-k="chC">Credit Cards</a></nav>
 
-  <!-- 2. Property -->
+  <!-- 1. Secured & business -->
   <section class="sec rv" id="s2">
+    <h2 data-k="secT">Secured & Business Loans</h2>
+    <p class="sub" data-k="secS">Bigger amounts, lower rates. Our team guides you personally.</p>
     <div class="prop">
       <h2 data-k="s2t">Unlock your property value!</h2>
       <div class="pic" id="propPic">
@@ -212,7 +239,27 @@
       <div class="h3" data-k="s2h">Working Capital for Business Owners</div>
       <div class="big" data-k="s2s">Get up to 150% of property value</div>
       <a class="go" id="wcGo" href="apply.html?flow=quick&loan=WC" data-k="s2b">Apply now</a>
+      <div class="others" style="margin-top:4px;width:100%">
+        <a data-loan="HL" href="#" data-k="hl">Home Loan</a>
+        <a data-loan="LAP" href="#" data-k="lap">Loan Against Property</a>
+      </div>
     </div>
+  </section>
+
+  <!-- 2. Instant loans -->
+  <section class="sec rv" id="s1">
+    <h2 data-k="s1t">Instant Loans · Loan on KYC · Start-up Loans</h2>
+    <p class="step"><b class="stp">1</b><span data-k="stepA">Choose your loan type</span></p>
+    <div class="segtabs" id="segTabs" role="tablist">
+      <button type="button" class="on" data-seg="ALL" data-k="tIL">Instant Loan</button>
+      <button type="button" data-seg="PL" data-k="pl">Personal Loan</button>
+      <button type="button" data-seg="BL" data-k="bl">Business Loan</button>
+      <button type="button" data-seg="SU" data-k="tSU">Startup Loan</button>
+    </div>
+    <div class="segdiv" aria-hidden="true"></div>
+    <p class="step"><b class="stp">2</b><span data-k="s1s">Tap a lender to apply. You can come back here after applying.</span></p>
+    <div class="grid2" id="ilGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <a class="chkall" id="chkAll" href="instant.html" data-k="chkAll">Check my eligibility with all lenders →</a>
   </section>
 
   <!-- 3. Credit cards -->
@@ -220,16 +267,6 @@
     <h2 data-k="s3t">Credit Cards</h2>
     <p class="sub" data-k="s3s">Choose your bank to see cards and apply</p>
     <div class="grid2" id="ccGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
-  </section>
-
-  <!-- 4. Other loans -->
-  <section class="sec rv" id="s4">
-    <h2 data-k="s4t">Other Loans</h2>
-    <div class="others" style="margin-top:12px">
-      <a data-loan="BL" href="#" data-k="bl">Business Loan</a>
-      <a data-loan="HL" href="#" data-k="hl">Home Loan</a>
-      <a data-loan="LAP" href="#" data-k="lap">Loan Against Property</a>
-    </div>
   </section>
 
   <section class="sec rv earn" id="s5">
@@ -253,6 +290,20 @@
   </footer>
 </div>
 
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="card">
+    <button type="button" class="x" id="gateX" aria-label="Close">×</button>
+    <h3 id="gateT" data-k="gateT">Enter Loan Mela</h3>
+    <p class="gs" data-k="gateS">Share your details once. Then apply to any lender or card.</p>
+    <input type="text" id="g_name" autocomplete="name" data-kp="gName" placeholder="Full name">
+    <input type="tel" id="g_mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national" data-kp="gMob" placeholder="Mobile number">
+    <input type="email" id="g_email" autocomplete="email" data-kp="gMail" placeholder="Email address">
+    <label class="cs"><input type="checkbox" id="g_consent"><span data-k="gConsent">I agree to share my details with Vast Wealth Advisors Pvt Ltd and its partner lenders, and accept the Terms and Privacy Policy.</span></label>
+    <div class="gerr" id="gErr"></div>
+    <button type="button" class="go" id="gGo" data-k="gGo">Enter Loan Mela →</button>
+  </div>
+</div>
+<div class="gbar" id="gbar"><button type="button" id="gBarBtn" data-k="gBar">Enter Loan Mela to apply →</button></div>
 <script>
 (function () {
   'use strict';
@@ -261,75 +312,83 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   var T = {
-    en: { earnT:'Earn with Loan Mela', earnS:'Share this page with friends and family and earn on every loan and card.', earnB:'Become a Mela Mitra', cpA:'is a channel partner of', cpB:'', partner:'in partnership with', offers:'Offers', badge:'Loan for All', brand:'Loan Mela', tag:'One Mela. Many Lenders. Your Loan.',
+    en: { chS:'Secured & Business', chI:'Instant Loans', chC:'Credit Cards', secT:'Secured & Business Loans', secS:'Bigger amounts, lower rates. Our team guides you personally.', gateT:'Enter Loan Mela', gateS:'Share your details once. Then apply to any lender or card.', gName:'Full name', gMob:'Mobile number', gMail:'Email address', gConsent:'I agree to share my details with Vast Wealth Advisors Pvt Ltd and its partner lenders, and accept the Terms and Privacy Policy.', gGo:'Enter Loan Mela →', gBar:'Enter Loan Mela to apply →', gHi:'Welcome',
+      earnT:'Earn with Loan Mela', earnS:'Share this page with friends and family and earn on every loan and card.', earnB:'Become a Mela Mitra', cpA:'is a channel partner of', cpB:'', partner:'in partnership with', offers:'Offers', badge:'Loan for All', brand:'Loan Mela', tag:'One Mela. Many Lenders. Your Loan.',
       t1:'Check eligibility with multiple lenders', t2:'Loan credited within a few hours after approval*', t3:'Simple online process',
       s1t:'Instant Loans · Loan on KYC · Start-up Loans', s1s:'Tap a lender to apply. You can come back here after applying.',
       s2t:'Unlock your property value!', s2h:'Working Capital for Business Owners', s2s:'Get up to 150% of property value', s2b:'Apply now',
       s3t:'Credit Cards', s3s:'Choose your bank to see cards and apply', s4t:'Other Loans',
-      tIL:'Instant Loan', tSU:'Startup Loan', pl:'Personal Loan', bl:'Business Loan', hl:'Home Loan', lap:'Loan Against Property',
+      chkAll:'Check my eligibility with all lenders →', stepA:'Choose your loan type', tIL:'Instant Loan', tSU:'Startup Loan', pl:'Personal Loan', bl:'Business Loan', hl:'Home Loan', lap:'Loan Against Property',
       foot1:"Final approval, loan amount, interest rate and credit time are decided by the lender. *Credit time depends on the lender's checks and is not guaranteed.",
       foot2:'By continuing you agree to share your details with Vast Wealth Advisors Pvt Ltd and its partner lenders (including Urban Money) so that your enquiry can be processed and you can be contacted, and you accept the Terms and Privacy Policy.',
       terms:'Terms', privacy:'Privacy Policy' },
-    hi: { earnT:'लोन मेला से कमाएँ', earnS:'यह पेज दोस्तों और परिवार के साथ शेयर करें और हर लोन व कार्ड पर कमाएँ।', earnB:'मेला मित्र बनें', cpA:'', cpB:'का चैनल पार्टनर है', partner:'साझेदारी में', offers:'ऑफ़र', badge:'सबके लिए लोन', brand:'लोन मेला', tag:'एक मेला। कई लेंडर। आपका लोन।',
+    hi: { chS:'सिक्योर्ड और बिज़नेस', chI:'इंस्टैंट लोन', chC:'क्रेडिट कार्ड', secT:'सिक्योर्ड और बिज़नेस लोन', secS:'बड़ी राशि, कम ब्याज। हमारी टीम व्यक्तिगत रूप से मार्गदर्शन करेगी।', gateT:'लोन मेला में प्रवेश करें', gateS:'अपनी जानकारी एक बार दें। फिर किसी भी लेंडर या कार्ड के लिए आवेदन करें।', gName:'पूरा नाम', gMob:'मोबाइल नंबर', gMail:'ईमेल पता', gConsent:'मैं अपनी जानकारी Vast Wealth Advisors Pvt Ltd और साझेदार लेंडर्स के साथ साझा करने तथा नियम व गोपनीयता नीति से सहमत हूँ।', gGo:'लोन मेला में प्रवेश करें →', gBar:'आवेदन के लिए लोन मेला में प्रवेश करें →', gHi:'स्वागत है',
+      earnT:'लोन मेला से कमाएँ', earnS:'यह पेज दोस्तों और परिवार के साथ शेयर करें और हर लोन व कार्ड पर कमाएँ।', earnB:'मेला मित्र बनें', cpA:'', cpB:'का चैनल पार्टनर है', partner:'साझेदारी में', offers:'ऑफ़र', badge:'सबके लिए लोन', brand:'लोन मेला', tag:'एक मेला। कई लेंडर। आपका लोन।',
       t1:'कई लेंडर्स के साथ पात्रता जाँचें', t2:'मंज़ूरी के कुछ घंटों में लोन खाते में*', t3:'आसान ऑनलाइन प्रक्रिया',
       s1t:'इंस्टैंट लोन · KYC पर लोन · स्टार्ट-अप लोन', s1s:'आवेदन के लिए लेंडर चुनें। आवेदन के बाद आप यहाँ वापस आ सकते हैं।',
       s2t:'अपनी प्रॉपर्टी की कीमत का लाभ उठाएँ!', s2h:'व्यापारियों के लिए वर्किंग कैपिटल', s2s:'प्रॉपर्टी की कीमत का 150% तक पाएँ', s2b:'अभी आवेदन करें',
       s3t:'क्रेडिट कार्ड', s3s:'कार्ड देखने और आवेदन के लिए अपना बैंक चुनें', s4t:'अन्य लोन',
-      tIL:'इंस्टैंट लोन', tSU:'स्टार्ट-अप लोन', pl:'पर्सनल लोन', bl:'बिज़नेस लोन', hl:'होम लोन', lap:'प्रॉपर्टी पर लोन',
+      chkAll:'सभी लेंडर्स के साथ मेरी पात्रता जाँचें →', stepA:'अपना लोन प्रकार चुनें', tIL:'इंस्टैंट लोन', tSU:'स्टार्ट-अप लोन', pl:'पर्सनल लोन', bl:'बिज़नेस लोन', hl:'होम लोन', lap:'प्रॉपर्टी पर लोन',
       foot1:'अंतिम मंज़ूरी, लोन राशि, ब्याज दर और राशि जमा होने का समय संबंधित लेंडर तय करता है। *राशि जमा होने का समय लेंडर की जाँच पर निर्भर है और इसकी गारंटी नहीं है।',
       foot2:'आगे बढ़कर आप अपनी जानकारी Vast Wealth Advisors Pvt Ltd और उसके साझेदार लेंडर्स (Urban Money सहित) के साथ साझा करने तथा संपर्क किए जाने की सहमति देते हैं, और नियम व गोपनीयता नीति स्वीकार करते हैं।',
       terms:'नियम व शर्तें', privacy:'गोपनीयता नीति' },
-    mr: { earnT:'लोन मेळ्यातून कमवा', earnS:'हे पेज मित्र-कुटुंबासोबत शेअर करा आणि प्रत्येक कर्ज व कार्डवर कमवा.', earnB:'मेळा मित्र व्हा', cpA:'', cpB:'चा चॅनल पार्टनर आहे', partner:'भागीदारीत', offers:'ऑफर्स', badge:'सर्वांसाठी कर्ज', brand:'लोन मेळा', tag:'एक मेळा. अनेक कर्जदाते. तुमचं कर्ज.',
+    mr: { chS:'सुरक्षित आणि व्यवसाय', chI:'इन्स्टंट लोन', chC:'क्रेडिट कार्ड', secT:'सुरक्षित आणि व्यवसाय कर्जे', secS:'मोठी रक्कम, कमी व्याज. आमची टीम वैयक्तिक मार्गदर्शन करेल.', gateT:'लोन मेळ्यात प्रवेश करा', gateS:'तुमची माहिती एकदाच द्या. मग कोणत्याही कर्जदात्याकडे किंवा कार्डसाठी अर्ज करा.', gName:'पूर्ण नाव', gMob:'मोबाइल क्रमांक', gMail:'ईमेल पत्ता', gConsent:'मी माझी माहिती Vast Wealth Advisors Pvt Ltd आणि भागीदार कर्जदात्यांसोबत शेअर करण्यास आणि अटी व गोपनीयता धोरणास सहमत आहे.', gGo:'लोन मेळ्यात प्रवेश करा →', gBar:'अर्जासाठी लोन मेळ्यात प्रवेश करा →', gHi:'स्वागत आहे',
+      earnT:'लोन मेळ्यातून कमवा', earnS:'हे पेज मित्र-कुटुंबासोबत शेअर करा आणि प्रत्येक कर्ज व कार्डवर कमवा.', earnB:'मेळा मित्र व्हा', cpA:'', cpB:'चा चॅनल पार्टनर आहे', partner:'भागीदारीत', offers:'ऑफर्स', badge:'सर्वांसाठी कर्ज', brand:'लोन मेळा', tag:'एक मेळा. अनेक कर्जदाते. तुमचं कर्ज.',
       t1:'अनेक कर्जदात्यांकडे पात्रता तपासा', t2:'मंजुरीनंतर काही तासांत कर्ज खात्यात*', t3:'सोपी ऑनलाइन प्रक्रिया',
       s1t:'इन्स्टंट लोन · KYC वर कर्ज · स्टार्ट-अप लोन', s1s:'अर्जासाठी कर्जदाता निवडा. अर्ज केल्यानंतर तुम्ही इथे परत येऊ शकता.',
       s2t:'तुमच्या मालमत्तेच्या मूल्याचा लाभ घ्या!', s2h:'व्यावसायिकांसाठी खेळते भांडवल', s2s:'मालमत्तेच्या मूल्याच्या 150% पर्यंत मिळवा', s2b:'आता अर्ज करा',
       s3t:'क्रेडिट कार्ड', s3s:'कार्ड पाहण्यासाठी आणि अर्ज करण्यासाठी बँक निवडा', s4t:'इतर कर्जे',
-      tIL:'इन्स्टंट लोन', tSU:'स्टार्ट-अप लोन', pl:'वैयक्तिक कर्ज', bl:'बिझनेस लोन', hl:'होम लोन', lap:'मालमत्तेवर कर्ज',
+      chkAll:'सर्व कर्जदात्यांकडे माझी पात्रता तपासा →', stepA:'तुमचा कर्जाचा प्रकार निवडा', tIL:'इन्स्टंट लोन', tSU:'स्टार्ट-अप लोन', pl:'वैयक्तिक कर्ज', bl:'बिझनेस लोन', hl:'होम लोन', lap:'मालमत्तेवर कर्ज',
       foot1:'अंतिम मंजुरी, कर्जाची रक्कम, व्याजदर आणि रक्कम जमा होण्याची वेळ संबंधित कर्जदाता ठरवतो. *रक्कम जमा होण्याची वेळ कर्जदात्याच्या तपासणीवर अवलंबून असून तिची हमी नाही.',
       foot2:'पुढे जाऊन तुम्ही तुमची माहिती Vast Wealth Advisors Pvt Ltd आणि त्यांच्या भागीदार कर्जदात्यांसोबत (Urban Money सह) शेअर करण्यास व संपर्क साधण्यास संमती देता, तसेच अटी व गोपनीयता धोरण मान्य करता.',
       terms:'अटी व शर्ती', privacy:'गोपनीयता धोरण' },
-    gu: { earnT:'લોન મેળા સાથે કમાઓ', earnS:'આ પેજ મિત્રો અને પરિવાર સાથે શેર કરો અને દરેક લોન અને કાર્ડ પર કમાઓ.', earnB:'મેળા મિત્ર બનો', cpA:'', cpB:'ના ચેનલ પાર્ટનર છે', partner:'ભાગીદારીમાં', offers:'ઑફર્સ', badge:'બધા માટે લોન', brand:'લોન મેળો', tag:'એક મેળો. અનેક લેન્ડર. તમારી લોન.',
+    gu: { chS:'સિક્યોર્ડ અને બિઝનેસ', chI:'ઇન્સ્ટન્ટ લોન', chC:'ક્રેડિટ કાર્ડ', secT:'સિક્યોર્ડ અને બિઝનેસ લોન', secS:'મોટી રકમ, ઓછું વ્યાજ. અમારી ટીમ અંગત રીતે માર્ગદર્શન આપશે.', gateT:'લોન મેળામાં પ્રવેશ કરો', gateS:'તમારી વિગતો એકવાર આપો. પછી કોઈપણ લેન્ડર કે કાર્ડ માટે અરજી કરો.', gName:'પૂરું નામ', gMob:'મોબાઇલ નંબર', gMail:'ઇમેઇલ સરનામું', gConsent:'હું મારી વિગતો Vast Wealth Advisors Pvt Ltd અને ભાગીદાર લેન્ડર્સ સાથે શેર કરવા અને શરતો તથા ગોપનીયતા નીતિ સાથે સંમત છું.', gGo:'લોન મેળામાં પ્રવેશ કરો →', gBar:'અરજી માટે લોન મેળામાં પ્રવેશ કરો →', gHi:'સ્વાગત છે',
+      earnT:'લોન મેળા સાથે કમાઓ', earnS:'આ પેજ મિત્રો અને પરિવાર સાથે શેર કરો અને દરેક લોન અને કાર્ડ પર કમાઓ.', earnB:'મેળા મિત્ર બનો', cpA:'', cpB:'ના ચેનલ પાર્ટનર છે', partner:'ભાગીદારીમાં', offers:'ઑફર્સ', badge:'બધા માટે લોન', brand:'લોન મેળો', tag:'એક મેળો. અનેક લેન્ડર. તમારી લોન.',
       t1:'અનેક લેન્ડર્સ સાથે પાત્રતા તપાસો', t2:'મંજૂરી પછી થોડા કલાકોમાં લોન ખાતામાં*', t3:'સરળ ઑનલાઇન પ્રક્રિયા',
       s1t:'ઇન્સ્ટન્ટ લોન · KYC પર લોન · સ્ટાર્ટ-અપ લોન', s1s:'અરજી માટે લેન્ડર પસંદ કરો. અરજી પછી તમે અહીં પાછા આવી શકો છો.',
       s2t:'તમારી મિલકતની કિંમતનો લાભ લો!', s2h:'વ્યવસાયીઓ માટે વર્કિંગ કેપિટલ', s2s:'મિલકતની કિંમતના 150% સુધી મેળવો', s2b:'હમણાં અરજી કરો',
       s3t:'ક્રેડિટ કાર્ડ', s3s:'કાર્ડ જોવા અને અરજી કરવા તમારી બેંક પસંદ કરો', s4t:'અન્ય લોન',
-      tIL:'ઇન્સ્ટન્ટ લોન', tSU:'સ્ટાર્ટ-અપ લોન', pl:'પર્સનલ લોન', bl:'બિઝનેસ લોન', hl:'હોમ લોન', lap:'પ્રોપર્ટી સામે લોન',
+      chkAll:'બધા લેન્ડર્સ સાથે મારી પાત્રતા તપાસો →', stepA:'તમારો લોન પ્રકાર પસંદ કરો', tIL:'ઇન્સ્ટન્ટ લોન', tSU:'સ્ટાર્ટ-અપ લોન', pl:'પર્સનલ લોન', bl:'બિઝનેસ લોન', hl:'હોમ લોન', lap:'પ્રોપર્ટી સામે લોન',
       foot1:'અંતિમ મંજૂરી, લોનની રકમ, વ્યાજ દર અને રકમ જમા થવાનો સમય સંબંધિત લેન્ડર નક્કી કરે છે. *રકમ જમા થવાનો સમય લેન્ડરની તપાસ પર આધારિત છે અને તેની ખાતરી નથી.',
       foot2:'આગળ વધીને તમે તમારી વિગતો Vast Wealth Advisors Pvt Ltd અને તેના ભાગીદાર લેન્ડર્સ (Urban Money સહિત) સાથે શેર કરવા અને સંપર્ક કરવા માટે સંમતિ આપો છો, તેમજ શરતો અને ગોપનીયતા નીતિ સ્વીકારો છો.',
       terms:'શરતો', privacy:'ગોપનીયતા નીતિ' },
-    ml: { earnT:'ലോൺ മേളയിലൂടെ സമ്പാദിക്കൂ', earnS:'ഈ പേജ് കൂട്ടുകാരുമായും കുടുംബവുമായും പങ്കിടൂ, ഓരോ വായ്പയ്ക്കും കാർഡിനും സമ്പാദിക്കൂ.', earnB:'മേള മിത്ര ആകൂ', cpA:'', cpB:'-ന്റെ ചാനൽ പാർട്ണർ ആണ്', partner:'പങ്കാളിത്തത്തോടെ', offers:'ഓഫറുകൾ', badge:'എല്ലാവർക്കും വായ്പ', brand:'ലോൺ മേള', tag:'ഒരു മേള. ഒട്ടേറെ ലെൻഡർമാർ. നിങ്ങളുടെ വായ്പ.',
+    ml: { chS:'സെക്യൂർഡ് & ബിസിനസ്', chI:'ഇൻസ്റ്റന്റ് ലോൺ', chC:'ക്രെഡിറ്റ് കാർഡ്', secT:'സെക്യൂർഡ് & ബിസിനസ് ലോൺ', secS:'വലിയ തുക, കുറഞ്ഞ പലിശ. ഞങ്ങളുടെ ടീം നേരിട്ട് സഹായിക്കും.', gateT:'ലോൺ മേളയിൽ പ്രവേശിക്കൂ', gateS:'നിങ്ങളുടെ വിവരങ്ങൾ ഒരിക്കൽ നൽകൂ. പിന്നെ ഏത് ലെൻഡറിനും കാർഡിനും അപേക്ഷിക്കാം.', gName:'പൂർണ്ണ പേര്', gMob:'മൊബൈൽ നമ്പർ', gMail:'ഇമെയിൽ വിലാസം', gConsent:'എന്റെ വിവരങ്ങൾ Vast Wealth Advisors Pvt Ltd, പങ്കാളി ലെൻഡർമാർ എന്നിവരുമായി പങ്കിടാനും നിബന്ധനകളും സ്വകാര്യതാ നയവും അംഗീകരിക്കാനും ഞാൻ സമ്മതിക്കുന്നു.', gGo:'ലോൺ മേളയിൽ പ്രവേശിക്കൂ →', gBar:'അപേക്ഷിക്കാൻ ലോൺ മേളയിൽ പ്രവേശിക്കൂ →', gHi:'സ്വാഗതം',
+      earnT:'ലോൺ മേളയിലൂടെ സമ്പാദിക്കൂ', earnS:'ഈ പേജ് കൂട്ടുകാരുമായും കുടുംബവുമായും പങ്കിടൂ, ഓരോ വായ്പയ്ക്കും കാർഡിനും സമ്പാദിക്കൂ.', earnB:'മേള മിത്ര ആകൂ', cpA:'', cpB:'-ന്റെ ചാനൽ പാർട്ണർ ആണ്', partner:'പങ്കാളിത്തത്തോടെ', offers:'ഓഫറുകൾ', badge:'എല്ലാവർക്കും വായ്പ', brand:'ലോൺ മേള', tag:'ഒരു മേള. ഒട്ടേറെ ലെൻഡർമാർ. നിങ്ങളുടെ വായ്പ.',
       t1:'ഒന്നിലധികം ലെൻഡർമാരുമായി യോഗ്യത പരിശോധിക്കുക', t2:'അംഗീകാരത്തിന് ശേഷം ഏതാനും മണിക്കൂറിനുള്ളിൽ വായ്പ അക്കൗണ്ടിൽ*', t3:'ലളിതമായ ഓൺലൈൻ നടപടി',
       s1t:'ഇൻസ്റ്റന്റ് ലോൺ · KYC-യിൽ ലോൺ · സ്റ്റാർട്ടപ്പ് ലോൺ', s1s:'അപേക്ഷിക്കാൻ ലെൻഡറെ തിരഞ്ഞെടുക്കുക. അപേക്ഷിച്ച ശേഷം ഇവിടേക്ക് മടങ്ങാം.',
       s2t:'നിങ്ങളുടെ വസ്തുവിന്റെ മൂല്യം പ്രയോജനപ്പെടുത്തൂ!', s2h:'ബിസിനസുകാർക്ക് വർക്കിംഗ് ക്യാപിറ്റൽ', s2s:'വസ്തുവിന്റെ മൂല്യത്തിന്റെ 150% വരെ നേടൂ', s2b:'ഇപ്പോൾ അപേക്ഷിക്കുക',
       s3t:'ക്രെഡിറ്റ് കാർഡുകൾ', s3s:'കാർഡുകൾ കാണാനും അപേക്ഷിക്കാനും ബാങ്ക് തിരഞ്ഞെടുക്കുക', s4t:'മറ്റ് വായ്പകൾ',
-      tIL:'ഇൻസ്റ്റന്റ് ലോൺ', tSU:'സ്റ്റാർട്ട്-അപ് ലോൺ', pl:'പേഴ്സണൽ ലോൺ', bl:'ബിസിനസ് ലോൺ', hl:'ഹോം ലോൺ', lap:'വസ്തുവിന്മേൽ വായ്പ',
+      chkAll:'എല്ലാ ലെൻഡർമാരുമായും എന്റെ യോഗ്യത പരിശോധിക്കുക →', stepA:'നിങ്ങളുടെ ലോൺ തരം തിരഞ്ഞെടുക്കുക', tIL:'ഇൻസ്റ്റന്റ് ലോൺ', tSU:'സ്റ്റാർട്ട്-അപ് ലോൺ', pl:'പേഴ്സണൽ ലോൺ', bl:'ബിസിനസ് ലോൺ', hl:'ഹോം ലോൺ', lap:'വസ്തുവിന്മേൽ വായ്പ',
       foot1:'അന്തിമ അംഗീകാരം, വായ്പാ തുക, പലിശ നിരക്ക്, തുക ലഭിക്കുന്ന സമയം എന്നിവ ബന്ധപ്പെട്ട ലെൻഡർ തീരുമാനിക്കുന്നതാണ്. *തുക ലഭിക്കുന്ന സമയം ലെൻഡറുടെ പരിശോധനയെ ആശ്രയിച്ചിരിക്കും, ഉറപ്പു നൽകുന്നില്ല.',
       foot2:'തുടരുന്നതിലൂടെ നിങ്ങളുടെ വിവരങ്ങൾ Vast Wealth Advisors Pvt Ltd, അതിന്റെ പങ്കാളി ലെൻഡർമാർ (Urban Money ഉൾപ്പെടെ) എന്നിവരുമായി പങ്കിടാനും ബന്ധപ്പെടാനും നിങ്ങൾ സമ്മതിക്കുന്നു; നിബന്ധനകളും സ്വകാര്യതാ നയവും അംഗീകരിക്കുന്നു.',
       terms:'നിബന്ധനകൾ', privacy:'സ്വകാര്യതാ നയം' },
-    te: { earnT:'లోన్ మేళాతో సంపాదించండి', earnS:'ఈ పేజీని స్నేహితులు, కుటుంబంతో పంచుకోండి; ప్రతి లోన్, కార్డుపై సంపాదించండి.', earnB:'మేళా మిత్ర అవ్వండి', cpA:'', cpB:'యొక్క ఛానల్ పార్టనర్', partner:'భాగస్వామ్యంతో', offers:'ఆఫర్లు', badge:'అందరికీ లోన్', brand:'లోన్ మేళా', tag:'ఒకే మేళా. ఎన్నో లెండర్లు. మీ లోన్.',
+    te: { chS:'సెక్యూర్డ్ & బిజినెస్', chI:'ఇన్‌స్టంట్ లోన్', chC:'క్రెడిట్ కార్డులు', secT:'సెక్యూర్డ్ & బిజినెస్ లోన్లు', secS:'ఎక్కువ మొత్తం, తక్కువ వడ్డీ. మా బృందం వ్యక్తిగతంగా మార్గనిర్దేశం చేస్తుంది.', gateT:'లోన్ మేళాలోకి ప్రవేశించండి', gateS:'మీ వివరాలను ఒక్కసారి ఇవ్వండి. తర్వాత ఏ లెండర్‌కైనా, కార్డుకైనా దరఖాస్తు చేయండి.', gName:'పూర్తి పేరు', gMob:'మొబైల్ నంబర్', gMail:'ఇమెయిల్ చిరునామా', gConsent:'నా వివరాలను Vast Wealth Advisors Pvt Ltd మరియు భాగస్వామ్య లెండర్లతో పంచుకోవడానికి, నిబంధనలు మరియు గోప్యతా విధానానికి నేను అంగీకరిస్తున్నాను.', gGo:'లోన్ మేళాలోకి ప్రవేశించండి →', gBar:'దరఖాస్తు కోసం లోన్ మేళాలోకి ప్రవేశించండి →', gHi:'స్వాగతం',
+      earnT:'లోన్ మేళాతో సంపాదించండి', earnS:'ఈ పేజీని స్నేహితులు, కుటుంబంతో పంచుకోండి; ప్రతి లోన్, కార్డుపై సంపాదించండి.', earnB:'మేళా మిత్ర అవ్వండి', cpA:'', cpB:'యొక్క ఛానల్ పార్టనర్', partner:'భాగస్వామ్యంతో', offers:'ఆఫర్లు', badge:'అందరికీ లోన్', brand:'లోన్ మేళా', tag:'ఒకే మేళా. ఎన్నో లెండర్లు. మీ లోన్.',
       t1:'అనేక లెండర్లతో అర్హతను తనిఖీ చేయండి', t2:'ఆమోదం తర్వాత కొన్ని గంటల్లో లోన్ ఖాతాలో*', t3:'సులభమైన ఆన్‌లైన్ ప్రక్రియ',
       s1t:'ఇన్‌స్టంట్ లోన్ · KYCపై లోన్ · స్టార్టప్ లోన్', s1s:'దరఖాస్తు కోసం లెండర్‌ను ఎంచుకోండి. దరఖాస్తు తర్వాత ఇక్కడికి తిరిగి రావచ్చు.',
       s2t:'మీ ఆస్తి విలువను ఉపయోగించుకోండి!', s2h:'వ్యాపారులకు వర్కింగ్ క్యాపిటల్', s2s:'ఆస్తి విలువలో 150% వరకు పొందండి', s2b:'ఇప్పుడే దరఖాస్తు చేయండి',
       s3t:'క్రెడిట్ కార్డులు', s3s:'కార్డులు చూసి దరఖాస్తు చేయడానికి బ్యాంకును ఎంచుకోండి', s4t:'ఇతర లోన్లు',
-      tIL:'ఇన్‌స్టంట్ లోన్', tSU:'స్టార్టప్ లోన్', pl:'పర్సనల్ లోన్', bl:'బిజినెస్ లోన్', hl:'హోమ్ లోన్', lap:'ఆస్తిపై లోన్',
+      chkAll:'అన్ని లెండర్లతో నా అర్హతను తనిఖీ చేయండి →', stepA:'మీ లోన్ రకాన్ని ఎంచుకోండి', tIL:'ఇన్‌స్టంట్ లోన్', tSU:'స్టార్టప్ లోన్', pl:'పర్సనల్ లోన్', bl:'బిజినెస్ లోన్', hl:'హోమ్ లోన్', lap:'ఆస్తిపై లోన్',
       foot1:'తుది ఆమోదం, లోన్ మొత్తం, వడ్డీ రేటు, డబ్బు జమ అయ్యే సమయం సంబంధిత లెండర్ నిర్ణయిస్తారు. *డబ్బు జమ అయ్యే సమయం లెండర్ తనిఖీలపై ఆధారపడి ఉంటుంది, హామీ లేదు.',
       foot2:'కొనసాగడం ద్వారా మీ వివరాలను Vast Wealth Advisors Pvt Ltd మరియు దాని భాగస్వామ్య లెండర్లు (Urban Money సహా)తో పంచుకోవడానికి, సంప్రదించడానికి మీరు అంగీకరిస్తున్నారు; నిబంధనలు, గోప్యతా విధానాన్ని ఆమోదిస్తున్నారు.',
       terms:'నిబంధనలు', privacy:'గోప్యతా విధానం' },
-    ta: { earnT:'லோன் மேளாவுடன் சம்பாதியுங்கள்', earnS:'இந்தப் பக்கத்தை நண்பர்கள், குடும்பத்தினருடன் பகிர்ந்து ஒவ்வொரு கடன், கார்டுக்கும் சம்பாதியுங்கள்.', earnB:'மேளா மித்ரா ஆகுங்கள்', cpA:'', cpB:'நிறுவனத்தின் சேனல் பார்ட்னர்', partner:'கூட்டாண்மையில்', offers:'சலுகைகள்', badge:'அனைவருக்கும் கடன்', brand:'லோன் மேளா', tag:'ஒரே மேளா. பல கடன் வழங்குநர்கள். உங்கள் கடன்.',
+    ta: { chS:'பாதுகாப்பு & தொழில்', chI:'இன்ஸ்டன்ட் லோன்', chC:'கிரெடிட் கார்டுகள்', secT:'பாதுகாப்பு & தொழில் கடன்கள்', secS:'பெரிய தொகை, குறைந்த வட்டி. எங்கள் குழு நேரடியாக வழிகாட்டும்.', gateT:'லோன் மேளாவில் நுழையுங்கள்', gateS:'உங்கள் விவரங்களை ஒருமுறை தாருங்கள். பிறகு எந்தக் கடன் வழங்குநருக்கும் கார்டுக்கும் விண்ணப்பியுங்கள்.', gName:'முழு பெயர்', gMob:'மொபைல் எண்', gMail:'மின்னஞ்சல் முகவரி', gConsent:'எனது விவரங்களை Vast Wealth Advisors Pvt Ltd மற்றும் கூட்டாளி கடன் வழங்குநர்களுடன் பகிரவும், விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கவும் ஒப்புக்கொள்கிறேன்.', gGo:'லோன் மேளாவில் நுழையுங்கள் →', gBar:'விண்ணப்பிக்க லோன் மேளாவில் நுழையுங்கள் →', gHi:'வரவேற்கிறோம்',
+      earnT:'லோன் மேளாவுடன் சம்பாதியுங்கள்', earnS:'இந்தப் பக்கத்தை நண்பர்கள், குடும்பத்தினருடன் பகிர்ந்து ஒவ்வொரு கடன், கார்டுக்கும் சம்பாதியுங்கள்.', earnB:'மேளா மித்ரா ஆகுங்கள்', cpA:'', cpB:'நிறுவனத்தின் சேனல் பார்ட்னர்', partner:'கூட்டாண்மையில்', offers:'சலுகைகள்', badge:'அனைவருக்கும் கடன்', brand:'லோன் மேளா', tag:'ஒரே மேளா. பல கடன் வழங்குநர்கள். உங்கள் கடன்.',
       t1:'பல கடன் வழங்குநர்களுடன் தகுதியைச் சரிபார்க்கவும்', t2:'ஒப்புதலுக்குப் பிறகு சில மணி நேரத்தில் கடன் வரவு*', t3:'எளிய ஆன்லைன் செயல்முறை',
       s1t:'இன்ஸ்டன்ட் லோன் · KYC-யில் கடன் · ஸ்டார்ட்-அப் லோன்', s1s:'விண்ணப்பிக்க கடன் வழங்குநரைத் தேர்ந்தெடுக்கவும். விண்ணப்பித்த பின் இங்கே திரும்பலாம்.',
       s2t:'உங்கள் சொத்தின் மதிப்பைப் பயன்படுத்துங்கள்!', s2h:'தொழிலதிபர்களுக்கு வொர்க்கிங் கேப்பிடல்', s2s:'சொத்து மதிப்பில் 150% வரை பெறுங்கள்', s2b:'இப்போது விண்ணப்பிக்கவும்',
       s3t:'கிரெடிட் கார்டுகள்', s3s:'கார்டுகளைப் பார்த்து விண்ணப்பிக்க வங்கியைத் தேர்ந்தெடுக்கவும்', s4t:'மற்ற கடன்கள்',
-      tIL:'இன்ஸ்டன்ட் லோன்', tSU:'ஸ்டார்ட்-அப் லோன்', pl:'பர்சனல் லோன்', bl:'பிசினஸ் லோன்', hl:'ஹோம் லோன்', lap:'சொத்து மீது கடன்',
+      chkAll:'அனைத்து கடன் வழங்குநர்களிடமும் என் தகுதியைச் சரிபார்க்கவும் →', stepA:'உங்கள் கடன் வகையைத் தேர்ந்தெடுக்கவும்', tIL:'இன்ஸ்டன்ட் லோன்', tSU:'ஸ்டார்ட்-அப் லோன்', pl:'பர்சனல் லோன்', bl:'பிசினஸ் லோன்', hl:'ஹோம் லோன்', lap:'சொத்து மீது கடன்',
       foot1:'இறுதி ஒப்புதல், கடன் தொகை, வட்டி விகிதம் மற்றும் தொகை வரவு வைக்கும் நேரத்தை சம்பந்தப்பட்ட கடன் வழங்குநரே தீர்மானிப்பார். *தொகை வரவு நேரம் கடன் வழங்குநரின் சரிபார்ப்பைப் பொறுத்தது; அதற்கு உத்தரவாதம் இல்லை.',
       foot2:'தொடர்வதன் மூலம் உங்கள் விவரங்களை Vast Wealth Advisors Pvt Ltd மற்றும் அதன் கூட்டாளி கடன் வழங்குநர்களுடன் (Urban Money உட்பட) பகிரவும், தொடர்பு கொள்ளப்படவும் ஒப்புக்கொள்கிறீர்கள்; விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறீர்கள்.',
       terms:'விதிமுறைகள்', privacy:'தனியுரிமைக் கொள்கை' },
-    kn: { earnT:'ಲೋನ್ ಮೇಳದಿಂದ ಗಳಿಸಿ', earnS:'ಈ ಪುಟವನ್ನು ಸ್ನೇಹಿತರು, ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಂಡು ಪ್ರತಿ ಸಾಲ ಮತ್ತು ಕಾರ್ಡ್‌ನಲ್ಲಿ ಗಳಿಸಿ.', earnB:'ಮೇಳ ಮಿತ್ರರಾಗಿ', cpA:'', cpB:'ನ ಚಾನೆಲ್ ಪಾರ್ಟ್ನರ್', partner:'ಸಹಭಾಗಿತ್ವದಲ್ಲಿ', offers:'ಆಫರ್‌ಗಳು', badge:'ಎಲ್ಲರಿಗೂ ಸಾಲ', brand:'ಲೋನ್ ಮೇಳ', tag:'ಒಂದೇ ಮೇಳ. ಹಲವು ಸಾಲದಾತರು. ನಿಮ್ಮ ಸಾಲ.',
+    kn: { chS:'ಸೆಕ್ಯೂರ್ಡ್ & ಬಿಸಿನೆಸ್', chI:'ಇನ್‌ಸ್ಟಂಟ್ ಲೋನ್', chC:'ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್‌ಗಳು', secT:'ಸೆಕ್ಯೂರ್ಡ್ & ಬಿಸಿನೆಸ್ ಲೋನ್‌ಗಳು', secS:'ದೊಡ್ಡ ಮೊತ್ತ, ಕಡಿಮೆ ಬಡ್ಡಿ. ನಮ್ಮ ತಂಡ ವೈಯಕ್ತಿಕವಾಗಿ ಮಾರ್ಗದರ್ಶನ ನೀಡುತ್ತದೆ.', gateT:'ಲೋನ್ ಮೇಳಕ್ಕೆ ಪ್ರವೇಶಿಸಿ', gateS:'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಒಮ್ಮೆ ನೀಡಿ. ನಂತರ ಯಾವುದೇ ಸಾಲದಾತ ಅಥವಾ ಕಾರ್ಡ್‌ಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.', gName:'ಪೂರ್ಣ ಹೆಸರು', gMob:'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', gMail:'ಇಮೇಲ್ ವಿಳಾಸ', gConsent:'ನನ್ನ ವಿವರಗಳನ್ನು Vast Wealth Advisors Pvt Ltd ಮತ್ತು ಪಾಲುದಾರ ಸಾಲದಾತರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ಹಾಗೂ ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿಗೆ ನಾನು ಒಪ್ಪುತ್ತೇನೆ.', gGo:'ಲೋನ್ ಮೇಳಕ್ಕೆ ಪ್ರವೇಶಿಸಿ →', gBar:'ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಲೋನ್ ಮೇಳಕ್ಕೆ ಪ್ರವೇಶಿಸಿ →', gHi:'ಸ್ವಾಗತ',
+      earnT:'ಲೋನ್ ಮೇಳದಿಂದ ಗಳಿಸಿ', earnS:'ಈ ಪುಟವನ್ನು ಸ್ನೇಹಿತರು, ಕುಟುಂಬದೊಂದಿಗೆ ಹಂಚಿಕೊಂಡು ಪ್ರತಿ ಸಾಲ ಮತ್ತು ಕಾರ್ಡ್‌ನಲ್ಲಿ ಗಳಿಸಿ.', earnB:'ಮೇಳ ಮಿತ್ರರಾಗಿ', cpA:'', cpB:'ನ ಚಾನೆಲ್ ಪಾರ್ಟ್ನರ್', partner:'ಸಹಭಾಗಿತ್ವದಲ್ಲಿ', offers:'ಆಫರ್‌ಗಳು', badge:'ಎಲ್ಲರಿಗೂ ಸಾಲ', brand:'ಲೋನ್ ಮೇಳ', tag:'ಒಂದೇ ಮೇಳ. ಹಲವು ಸಾಲದಾತರು. ನಿಮ್ಮ ಸಾಲ.',
       t1:'ಹಲವು ಸಾಲದಾತರೊಂದಿಗೆ ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ', t2:'ಅನುಮೋದನೆಯ ನಂತರ ಕೆಲವೇ ಗಂಟೆಗಳಲ್ಲಿ ಸಾಲ ಖಾತೆಗೆ*', t3:'ಸರಳ ಆನ್‌ಲೈನ್ ಪ್ರಕ್ರಿಯೆ',
       s1t:'ಇನ್‌ಸ್ಟಂಟ್ ಲೋನ್ · KYC ಮೇಲೆ ಲೋನ್ · ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಲೋನ್', s1s:'ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಸಾಲದಾತರನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಅರ್ಜಿ ಸಲ್ಲಿಸಿದ ನಂತರ ಇಲ್ಲಿಗೆ ಮರಳಬಹುದು.',
       s2t:'ನಿಮ್ಮ ಆಸ್ತಿಯ ಮೌಲ್ಯವನ್ನು ಬಳಸಿಕೊಳ್ಳಿ!', s2h:'ವ್ಯಾಪಾರಿಗಳಿಗೆ ವರ್ಕಿಂಗ್ ಕ್ಯಾಪಿಟಲ್', s2s:'ಆಸ್ತಿ ಮೌಲ್ಯದ 150% ವರೆಗೆ ಪಡೆಯಿರಿ', s2b:'ಈಗ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ',
       s3t:'ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್‌ಗಳು', s3s:'ಕಾರ್ಡ್‌ಗಳನ್ನು ನೋಡಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಬ್ಯಾಂಕ್ ಆಯ್ಕೆಮಾಡಿ', s4t:'ಇತರ ಸಾಲಗಳು',
-      tIL:'ಇನ್‌ಸ್ಟಂಟ್ ಲೋನ್', tSU:'ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಲೋನ್', pl:'ಪರ್ಸನಲ್ ಲೋನ್', bl:'ಬಿಸಿನೆಸ್ ಲೋನ್', hl:'ಹೋಮ್ ಲೋನ್', lap:'ಆಸ್ತಿ ಮೇಲೆ ಸಾಲ',
+      chkAll:'ಎಲ್ಲಾ ಸಾಲದಾತರೊಂದಿಗೆ ನನ್ನ ಅರ್ಹತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ →', stepA:'ನಿಮ್ಮ ಸಾಲದ ಪ್ರಕಾರವನ್ನು ಆರಿಸಿ', tIL:'ಇನ್‌ಸ್ಟಂಟ್ ಲೋನ್', tSU:'ಸ್ಟಾರ್ಟ್‌ಅಪ್ ಲೋನ್', pl:'ಪರ್ಸನಲ್ ಲೋನ್', bl:'ಬಿಸಿನೆಸ್ ಲೋನ್', hl:'ಹೋಮ್ ಲೋನ್', lap:'ಆಸ್ತಿ ಮೇಲೆ ಸಾಲ',
       foot1:'ಅಂತಿಮ ಅನುಮೋದನೆ, ಸಾಲದ ಮೊತ್ತ, ಬಡ್ಡಿ ದರ ಮತ್ತು ಹಣ ಜಮೆಯಾಗುವ ಸಮಯವನ್ನು ಸಂಬಂಧಿತ ಸಾಲದಾತರು ನಿರ್ಧರಿಸುತ್ತಾರೆ. *ಹಣ ಜಮೆಯ ಸಮಯ ಸಾಲದಾತರ ಪರಿಶೀಲನೆಯ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿದ್ದು ಖಾತರಿಯಲ್ಲ.',
       foot2:'ಮುಂದುವರಿಯುವ ಮೂಲಕ ನಿಮ್ಮ ವಿವರಗಳನ್ನು Vast Wealth Advisors Pvt Ltd ಮತ್ತು ಅದರ ಪಾಲುದಾರ ಸಾಲದಾತರೊಂದಿಗೆ (Urban Money ಸೇರಿ) ಹಂಚಿಕೊಳ್ಳಲು ಮತ್ತು ಸಂಪರ್ಕಿಸಲು ನೀವು ಒಪ್ಪುತ್ತೀರಿ; ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿಯನ್ನು ಒಪ್ಪುತ್ತೀರಿ.',
       terms:'ನಿಯಮಗಳು', privacy:'ಗೌಪ್ಯತಾ ನೀತಿ' }
@@ -387,6 +446,8 @@
     loadFont(l); loadBrandFont(l);
     var d = T[l];
     document.querySelectorAll('[data-k]').forEach(function (el) { var v = d[el.getAttribute('data-k')]; if (v !== undefined) el.textContent = v; });
+    document.querySelectorAll('[data-kp]').forEach(function (el) { var v = d[el.getAttribute('data-kp')]; if (v !== undefined) el.setAttribute('placeholder', v); });
+    if (window.vmwHello) window.vmwHello();
     document.querySelectorAll('#langs button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
     document.title = (d.brand || 'Loan Mela') + ' — ' + (d.badge || 'Loan for All') + ' | VastMyWealth Digital';
     lsSet('vmw_lang', l);
@@ -399,7 +460,7 @@
   // ---- fixed links ----
   $('earnGo').href = 'https://org.vastmywealth.com/mela.html' + qs({});
   $('wcGo').href = 'apply.html' + qs({ flow: 'quick', loan: 'WC' });
-  document.querySelectorAll('#s4 a[data-loan]').forEach(function (a) { a.href = 'apply.html' + qs({ flow: 'quick', loan: a.dataset.loan }); });
+  document.querySelectorAll('#s2 a[data-loan]').forEach(function (a) { a.href = 'apply.html' + qs({ flow: 'quick', loan: a.dataset.loan }); });
 
   // ---- optional photo for the property section: upload mela-property.jpg next to this page to replace the drawing ----
   (function () {
@@ -442,7 +503,9 @@
   }
   var SEG = 'ALL';
   function paintIL(rows) {
-    var q = function (o) { var x = { lender: o.lender }; if (SEG !== 'ALL') x.seg = SEG; return qs(x); };
+    // a tapped lender goes to the ONE form (instant.html) and then to the full lender list, the tapped lender first
+    var q = function (o) { var x = { lender: o.lender }, sg = SEG !== 'ALL' ? SEG : (o.seg || ''); if (sg) x.seg = sg; return qs(x); };
+    var all = $('chkAll'); if (all) all.href = 'instant.html' + qs(SEG !== 'ALL' ? { seg: SEG } : {});
     var n = paint('ilGrid', rows, function (o, eager) { return tile(o.lender, o.logo, 'instant.html' + q(o), eager); }, 6);
     if (!n && SEG !== 'ALL') {     // keep the buttons visible when one category has no lender yet
       $('s1').style.display = '';
@@ -506,7 +569,13 @@
   // start
   var start = P.get('lang') || lsGet('vmw_lang') || 'en';
   setLang(start, false);
-  load('IL', 'ALL', 'vmw_mela_il', paintIL);
+  // ?seg=PL / BL / SU (from a WhatsApp button) opens on that category
+  var seg0 = String(P.get('seg') || '').toUpperCase();
+  if (seg0 === 'PL' || seg0 === 'BL' || seg0 === 'SU') {
+    SEG = seg0;
+    document.querySelectorAll('#segTabs button').forEach(function (x) { x.classList.toggle('on', x.dataset.seg === SEG); });
+  }
+  load('IL', SEG, 'vmw_mela_il' + (SEG === 'ALL' ? '' : '_' + SEG), paintIL);
   // Instant Loan / Personal / Business / Startup buttons: each shows its own lenders and opens the instant page on that segment
   $('segTabs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.dataset.seg === SEG) return;
@@ -516,6 +585,82 @@
     load('IL', SEG, 'vmw_mela_il' + (SEG === 'ALL' ? '' : '_' + SEG), paintIL);
   });
   load('CC', '', 'vmw_mela_cc', paintCC);
+
+  /* ---- Enter Loan Mela: soft entry window ---- */
+  var PENDING = '', gateBusy = false;
+  function entered() {
+    return lsGet('vmw_mela_in') === '1' && String(lsGet('vmw_c_name') || '').length > 1 &&
+      /^[6-9]\d{9}$/.test(String(lsGet('vmw_c_mobile') || '')) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(lsGet('vmw_c_email') || ''));
+  }
+  window.vmwHello = function () {
+    var h = $('hello'); if (!h) return;
+    if (entered()) { h.hidden = false; h.textContent = (T[LANG] && T[LANG].gHi || 'Welcome') + ', ' + String(lsGet('vmw_c_name')).split(' ')[0]; } else h.hidden = true;
+  };
+  function withE(u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 'e=1'; }
+  function openGate(href) {
+    PENDING = href || '';
+    $('g_name').value = lsGet('vmw_c_name') || ''; $('g_mobile').value = lsGet('vmw_c_mobile') || ''; $('g_email').value = lsGet('vmw_c_email') || '';
+    $('gErr').textContent = ''; $('gate').classList.add('open');
+    setTimeout(function () { try { ($('g_name').value ? $('g_mobile') : $('g_name')).focus(); } catch (e) {} }, 60);
+  }
+  function closeGate() { $('gate').classList.remove('open'); PENDING = ''; }
+  $('gateX').addEventListener('click', closeGate);
+  $('gate').addEventListener('click', function (e) { if (e.target === $('gate')) closeGate(); });
+  $('g_mobile').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(-10); });
+  $('gBarBtn').addEventListener('click', function () { openGate(''); });
+  // any lender, card or loan button: open the entry window first (once), then carry on to where the customer tapped
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('#s1 a[href], #s2 a[href], #s3 a[href]');
+    if (!a) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    if (entered()) { location.href = withE(a.href); return; }
+    openGate(a.href);
+  });
+  function pixel() {
+    try { (window.dataLayer = window.dataLayer || []).push({ event: 'vmw_mela_entry' }); } catch (e) {}
+    try { if (window.fbq) window.fbq('track', 'Lead'); } catch (e) {}
+  }
+  $('gGo').addEventListener('click', function () {
+    if (gateBusy) return;
+    var name = $('g_name').value.trim().replace(/\s+/g, ' '), mobile = $('g_mobile').value.replace(/\D/g, '').slice(-10), email = $('g_email').value.trim(), err = '';
+    ['g_name', 'g_mobile', 'g_email'].forEach(function (i) { $(i).classList.remove('bad'); });
+    if (name.length < 2) { err = 'Please enter your name.'; $('g_name').classList.add('bad'); }
+    else if (!/^[6-9]\d{9}$/.test(mobile)) { err = 'Please enter a valid 10-digit mobile number.'; $('g_mobile').classList.add('bad'); }
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err = 'Please enter a valid email address.'; $('g_email').classList.add('bad'); }
+    else if (!$('g_consent').checked) err = 'Please tick the box to continue.';
+    $('gErr').textContent = err; if (err) return;
+    gateBusy = true; var btn = $('gGo'), label = btn.textContent; btn.disabled = true; btn.textContent = '…';
+    lsSet('vmw_c_name', name); lsSet('vmw_c_mobile', mobile); lsSet('vmw_c_email', email); lsSet('vmw_mela_in', '1');
+    pixel();
+    var target = PENDING;
+    // the loan application page makes its own lead; for lender / card taps and the bottom bar the lead is saved here
+    var saveLead = !target || /\/(instant|cards)\.html/.test(target);
+    var attr = {}; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (P.get(k)) attr[k] = P.get(k); });
+    var prod = /\/cards\.html/.test(target) ? 'CC' : 'IL';
+    var seg = (SEG === 'PL' || SEG === 'BL' || SEG === 'SU') ? SEG : 'PL';
+    var sm = /[?&]seg=(PL|BL|SU)/.exec(target); if (sm) seg = sm[1];
+    var work = Promise.resolve();
+    if (saveLead && window.VMW && VMW.post) {
+      work = Promise.race([
+        VMW.post({ action: 'instantStart', product: prod, segment: seg, name: name, mobile: mobile, email: email, partnerCode: P.get('ref') || lsGet('vmw_partner_ref') || '', consent: true, attr: attr }, { timeout: 12000 }),
+        new Promise(function (r) { setTimeout(r, 3000); })
+      ]).catch(function () {});
+    }
+    work.then(function () {
+      gateBusy = false; btn.disabled = false; btn.textContent = label;
+      window.vmwHello(); $('gbar').classList.remove('show');
+      if (target) { location.href = withE(target); } else closeGate();
+    });
+  });
+  // soft bottom bar: appears after a little scrolling, until the customer has entered
+  (function () {
+    var shown = false;
+    function show() { if (shown || entered()) return; shown = true; $('gbar').classList.add('show'); }
+    window.addEventListener('scroll', function () { if (window.scrollY > 380) show(); }, { passive: true });
+    setTimeout(show, 9000);
+  })();
+  window.vmwHello();
 })();
 </script>
 </body>
