@@ -385,6 +385,7 @@
     var q = [];
     if (REF) q.push('ref=' + encodeURIComponent(REF));
     if (seg) q.push('seg=' + seg);
+    if (params.get('e') === '1') q.push('e=1');   // came from Loan Mela: details already given
     location.href = page + (q.length ? '?' + q.join('&') : '');
   }
 
