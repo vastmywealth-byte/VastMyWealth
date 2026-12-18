@@ -1170,5 +1170,16 @@ else { showForm(); }
     <span>24×7 Loan Support</span>
   </a>
 </div>
+<script>
+/* Loan Mela visitors have already given their details: pre-fill the form (they can still edit) */
+document.addEventListener('DOMContentLoaded', function () {
+  try {
+    [['f_name', 'vmw_c_name'], ['f_mobile', 'vmw_c_mobile'], ['f_email', 'vmw_c_email']].forEach(function (p) {
+      var el = document.getElementById(p[0]), v = localStorage.getItem(p[1]);
+      if (el && v && !el.value) el.value = v;
+    });
+  } catch (e) {}
+});
+</script>
 </body>
 </html>
