@@ -241,7 +241,7 @@
       </div>
       <div class="h3" data-k="s2h">Working Capital for Business Owners</div>
       <div class="big" data-k="s2s">Get up to 150% of property value</div>
-      <a class="go" id="wcGo" href="apply.html?flow=quick&loan=WC" data-k="s2b">Apply now</a>
+      <a class="go" id="wcGo" href="apply-large.html?loan=WC" data-k="s2b">Apply now</a>
     </div>
   </section>
 
@@ -466,8 +466,8 @@
 
   // ---- fixed links ----
   $('earnGo').href = 'https://org.vastmywealth.com/mela.html' + qs({});
-  $('wcGo').href = 'apply.html' + qs({ flow: 'quick', loan: 'WC' });
-  document.querySelectorAll('#s4 a[data-loan]').forEach(function (a) { a.href = 'apply.html' + qs({ flow: 'quick', loan: a.dataset.loan }); });
+  $('wcGo').href = 'apply-large.html' + qs({ loan: 'WC' });
+  document.querySelectorAll('#s4 a[data-loan]').forEach(function (a) { a.href = 'apply-large.html' + qs({ loan: a.dataset.loan }); });
 
   // ---- optional photo for the property section: upload mela-property.jpg next to this page to replace the drawing ----
   (function () {
