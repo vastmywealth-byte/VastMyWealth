@@ -106,7 +106,7 @@
       <div class="loan-toggle" id="adTiles">
         <button type="button" data-val="PL">💰 Personal Loan</button>
         <button type="button" data-val="BL">💼 Business Loan</button>
-        <button type="button" data-val="IL">⚡ Instant Loan<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to ₹2 lakh</small></button>
+        <button type="button" data-val="IL">⚡ Instant Loan<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to ₹5 lakh</small></button>
         <button type="button" data-val="SU">🚀 Startup Loan</button>
         <button type="button" data-val="LAP">🏢 Loan Against Property</button>
         <button type="button" data-val="HL">🏠 Home Loan</button>
@@ -166,7 +166,7 @@
       <button type="button" data-val="HL">🏠 Home Loan</button>
       <button type="button" data-val="CC">💳 Credit Card</button>
       <button type="button" data-val="WC">🏢 Working Capital<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to 150% of property value</small></button>
-      <button type="button" data-val="IL">⚡ Instant Loan<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to ₹2 lakh</small></button>
+      <button type="button" data-val="IL">⚡ Instant Loan<small style="display:block;font-weight:500;font-size:11.5px;margin-top:2px;">up to ₹5 lakh</small></button>
       <button type="button" data-val="SU">🚀 Startup Loan</button>
     </div>
     
@@ -380,7 +380,8 @@
 
   // ?loan=PL|BL|HL|LAP|WC|IL|CC|SU  — lets an ad open straight on one product
   var LOAN_PARAM = String(params.get('loan') || '').trim().toUpperCase();
-  var INSTANT_LIMIT = 200000;   // (kept for reference: instant lenders usually offer up to Rs 2 lakh)
+  var INSTANT_LIMIT = 200000;   // (kept for reference: instant lenders usually offer up to Rs 5 lakh)
+  var USE_LARGE_FORM = true;
   function goExternal(page, seg) {
     var q = [];
     if (REF) q.push('ref=' + encodeURIComponent(REF));
@@ -393,7 +394,7 @@
   //   instant page : Credit Card is its own page; Personal Loan (any amount), Instant, Startup, and Business Loan with turnover below Rs 1 crore
   //   normal (our team) : Business Loan with turnover of Rs 1 crore or more, Loan Against Property, Home Loan, Working Capital
   var GUIDE = {
-    PL: 'For a personal loan, the quickest way is our instant lenders. They check eligibility in minutes with very little paperwork. Compare a few lenders and choose the best fit. Instant lenders usually offer up to ₹2 lakh.',
+    PL: 'For a personal loan, the quickest way is our instant lenders. They check eligibility in minutes with very little paperwork. Compare a few lenders and choose the best fit. Instant lenders usually offer up to ₹5 lakh.',
     BL_LOW: 'For businesses with a turnover below ₹1 crore, instant business-loan lenders are usually the best fit: a quick eligibility check with minimal paperwork. Compare a few lenders and choose the best fit.',
     BL_HIGH: 'With a turnover of ₹1 crore or more you can look for a bigger limit. Share a few details and our advisor will match you with the right lender.',
     BL_SAL: 'Business loans are for business owners. For a salaried person the quickest way is a personal loan from our instant lenders. Compare a few and choose the best fit.',
@@ -401,7 +402,7 @@
     HL: 'Share a few details and our advisor will match you with the best home loan lender for your profile.',
     WC: 'Working Capital for business owners: get up to 150% of your property value, and up to 25% of your annual turnover.',
     CC: 'Compare the free cards with no joining fee. Renewal fees are listed on each bank\'s page before you apply.',
-    IL: 'Instant lenders check eligibility in minutes with very little paperwork, usually for up to ₹2 lakh. Compare a few and choose the best fit.',
+    IL: 'Instant lenders check eligibility in minutes with very little paperwork, usually for up to ₹5 lakh. Compare a few and choose the best fit.',
     SU: 'Startup loans need only KYC to check eligibility. Compare the lenders and choose the best fit.'
   };
   function guideRoute(lt, band) {
@@ -1148,6 +1149,15 @@ $('adProceed').addEventListener('click', function () {
     var leadId = params.get('leadId'), product = params.get('product'), mobile = VMW.mobile10(params.get('mobile'));
     // an ad can open straight on the instant or card page: apply.html?loan=IL | CC | SU
     if (!leadId && LOAN_PARAM === 'CC') { goExternal('cards.html', ''); return; }
+    // Business / Home / Property / Working Capital loans now use the chat-style form (apply-large.html).
+    // Set USE_LARGE_FORM to false to bring the old long form back for these loans.
+    if (USE_LARGE_FORM && !leadId && mobile.length !== 10 && ['BL', 'HL', 'LAP', 'WC'].indexOf(LOAN_PARAM) !== -1) {
+      var lq = ['loan=' + LOAN_PARAM];
+      if (REF) lq.push('ref=' + encodeURIComponent(REF));
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid', 'gclid', 'click_id'].forEach(function (k) { if (params.get(k)) lq.push(k + '=' + encodeURIComponent(params.get(k))); });
+      if (params.get('e') === '1') lq.push('e=1');
+      location.replace('apply-large.html?' + lq.join('&')); return;
+    }
     if (!leadId && (LOAN_PARAM === 'IL' || LOAN_PARAM === 'SU')) { goExternal('instant.html', LOAN_PARAM === 'SU' ? 'SU' : (params.get('seg') || '')); return; }
     if (leadId) { resume(leadId, product); }
     else if (mobile.length === 10) { $('trackMobile').value = mobile; $('f_mobile').value = mobile; runTrack(mobile, true); }
