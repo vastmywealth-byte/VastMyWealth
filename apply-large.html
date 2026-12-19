@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+/* Keep this page clean: no "install app" bar or popup. Runs before common.js. */
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); e.stopImmediatePropagation(); });
+(function () {
+  function kill(n) { try { if (n.nodeType === 1 && n.id !== 'app' && /install|announce|ann-|a2hs/i.test((n.id || '') + ' ' + (typeof n.className === 'string' ? n.className : ''))) n.remove(); } catch (e) {} }
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(kill); }); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56DBKLSD"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business, property and home loans — VastMyWealth Digital</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:#0B1A38;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .top{border-bottom:1px solid #E6EAF2;padding:12px 16px;display:flex;align-items:center;gap:10px;background:#fff;position:sticky;top:0;z-index:20}
+  .top img{height:30px;width:auto}
+  .top b{font-family:'Poppins',sans-serif;font-size:17px;letter-spacing:.2px}
+  .top small{display:block;font-size:11px;color:#6B7690;margin-top:-2px}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 130px}
+  h1{font-family:'Poppins',sans-serif;font-size:22px;line-height:1.25;margin:6px 0 4px}
+  .sub{color:#56617A;font-size:14.5px;margin:0 0 14px}
+  .card{background:#fff;border:1px solid #DCE2EE;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(11,26,56,.05)}
+  .lock{opacity:.45;pointer-events:none;user-select:none}
+  .ct{font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:#B98A38;margin:0 0 12px;font-weight:700}
+  .q{margin:0 0 16px}
+  .q:last-child{margin-bottom:0}
+  .q>label,.q>.ql{display:block;font-weight:600;font-size:15px;margin:0 0 8px}
+  .hint{font-size:12.5px;color:#6B7690;margin-top:4px}
+  .grp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grp.c3{grid-template-columns:repeat(3,1fr)}.grp.c5{grid-template-columns:repeat(5,1fr)}
+  .opt{position:relative;display:block}
+  .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .opt span{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 12px;border:1.5px solid #CBD3E1;border-radius:12px;font-size:14px;font-weight:600;line-height:1.25;background:#fff;color:#0B1A38}
+  .opt span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #9AA6BD;background:#fff}
+  .grp.c5 .opt span::before{display:none}.grp.c5 .opt span{justify-content:center;padding:10px 4px}
+  .opt small{display:block;font-weight:500;font-size:11.5px;color:#6B7690;margin-top:1px}
+  .opt input:checked+span{background:#0B1A38;border-color:#0B1A38;color:#F2DFB0}
+  .opt input:checked+span::before{border-color:#F2DFB0;background:radial-gradient(#F2DFB0 0 45%,transparent 50%)}
+  .opt input:checked+span small{color:#D9C48F}
+  .opt input:focus-visible+span{outline:3px solid #D4A64A;outline-offset:2px}
+  input.t{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1.5px solid #CBD3E1;border-radius:12px;background:#fff;color:#0B1A38}
+  input.t:focus{outline:2px solid #D4A64A;border-color:transparent}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:380px){.row2{grid-template-columns:1fr}}
+  .chk{display:flex!important;gap:10px;align-items:flex-start;font-size:13.5px!important;font-weight:400!important;line-height:1.45;color:#2B3752}
+  .chk input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:#0B1A38}
+  .btn{display:block;width:100%;font:inherit;font-weight:700;font-size:16px;padding:14px;border:0;border-radius:12px;background:#0B1A38;color:#F2DFB0;cursor:pointer;text-align:center;text-decoration:none}
+  .btn.gold{background:linear-gradient(135deg,#F2DFB0,#D9A94E);color:#0B1A38}
+  .btn.ghost{background:#fff;color:#0B1A38;border:1.5px solid #CBD3E1}
+  .btn:disabled{opacity:.55}
+  .btn.sm{display:inline-block;width:auto;font-size:14px;padding:10px 16px;margin-top:10px}
+  .note{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:10px 0 0;background:#EEF3FF;border:1px solid #CFDBF7;color:#1B2B52}
+  .note.warn{background:#FFF6E3;border-color:#F0D9A3;color:#5A4410}
+  .err{color:#C0392B;font-size:12.5px;margin-top:5px;font-weight:500}
+  .bad-f input.t,.bad-f .opt span{border-color:#D9534F}
+  .hidden{display:none!important}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E6EAF2;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:30}
+  .bar .in2{max-width:560px;margin:0 auto}
+  .bar small{display:block;text-align:center;color:#6B7690;font-size:12px;margin-top:6px}
+  .done{font-size:42px;text-align:center}
+  .idbox{display:inline-block;margin:6px 0;padding:6px 12px;border-radius:10px;background:#F3EBDD;color:#5A4A2A;font-weight:700;font-size:14px}
+  .dl{margin:6px 0 12px;padding-left:20px;font-size:14.5px;line-height:1.65}
+  .sect{font-size:13px;font-weight:700;color:#B98A38;margin:10px 0 0}
+  .saved{position:fixed;top:58px;right:12px;background:#0B1A38;color:#F2DFB0;font-size:12px;padding:5px 10px;border-radius:99px;opacity:0;transition:opacity .25s;z-index:40;pointer-events:none}
+  .saved.on{opacity:.92}
+  .spin{width:30px;height:30px;border:3px solid #E6EAF2;border-top-color:#B98A38;border-radius:50%;animation:sp .8s linear infinite;margin:40px auto}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="top"><img src="1000550390.png" alt="" onerror="this.style.display='none'"><div><b>VastMyWealth</b><small>Digital</small></div></div>
+<div class="saved" id="saved">✓ Saved</div>
+
+<main class="wrap">
+  <div id="loading"><div class="spin"></div></div>
+
+  <div id="app" class="hidden">
+    <h1>Business, property &amp; home loans</h1>
+    <p class="sub">One short form, about 2 minutes. Tap your answers first, then type a few details at the end.</p>
+
+    <section class="card" id="cContact">
+      <p class="ct">1 · Your details</p>
+      <div id="contactForm">
+        <div class="q" id="qName"><label for="g_name">Full name</label><input class="t" id="g_name" autocomplete="name"><div class="err hidden" data-e="g_name"></div></div>
+        <div class="row2">
+          <div class="q" id="qMobile"><label for="g_mobile">Mobile number</label><input class="t" id="g_mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"><div class="err hidden" data-e="g_mobile"></div></div>
+          <div class="q" id="qEmail"><label for="g_email">Email ID</label><input class="t" id="g_email" type="email" autocomplete="email"><div class="err hidden" data-e="g_email"></div></div>
+        </div>
+        <div class="q"><label class="chk"><input type="checkbox" id="g_consent"><span>I agree that Vast Wealth Advisors Pvt Ltd may save these details and contact me about my loan enquiry.</span></label><div class="err hidden" data-e="g_consent"></div></div>
+        <div class="err hidden" id="g_error" style="margin-bottom:8px"></div>
+        <button type="button" class="btn" id="g_next">Save and continue</button>
+      </div>
+      <div id="contactDone" class="hidden" style="font-size:14.5px"></div>
+      <div id="existBox" class="note warn hidden"></div>
+    </section>
+
+    <div id="rest" class="lock">
+      <section class="card">
+        <p class="ct">2 · Your loan</p>
+        <div class="q" data-q="loanType"><span class="ql">What do you need?</span><div class="grp" data-k="loanType"></div><div class="err hidden" data-e="loanType"></div></div>
+        <div class="q hidden" data-q="bandBL"><span class="ql">Your business turnover last year</span><div class="grp" data-k="band" data-g="bandBL"></div><div class="err hidden" data-e="bandBL"></div></div>
+        <div id="routeBox" class="note hidden"></div>
+        <div id="body" class="hidden">
+          <div class="q" data-q="amountKey"><span class="ql">Loan amount needed</span><div class="grp" data-k="amountKey"></div><div class="err hidden" data-e="amountKey"></div></div>
+          <div class="q hidden" data-q="employmentType"><span class="ql">Are you salaried or self-employed?</span><div class="grp" data-k="employmentType"></div><div class="err hidden" data-e="employmentType"></div></div>
+          <div id="wcBox" class="note hidden"><b>Own a business? Try Working Capital.</b> Get up to 150% of your property value, and up to 25% of your annual turnover.<br><button type="button" class="btn sm gold" id="wcSwitch">Switch to Working Capital</button></div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="cBiz">
+        <p class="ct">3 · Your business</p>
+        <div class="q" data-q="companyType"><span class="ql">Type of business</span><div class="grp" data-k="companyType"></div><div class="err hidden" data-e="companyType"></div></div>
+        <div class="q hidden" data-q="personCount"><span class="ql" id="pcLabel">Number of partners</span><div class="grp c5" data-k="personCount"></div><div class="err hidden" data-e="personCount"></div></div>
+        <div class="q" data-q="businessStart"><span class="ql">Year the business started</span><div class="grp" data-k="businessStart"></div><div class="err hidden" data-e="businessStart"></div></div>
+        <div id="startupBox" class="note warn hidden"><b>This looks like a startup.</b> Startup loans go up to ₹5 lakh, and this form is for bigger loans to businesses at least a year old.<br><button type="button" class="btn sm gold" id="startupGo">See startup lenders</button></div>
+        <div class="q hidden" data-q="bandSE"><span class="ql">Last year's turnover</span><div class="grp c3" data-k="band" data-g="bandSE"></div><div class="err hidden" data-e="bandSE"></div></div>
+      </section>
+
+      <section class="card hidden" id="cProp">
+        <p class="ct">Property</p>
+        <div class="q" data-q="propertyType"><span class="ql">Type of property</span><div class="grp" data-k="propertyType"></div><div class="err hidden" data-e="propertyType"></div></div>
+        <div class="q" data-q="valueKey"><span class="ql">Approximate market value</span><div class="grp" data-k="valueKey"></div><div class="err hidden" data-e="valueKey"></div></div>
+      </section>
+
+      <section class="card hidden" id="cCredit">
+        <p class="ct">Credit profile</p>
+        <div class="q" data-q="cibilBracket"><span class="ql">Your CIBIL score</span><div class="grp" data-k="cibilBracket"></div><div class="hint">Not sure? Pick that and our advisor will help.</div><div class="err hidden" data-e="cibilBracket"></div></div>
+        <div class="q" data-q="bounces"><span class="ql">EMI or cheque bounces in the last 6 months</span><div class="grp c3" data-k="bounces"></div><div class="err hidden" data-e="bounces"></div></div>
+        <div class="q hidden" data-q="bounceCleared"><span class="ql">Have those payments been cleared?</span><div class="grp" data-k="bounceCleared"></div><div class="err hidden" data-e="bounceCleared"></div></div>
+        <div id="bounceBox" class="note warn hidden"></div>
+      </section>
+
+      <section class="card hidden" id="cType">
+        <p class="ct">Last step · type a few details</p>
+        <div class="q hidden" data-q="companyName"><label for="f_companyName">Business name</label><input class="t" id="f_companyName" placeholder="As on your GST / Udyam certificate" autocomplete="organization"><div class="err hidden" data-e="companyName"></div></div>
+        <div class="row2">
+          <div class="q"><label for="f_pincode">Your PIN code</label><input class="t" id="f_pincode" type="tel" inputmode="numeric" maxlength="6" autocomplete="postal-code"><div class="err hidden" data-e="pincode"></div></div>
+          <div class="q hidden" data-q="propertyPincode"><label for="f_ppin">Property PIN code</label><input class="t" id="f_ppin" type="tel" inputmode="numeric" maxlength="6"><div class="err hidden" data-e="propertyPincode"></div></div>
+        </div>
+        <div class="q"><label for="f_state">State</label><input class="t" id="f_state" list="stList" autocomplete="off" placeholder="Start typing, then pick from the list"><datalist id="stList"></datalist><div class="err hidden" data-e="state"></div></div>
+        <div class="row2">
+          <div class="q"><label for="f_income" id="incLabel">Monthly net income (₹)</label><input class="t" id="f_income" inputmode="numeric" placeholder="e.g. 60000"><div class="err hidden" data-e="monthlyIncome"></div></div>
+          <div class="q"><label for="f_emi">Total monthly EMIs (₹)</label><input class="t" id="f_emi" inputmode="numeric" placeholder="0 if none"><div class="err hidden" data-e="existingEmi"></div></div>
+        </div>
+        <div class="q"><label for="f_pan">PAN number</label><input class="t" id="f_pan" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="ABCDE1234F"><div class="hint">Lenders use your PAN to check eligibility. It stays confidential.</div><div class="err hidden" data-e="pan"></div></div>
+        <div class="q"><label class="chk"><input type="checkbox" id="f_consent"><span>I authorise Vast Wealth Advisors Pvt Ltd to share my details with partner banks, NBFCs and their representatives for processing this loan application.</span></label><div class="err hidden" data-e="f_consent"></div></div>
+        <div class="err hidden" id="formError"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="ack" class="hidden">
+    <section class="card">
+      <div class="done">✅</div><h1 style="text-align:center">Application received</h1>
+      <p style="text-align:center;margin:0"><span class="idbox" id="ackId"></span></p>
+      <p class="sub" style="text-align:center;margin-top:8px" id="ackSub"></p>
+    </section>
+    <section class="card">
+      <p class="ct">Documents for your application</p>
+      <p class="sect">Please upload these first</p><ul class="dl" id="docNow"></ul>
+      <p class="sect" id="laterHead">You can add these later</p><ul class="dl" id="docLater"></ul>
+      <a class="btn gold" id="ackUpload" href="#">Upload documents now</a>
+      <a class="btn ghost" style="margin-top:8px" href="index.html">I'll upload later</a>
+    </section>
+  </div>
+</main>
+
+<div class="bar hidden" id="bar"><div class="in2"><button type="button" class="btn gold" id="submitBtn">Submit application</button><small>🔒 Next, you will upload your documents.</small></div></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, esc = VMW.esc;
+  var params = new URLSearchParams(location.search);
+  function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function dl(ev) { try { (window.dataLayer = window.dataLayer || []).push({ event: ev }); } catch (e) {} }
+
+  var REF_LINK = (params.get('ref') || '').trim(), SAVED_REF = ls('vmw_partner_ref').trim();
+  if (REF_LINK && REF_LINK !== SAVED_REF) { lsDel('vmw_partner_pname'); lsDel('vmw_partner_pmob'); }
+  if (REF_LINK) lsSet('vmw_partner_ref', REF_LINK);
+  var REF = REF_LINK || SAVED_REF;
+  var ATTR = {};
+  try { ATTR = JSON.parse(sessionStorage.getItem('vmw_attr') || '{}') || {}; } catch (e) { ATTR = {}; }
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (params.get(k)) ATTR[k] = params.get(k); });
+  var CLICK_ID = params.get('fbclid') || params.get('gclid') || params.get('click_id') || '';
+  if (CLICK_ID) ATTR.click_id = CLICK_ID;
+  try { sessionStorage.setItem('vmw_attr', JSON.stringify(ATTR)); } catch (e) {}
+  var PID = (params.get('pid') || '').trim();
+  var LOAN_PARAM = String(params.get('loan') || '').trim().toUpperCase();
+
+  /* option keys must match LG_AMOUNT_ / LG_VALUE_ in AIChat.gs */
+  var OPTS = {
+    loanType: [['BL', 'Business Loan'], ['HL', 'Home Loan'], ['LAP', 'Loan Against Property'], ['WC', 'Working Capital', 'up to 150% of property value']],
+    bandBL: [['Below 1 Cr', 'Below ₹1 crore'], ['1 - 5 Cr', '₹1–5 crore'], ['Above 5 Cr', 'Above ₹5 crore'], ['SAL', "I'm salaried"]],
+    amountKey: [['5-10L', '₹5–10 lakh'], ['10-25L', '₹10–25 lakh'], ['25-50L', '₹25–50 lakh'], ['50L-1Cr', '₹50 lakh – 1 crore'], ['1-5Cr', '₹1–5 crore'], ['5Cr+', 'Above ₹5 crore']],
+    employmentType: [['Salaried', 'Salaried'], ['Self-Employed', 'Self-Employed']],
+    companyType: [['Proprietorship', 'Proprietorship'], ['Partnership', 'Partnership'], ['Pvt Ltd', 'Private Ltd'], ['LLP', 'LLP']],
+    personCount: ['2', '3', '4', '5', '6', '7', '8', '9', '10'].map(function (n) { return [n, n]; }),
+    bandSE: [['Below 1 Cr', 'Below ₹1 cr'], ['1 - 5 Cr', '₹1–5 cr'], ['Above 5 Cr', 'Above ₹5 cr']],
+    propertyType: [['Residential', 'Residential'], ['Commercial', 'Commercial'], ['Industrial', 'Industrial'], ['Plot / Land', 'Plot / land']],
+    valueKey: [['10-25L', '₹10–25 lakh'], ['25-50L', '₹25–50 lakh'], ['50L-1Cr', '₹50 lakh – 1 crore'], ['1-3Cr', '₹1–3 crore'], ['3Cr+', 'Above ₹3 crore']],
+    cibilBracket: [['Above 750', '750 or more'], ['700-749', '700–749'], ['650-699', '650–699'], ['Below 650', 'Below 650'], ['Not sure', 'Not sure']],
+    bounces: [['No', 'None'], ['1-2', '1 or 2'], ['3+', '3 or more']],
+    bounceCleared: [['Yes', 'Yes, cleared'], ['No', 'Not yet']],
+    businessStart: (function () { var y = new Date().getFullYear(); return [String(y), String(y - 1), String(y - 2), String(y - 3), 'Before ' + (y - 3)].map(function (t) { return [t, t]; }); })()
+  };
+  var LOW_GUIDE = 'For a turnover below ₹1 crore, instant business-loan lenders are usually the best fit: a quick eligibility check with minimal paperwork. Compare a few lenders and choose the best fit.';
+  var SAL_GUIDE = 'Business loans are for business owners. For a salaried person the quickest way is a personal loan from our instant lenders. Compare a few and choose the best fit.';
+
+  var A = {};
+  var S = { pid: '', fromWA: false, contactDone: false, forceNew: false, firstName: '', mobileMasked: '', busy: false };
+  var T = ['companyName', 'pincode', 'state', 'propertyPincode', 'monthlyIncome', 'existingEmi', 'pan'];
+  var TID = { companyName: 'f_companyName', pincode: 'f_pincode', state: 'f_state', propertyPincode: 'f_ppin', monthlyIncome: 'f_income', existingEmi: 'f_emi', pan: 'f_pan' };
+
+  function val(id) { var el = $(id); return el ? String(el.value).trim() : ''; }
+  function num(id) { return val(id).replace(/[^0-9.]/g, ''); }
+  function show(el, on) { if (typeof el === 'string') el = $(el); if (el) el.classList.toggle('hidden', !on); }
+  function q(k) { return document.querySelector('[data-q="' + k + '"]'); }
+
+  function build() {
+    document.querySelectorAll('.grp').forEach(function (g) {
+      var k = g.getAttribute('data-k'), og = g.getAttribute('data-g') || k;
+      g.innerHTML = OPTS[og].map(function (o) {
+        return '<label class="opt"><input type="radio" name="' + og + '" value="' + esc(o[0]) + '"><span><i style="font-style:normal">' + esc(o[1]) + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</i></span></label>';
+      }).join('');
+      g.addEventListener('change', function (e) { if (e.target.matches('input[type=radio]')) onPick(k, e.target.value); });
+    });
+    var sl = $('stList'); ((VMW.lists && VMW.lists.states) || []).forEach(function (s) { var o = document.createElement('option'); o.value = s; sl.appendChild(o); });
+  }
+  function setRadio(group, v) { var els = document.querySelectorAll('input[name="' + group + '"]'); for (var i = 0; i < els.length; i++) els[i].checked = (els[i].value === v); }
+  function bl() { return A.loanType === 'BL'; }
+  function isWC() { return A.loanType === 'WC'; }
+  function prod() { return isWC() ? 'LAP' : A.loanType; }
+  function secured() { var p = prod(); return p === 'LAP' || p === 'HL'; }
+  function isSE() { return bl() || isWC() || A.employmentType === 'Self-Employed'; }
+  function needsCount() { return ['Partnership', 'LLP', 'Pvt Ltd'].indexOf(A.companyType) !== -1; }
+  function isStartupYear(v) { if (!v || /^before/i.test(v)) return false; var n = parseInt(v, 10); return !!n && n >= new Date().getFullYear() - 1; }
+
+  function goExternal(page, seg) {
+    var qq = []; if (REF) qq.push('ref=' + encodeURIComponent(REF)); if (seg) qq.push('seg=' + seg); qq.push('e=1');
+    location.href = page + '?' + qq.join('&');
+  }
+  function rememberContact() {
+    var n = val('g_name'), m = VMW.mobile10(val('g_mobile')), e = val('g_email');
+    if (n) lsSet('vmw_c_name', n); if (m.length === 10) lsSet('vmw_c_mobile', m); if (e) lsSet('vmw_c_email', e);
+  }
+
+  /* ---------- what to show ---------- */
+  var route = null;
+  function render() {
+    var rb = $('routeBox'); route = null; rb.classList.add('hidden');
+    show(q('bandBL'), bl());
+    if (bl() && A.band === 'SAL') route = { page: 'instant.html', seg: 'PL', text: SAL_GUIDE };
+    else if (bl() && A.band === 'Below 1 Cr') route = { page: 'instant.html', seg: 'BL', text: LOW_GUIDE };
+    if (route) { rb.innerHTML = '<b>Our suggestion</b><br>' + esc(route.text) + '<br><button type="button" class="btn sm gold" id="routeGo">See instant lenders</button>'; rb.classList.remove('hidden'); }
+    var go = !!A.loanType && !(bl() && !A.band) && !route;
+    show('body', go);
+    show(q('employmentType'), go && (A.loanType === 'LAP' || A.loanType === 'HL'));
+    show('wcBox', go && A.loanType === 'LAP' && A.employmentType === 'Self-Employed');
+    var biz = go && isSE(), startup = biz && isStartupYear(A.businessStart), more = go && !startup;
+    show('cBiz', biz);
+    show(q('personCount'), biz && needsCount());
+    $('pcLabel').textContent = A.companyType === 'Pvt Ltd' ? 'Number of directors' : 'Number of partners';
+    show(q('bandSE'), biz && !bl());
+    show('startupBox', startup);
+    show('cProp', more && secured());
+    show('cCredit', more);
+    show('cType', more);
+    show(q('companyName'), biz);
+    show(q('propertyPincode'), secured());
+    show(q('bounceCleared'), !!A.bounces && A.bounces !== 'No');
+    var adv = $('bounceBox');
+    if (more && A.bounces && A.bounces !== 'No' && A.bounceCleared === 'No') {
+      adv.classList.remove('hidden');
+      adv.innerHTML = bl() ? 'With bounced payments still pending, an unsecured business loan is hard to move forward. If you own a property, a <b>Loan Against Property</b> is often easier for lenders to consider.<br><button type="button" class="btn sm gold" id="swLap">Switch to Loan Against Property</button>' : 'Thanks for being upfront. Lenders will want those dues settled, so please clear them as soon as you can. We will flag it for our advisor.';
+    } else adv.classList.add('hidden');
+    $('incLabel').textContent = isSE() ? 'Monthly business income (₹)' : 'Monthly net income (₹)';
+    show('bar', more && S.contactDone);
+    setRadio('loanType', A.loanType || ''); setRadio('bandBL', A.band || ''); setRadio('bandSE', A.band || '');
+    ['amountKey', 'employmentType', 'companyType', 'personCount', 'businessStart', 'propertyType', 'valueKey', 'cibilBracket', 'bounces', 'bounceCleared'].forEach(function (k) { setRadio(k, A[k] || ''); });
+  }
+  function onPick(k, v) {
+    clearErr(k === 'band' ? (bl() ? 'bandBL' : 'bandSE') : k);
+    if (k === 'loanType') {
+      var prevAuto = (A.loanType === 'BL' || A.loanType === 'WC');
+      A.loanType = v;
+      if (v === 'BL' || v === 'WC') A.employmentType = 'Self-Employed'; else if (prevAuto) A.employmentType = undefined;
+      if (v !== 'BL' && A.band === 'SAL') A.band = undefined;
+    } else A[k] = v;
+    if (k === 'bounces' && v === 'No') A.bounceCleared = undefined;
+    render(); saveDraft(k);
+  }
+  document.addEventListener('click', function (e) {
+    var id = e.target.id;
+    if (id === 'routeGo' && route) { rememberContact(); goExternal(route.page, route.seg); }
+    if (id === 'startupGo') { rememberContact(); goExternal('instant.html', 'SU'); }
+    if (id === 'wcSwitch') { A.loanType = 'WC'; A.employmentType = 'Self-Employed'; render(); saveDraft('loanType'); }
+    if (id === 'swLap') { A.loanType = 'LAP'; A.employmentType = 'Self-Employed'; render(); saveDraft('loanType'); $('cProp').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+
+  VMW.wireDigits($('g_mobile'), 10); VMW.wireDigits($('f_pincode'), 6); VMW.wireDigits($('f_ppin'), 6);
+  VMW.wireAmount($('f_income')); VMW.wireAmount($('f_emi'));
+  $('f_pan').addEventListener('input', function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
+  var saveT = null;
+  T.forEach(function (k) { var el = $(TID[k]); el.addEventListener('input', function () { clearErr(k); }); el.addEventListener('blur', function () { if (k !== 'pan') saveDraft(k); }); });
+  ['g_name', 'g_mobile', 'g_email', 'g_consent', 'f_consent'].forEach(function (id) { $(id).addEventListener('input', function () { clearErr(id); }); $(id).addEventListener('change', function () { clearErr(id); }); });
+
+  function setErr(k, msg) { var e = document.querySelector('[data-e="' + k + '"]'); if (!e) return; e.textContent = msg; e.classList.remove('hidden'); (e.closest('.q') || e.parentNode).classList.add('bad-f'); }
+  function clearErr(k) { var e = document.querySelector('[data-e="' + k + '"]'); if (!e) return; e.classList.add('hidden'); (e.closest('.q') || e.parentNode).classList.remove('bad-f'); }
+  function clearAllErr() { document.querySelectorAll('.err').forEach(function (e) { e.classList.add('hidden'); }); document.querySelectorAll('.bad-f').forEach(function (e) { e.classList.remove('bad-f'); }); }
+
+  /* ---------- contact ---------- */
+  function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+  function contactSummary(name, mob, email, extra) {
+    $('rest').classList.remove('lock'); $('contactForm').classList.add('hidden');
+    var d = $('contactDone'); d.classList.remove('hidden');
+    d.innerHTML = '✓ <b>' + esc(name || 'Details saved') + '</b> · ' + esc(mob) + ' · ' + esc(email) + (extra || '');
+    S.contactDone = true; render();
+  }
+  function saveContact(auto) {
+    if (S.busy) return;
+    clearAllErr();
+    var name = val('g_name').replace(/\s+/g, ' '), mobile = VMW.mobile10(val('g_mobile')), email = val('g_email').toLowerCase(), ok = true;
+    if (!S.fromWA && name.length < 2) { setErr('g_name', 'Please enter your full name.'); ok = false; }
+    if (!S.fromWA && !/^[6-9]\d{9}$/.test(mobile)) { setErr('g_mobile', 'Enter a valid 10-digit mobile number.'); ok = false; }
+    if (!validEmail(email)) { setErr('g_email', 'Enter a valid email address.'); ok = false; }
+    if (!$('g_consent').checked) { setErr('g_consent', 'Please tick the box to continue.'); ok = false; }
+    if (!ok) return;
+    S.busy = true; $('g_next').disabled = true; $('g_next').textContent = 'Saving…';
+    function done() { S.busy = false; $('g_next').disabled = false; $('g_next').textContent = 'Save and continue'; }
+    VMW.post({ action: 'largeLoanContact', pid: S.pid, name: S.fromWA ? '' : name, mobile: S.fromWA ? '' : mobile, email: email, consent: true,
+      partnerCode: REF, attr: ATTR, forceNew: !!S.forceNew, source: S.fromWA ? 'WhatsApp' : 'Website form' }, { timeout: 30000 })
+      .then(function (r) {
+        done();
+        if (!r || !r.success) { var g = $('g_error'); g.textContent = (r && (r.message || r.error)) || 'We could not save your details. Please try again.'; g.classList.remove('hidden'); return; }
+        if (r.existing && !S.forceNew) return existing(r.existing);
+        S.pid = r.pid; S.firstName = (name || S.firstName).split(' ')[0]; rememberContact();
+        if (!ls('vmw_mela_in')) { try { if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
+        dl('vmw_large_loan_contact');
+        try { history.replaceState(null, '', location.pathname + '?pid=' + encodeURIComponent(S.pid) + (REF ? '&ref=' + encodeURIComponent(REF) : '') + (LOAN_PARAM ? '&loan=' + LOAN_PARAM : '')); } catch (e) {}
+        contactSummary(S.firstName, S.fromWA ? S.mobileMasked : mobile, email);
+        if (!auto) $('rest').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        saveDraft('contact');
+      })
+      .catch(function (e) { done(); var g = $('g_error'); g.textContent = VMW.errMsg(e) + ' Your details are still filled in. Tap the button again.'; g.classList.remove('hidden'); });
+  }
+  $('g_next').addEventListener('click', function () { saveContact(false); });
+  function existing(ex) {
+    $('contactForm').classList.add('hidden'); $('rest').classList.add('lock'); show('bar', false);
+    var b = $('existBox'); b.classList.remove('hidden');
+    b.innerHTML = '<b>You already have an application with us.</b><br>A ' + esc(VMW.productLabel(ex.product || '')) + ' application already exists for this mobile number. You can continue it and upload documents, or start a separate new one.' +
+      '<a class="btn gold sm" style="margin-top:10px;margin-right:8px" href="' + esc(ex.leadId ? VMW.leadLink({ leadId: ex.leadId, product: ex.product, ref: REF }) : 'apply.html') + '">Continue my application</a>' +
+      '<button type="button" class="btn ghost sm" id="existNew">Start a new one anyway</button>';
+    $('existNew').addEventListener('click', function () { S.forceNew = true; b.classList.add('hidden'); $('rest').classList.remove('lock'); if (S.contactDone) { render(); } else { $('contactForm').classList.remove('hidden'); saveContact(false); } });
+  }
+
+  /* ---------- draft autosave (PAN is never saved) ---------- */
+  function formObj(withPan) {
+    var secure = secured(), se = isSE(), np = se && needsCount();
+    var f = {
+      amountKey: A.amountKey || '', employmentType: (bl() || isWC()) ? 'Self-Employed' : (A.employmentType || ''), variant: isWC() ? '1' : '',
+      pincode: VMW.digits(val('f_pincode')), state: val('f_state'),
+      monthlyIncome: num('f_income'), existingEmi: num('f_emi'), cibilBracket: A.cibilBracket || '', bounces: A.bounces || '', bounceCleared: (A.bounces && A.bounces !== 'No') ? (A.bounceCleared || '') : '',
+      companyType: se ? (A.companyType || '') : '', companyName: se ? val('f_companyName') : '', personCount: np ? (A.personCount || '') : '',
+      businessStart: se ? (A.businessStart || '') : '', band: A.band === 'SAL' ? '' : (A.band || ''),
+      propertyPincode: secure ? VMW.digits(val('f_ppin')) : '', propertyType: secure ? (A.propertyType || '') : '', valueKey: secure ? (A.valueKey || '') : ''
+    };
+    if (withPan) f.pan = val('f_pan').toUpperCase();
+    return f;
+  }
+  function saveDraft(why) {
+    if (!S.pid || !S.contactDone || !prod()) return;
+    clearTimeout(saveT);
+    saveT = setTimeout(function () {
+      var st = $('saved');
+      VMW.post({ action: 'largeLoanSave', pid: S.pid, product: prod(), step: String(why || ''), form: formObj(false) }, { timeout: 20000 })
+        .then(function () { st.classList.add('on'); setTimeout(function () { st.classList.remove('on'); }, 1300); }).catch(function () {});
+    }, 500);
+  }
+
+  /* ---------- submit ---------- */
+  function validate() {
+    clearAllErr(); var bad = [], se = isSE();
+    function e(k, m) { setErr(k, m); bad.push(k); }
+    if (!A.loanType) e('loanType', 'Please choose what you need.');
+    if (bl() && !A.band) e('bandBL', 'Please choose your turnover.');
+    if (!A.amountKey) e('amountKey', 'Please choose the loan amount.');
+    if (!bl() && !isWC() && !A.employmentType) e('employmentType', 'Please choose Salaried or Self-Employed.');
+    if (se) {
+      if (!A.companyType) e('companyType', 'Please choose the type of business.');
+      if (needsCount() && !A.personCount) e('personCount', 'Please choose the number.');
+      if (!A.businessStart) e('businessStart', 'Please choose the year the business started.');
+      if (!bl() && !A.band) e('bandSE', "Please choose last year's turnover.");
+    }
+    if (secured()) { if (!A.propertyType) e('propertyType', 'Please choose the property type.'); if (!A.valueKey) e('valueKey', 'Please choose the approximate property value.'); }
+    if (!A.cibilBracket) e('cibilBracket', 'Please choose your CIBIL score range.');
+    if (!A.bounces) e('bounces', 'Please choose an option.');
+    if (A.bounces && A.bounces !== 'No' && !A.bounceCleared) e('bounceCleared', 'Please tell us if the payments are cleared.');
+    if (se && val('f_companyName').length < 2) e('companyName', 'Please enter the business name.');
+    if (!/^[1-9]\d{5}$/.test(VMW.digits(val('f_pincode')))) e('pincode', 'Enter a valid 6-digit PIN code.');
+    if (!VMW.canonicalState(val('f_state'))) e('state', 'Please pick your state from the list.');
+    if (secured() && !/^[1-9]\d{5}$/.test(VMW.digits(val('f_ppin')))) e('propertyPincode', 'Enter the property PIN code.');
+    if (!(parseFloat(num('f_income')) > 0)) e('monthlyIncome', 'Enter your monthly income.');
+    if (num('f_emi') === '') e('existingEmi', 'Enter your EMIs, or 0 if none.');
+    if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(val('f_pan').toUpperCase())) e('pan', 'Enter a valid PAN, like ABCDE1234F.');
+    if (!$('f_consent').checked) e('f_consent', 'Please tick the consent box to submit.');
+    if (bad.length) { var first = document.querySelector('[data-e="' + bad[0] + '"]'); if (first) (first.closest('.q') || first).scrollIntoView({ behavior: 'smooth', block: 'center' }); return null; }
+    var f = formObj(true); f.state = VMW.canonicalState(val('f_state'));
+    return f;
+  }
+  $('submitBtn').addEventListener('click', function () {
+    if (S.busy) return; $('formError').classList.add('hidden');
+    var f = validate(); if (!f) return;
+    S.busy = true; var b = $('submitBtn'); b.disabled = true; b.textContent = 'Submitting…';
+    function done() { S.busy = false; b.disabled = false; b.textContent = 'Submit application'; }
+    VMW.post({ action: 'largeLoanSubmit', pid: S.pid, product: prod(), form: f, partnerCode: REF, attr: ATTR, forceNew: !!S.forceNew }, { timeout: 90000 })
+      .then(function (d) {
+        done();
+        if (!d || !d.success) {
+          if (d && d.error === 'duplicate_customer') { window.scrollTo(0, 0); return existing({ leadId: d.existingLeadId, product: d.existingProduct }); }
+          var fe = $('formError'); fe.textContent = (d && (d.message || d.error)) || 'We could not save your application. Please try again.'; fe.classList.remove('hidden'); fe.scrollIntoView({ block: 'center' }); return;
+        }
+        showAck(d, f);
+      })
+      .catch(function (e) { done(); var fe = $('formError'); fe.textContent = VMW.errMsg(e) + ' Your answers are still here. Tap Submit again.'; fe.classList.remove('hidden'); });
+  });
+
+  function docLists(f) {
+    var SE = f.employmentType === 'Self-Employed', ct = f.companyType, now = [], later = [];
+    var companyN = Math.min(10, Math.max(2, parseInt(f.personCount, 10) || 2)), noun = ct === 'Pvt Ltd' ? 'director' : 'partner';
+    var secured = f.loanType === 'LAP' || f.loanType === 'HL';
+    if (!SE) {
+      now.push('PAN card', 'Aadhaar card', 'Bank statement, last 6 months (PDF)');
+      later.push('Your selfie / photo', 'Salary slips, last 3 months', 'Residence proof (utility bill or rent agreement)');
+    } else if (ct === 'Partnership' || ct === 'LLP' || ct === 'Pvt Ltd') {
+      now.push('PAN card and Aadhaar card of each of the ' + companyN + ' ' + noun + 's', 'Current account statement, last 6 months (PDF)');
+      later.push('Selfie / photo of each ' + noun, 'GST certificate');
+    } else {
+      now.push('Your PAN card and Aadhaar card', 'Current account statement, last 6 months (PDF)');
+      later.push('Your selfie / photo', 'Co-applicant PAN, Aadhaar and selfie', 'GST certificate');
+    }
+    if (secured) later.push('Property papers (sale deed or agreement, tax receipt)');
+    return { now: now, later: later };
+  }
+  function showAck(d, f) {
+    var p = d.product || prod(), l = docLists({ loanType: prod(), employmentType: f.employmentType, companyType: f.companyType, personCount: f.personCount });
+    $('ackId').textContent = 'Application ID: ' + d.leadId;
+    $('ackSub').textContent = 'Thank you' + (S.firstName ? ', ' + S.firstName : '') + '. Our advisor will call you soon. To speed things up, upload your documents now.';
+    $('docNow').innerHTML = l.now.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    $('docLater').innerHTML = l.later.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    show('laterHead', !!l.later.length);
+    $('ackUpload').href = VMW.leadLink({ leadId: d.leadId, product: p, ref: REF });
+    show('app', false); show('bar', false); show('ack', true); window.scrollTo(0, 0);
+    dl('vmw_large_loan_submit'); try { if (window.fbq) fbq('trackCustom', 'LargeLoanSubmit'); } catch (e) {}
+  }
+
+  /* ---------- start ---------- */
+  function ready() { show('loading', false); show('app', true); render(); }
+  function fillDraft(dr) {
+    var f = dr.form || {};
+    if (dr.product) A.loanType = (dr.product === 'LAP' && f.variant) ? 'WC' : dr.product;
+    ['amountKey', 'employmentType', 'companyType', 'personCount', 'businessStart', 'band', 'propertyType', 'valueKey', 'cibilBracket', 'bounces', 'bounceCleared'].forEach(function (k) { if (f[k]) A[k] = f[k]; });
+    if (A.loanType === 'BL' || A.loanType === 'WC') A.employmentType = 'Self-Employed';
+    $('f_companyName').value = f.companyName || ''; $('f_pincode').value = f.pincode || ''; $('f_state').value = f.state || ''; $('f_ppin').value = f.propertyPincode || '';
+    $('f_income').value = f.monthlyIncome || ''; $('f_emi').value = f.existingEmi || '';
+  }
+  function validStored() { return ls('vmw_c_name').length > 1 && /^[6-9]\d{9}$/.test(VMW.mobile10(ls('vmw_c_mobile'))) && validEmail(ls('vmw_c_email')); }
+  function setLoanParam() { if (['BL', 'LAP', 'HL', 'WC'].indexOf(LOAN_PARAM) !== -1 && !A.loanType) { A.loanType = LOAN_PARAM; if (LOAN_PARAM === 'BL' || LOAN_PARAM === 'WC') A.employmentType = 'Self-Employed'; } }
+  function fresh() {
+    $('g_name').value = ls('vmw_c_name'); $('g_mobile').value = ls('vmw_c_mobile'); $('g_email').value = ls('vmw_c_email');
+    setLoanParam(); ready();
+    if (params.get('e') === '1' && ls('vmw_mela_in') === '1' && validStored()) { $('g_consent').checked = true; saveContact(true); }
+  }
+  function boot() {
+    if (VMW.loadLists) VMW.loadLists('states');
+    build();
+    if (!PID) return fresh();
+    VMW.post({ action: 'largeLoanLoad', pid: PID }, { timeout: 30000 }).then(function (r) {
+      if (!r || !r.success || !r.found) return fresh();
+      if (r.stage === 'Submitted' && r.leadId) { location.replace(VMW.leadLink({ leadId: r.leadId, product: r.product, ref: REF })); return; }
+      S.pid = PID; S.firstName = r.firstName || ''; S.fromWA = !!r.fromWhatsApp; S.mobileMasked = r.mobileMasked || '';
+      if (!REF && r.partnerCode) { REF = r.partnerCode; lsSet('vmw_partner_ref', REF); }
+      fillDraft(r.draft || {}); setLoanParam();
+      if (S.fromWA) { show('qName', false); show('qMobile', false); }
+      else { $('g_name').value = r.name || r.firstName || ''; if (/^\d{10}$/.test(String(r.mobile || ''))) $('g_mobile').value = r.mobile; }
+      ready();
+      if (r.consented && r.hasEmail) {
+        var hasDraft = Object.keys((r.draft || {}).form || {}).length > 0;
+        contactSummary(r.firstName, r.mobileMasked || '', r.emailMasked || '', hasDraft ? '<br><span class="hint">Welcome back. Your answers are saved.</span>' : '');
+      }
+    }).catch(function () { fresh(); });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
