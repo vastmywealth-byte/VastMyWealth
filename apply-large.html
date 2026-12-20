@@ -16,20 +16,32 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;background:#fff;color:#0B1A38;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  body{--lf:'Inter'}
+  body[data-lang=hi],body[data-lang=mr]{--lf:'Noto Sans Devanagari'}
+  body[data-lang=gu]{--lf:'Noto Sans Gujarati'}
+  body[data-lang=ml]{--lf:'Noto Sans Malayalam'}
+  body[data-lang=te]{--lf:'Noto Sans Telugu'}
+  body[data-lang=ta]{--lf:'Noto Sans Tamil'}
+  body[data-lang=kn]{--lf:'Noto Sans Kannada'}
+  html,body{margin:0;background:#fff;color:#0B1A38;font-family:var(--lf),'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
   .top{border-bottom:1px solid #E6EAF2;padding:12px 16px;display:flex;align-items:center;gap:10px;background:#fff;position:sticky;top:0;z-index:20}
   .top img{height:30px;width:auto}
   .top b{font-family:'Poppins',sans-serif;font-size:17px;letter-spacing:.2px}
   .top small{display:block;font-size:11px;color:#6B7690;margin-top:-2px}
-  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 130px}
-  h1{font-family:'Poppins',sans-serif;font-size:22px;line-height:1.25;margin:6px 0 4px}
+  .langs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;max-width:560px;margin:0 auto;scrollbar-width:none}
+  .langs::-webkit-scrollbar{display:none}
+  .langs button{flex:none;font:inherit;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:99px;border:1.5px solid #CBD3E1;background:#fff;color:#0B1A38;cursor:pointer}
+  .langs button.on{background:#0B1A38;border-color:#0B1A38;color:#F2DFB0}
+  .wrap{max-width:560px;margin:0 auto;padding:6px 14px 130px}
+  h1{font-family:var(--lf),'Poppins',sans-serif;font-size:22px;line-height:1.3;margin:6px 0 4px}
   .sub{color:#56617A;font-size:14.5px;margin:0 0 14px}
   .card{background:#fff;border:1px solid #DCE2EE;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(11,26,56,.05)}
   .lock{opacity:.45;pointer-events:none;user-select:none}
-  .ct{font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:#B98A38;margin:0 0 12px;font-weight:700}
+  .ct{font-size:13px;letter-spacing:.4px;color:#B98A38;margin:0 0 12px;font-weight:700}
   .q{margin:0 0 16px}
   .q:last-child{margin-bottom:0}
   .q>label,.q>.ql{display:block;font-weight:600;font-size:15px;margin:0 0 8px}
@@ -38,7 +50,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   .grp.c3{grid-template-columns:repeat(3,1fr)}.grp.c5{grid-template-columns:repeat(5,1fr)}
   .opt{position:relative;display:block}
   .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
-  .opt span{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 12px;border:1.5px solid #CBD3E1;border-radius:12px;font-size:14px;font-weight:600;line-height:1.25;background:#fff;color:#0B1A38}
+  .opt span{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 12px;border:1.5px solid #CBD3E1;border-radius:12px;font-size:14px;font-weight:600;line-height:1.3;background:#fff;color:#0B1A38}
   .opt span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #9AA6BD;background:#fff}
   .grp.c5 .opt span::before{display:none}.grp.c5 .opt span{justify-content:center;padding:10px 4px}
   .opt small{display:block;font-weight:500;font-size:11.5px;color:#6B7690;margin-top:1px}
@@ -50,14 +62,14 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   input.t:focus{outline:2px solid #D4A64A;border-color:transparent}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:380px){.row2{grid-template-columns:1fr}}
-  .chk{display:flex!important;gap:10px;align-items:flex-start;font-size:13.5px!important;font-weight:400!important;line-height:1.45;color:#2B3752}
+  .chk{display:flex!important;gap:10px;align-items:flex-start;font-size:13.5px!important;font-weight:400!important;line-height:1.5;color:#2B3752}
   .chk input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:#0B1A38}
   .btn{display:block;width:100%;font:inherit;font-weight:700;font-size:16px;padding:14px;border:0;border-radius:12px;background:#0B1A38;color:#F2DFB0;cursor:pointer;text-align:center;text-decoration:none}
   .btn.gold{background:linear-gradient(135deg,#F2DFB0,#D9A94E);color:#0B1A38}
   .btn.ghost{background:#fff;color:#0B1A38;border:1.5px solid #CBD3E1}
   .btn:disabled{opacity:.55}
   .btn.sm{display:inline-block;width:auto;font-size:14px;padding:10px 16px;margin-top:10px}
-  .note{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin:10px 0 0;background:#EEF3FF;border:1px solid #CFDBF7;color:#1B2B52}
+  .note{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;margin:10px 0 0;background:#EEF3FF;border:1px solid #CFDBF7;color:#1B2B52}
   .note.warn{background:#FFF6E3;border-color:#F0D9A3;color:#5A4410}
   .err{color:#C0392B;font-size:12.5px;margin-top:5px;font-weight:500}
   .bad-f input.t,.bad-f .opt span{border-color:#D9534F}
@@ -71,32 +83,30 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   .sect{font-size:13px;font-weight:700;color:#B98A38;margin:10px 0 0}
   .saved{position:fixed;top:58px;right:12px;background:#0B1A38;color:#F2DFB0;font-size:12px;padding:5px 10px;border-radius:99px;opacity:0;transition:opacity .25s;z-index:40;pointer-events:none}
   .saved.on{opacity:.92}
-  .spin{width:30px;height:30px;border:3px solid #E6EAF2;border-top-color:#B98A38;border-radius:50%;animation:sp .8s linear infinite;margin:40px auto}
-  @keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
-<body>
+<body data-lang="en">
 <div class="top"><img src="1000550390.png" alt="" onerror="this.style.display='none'"><div><b>VastMyWealth</b><small>Digital</small></div></div>
-<div class="saved" id="saved">✓ Saved</div>
+<div class="saved" id="saved"></div>
 
 <main class="wrap">
-  <div id="loading"><div class="spin"></div></div>
+  <div class="langs" id="langs"></div>
 
-  <div id="app" class="hidden">
-    <h1>Business, property &amp; home loans</h1>
-    <p class="sub">One short form, about 2 minutes. Tap your answers first, then type a few details at the end.</p>
+  <div id="app">
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="sub"></p>
 
     <section class="card" id="cContact">
-      <p class="ct">1 · Your details</p>
+      <p class="ct" data-t="s1"></p>
       <div id="contactForm">
-        <div class="q" id="qName"><label for="g_name">Full name</label><input class="t" id="g_name" autocomplete="name"><div class="err hidden" data-e="g_name"></div></div>
+        <div class="q" id="qName"><label for="g_name" data-t="name"></label><input class="t" id="g_name" autocomplete="name"><div class="err hidden" data-e="g_name"></div></div>
         <div class="row2">
-          <div class="q" id="qMobile"><label for="g_mobile">Mobile number</label><input class="t" id="g_mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"><div class="err hidden" data-e="g_mobile"></div></div>
-          <div class="q" id="qEmail"><label for="g_email">Email ID</label><input class="t" id="g_email" type="email" autocomplete="email"><div class="err hidden" data-e="g_email"></div></div>
+          <div class="q" id="qMobile"><label for="g_mobile" data-t="mobile"></label><input class="t" id="g_mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"><div class="err hidden" data-e="g_mobile"></div></div>
+          <div class="q" id="qEmail"><label for="g_email" data-t="email"></label><input class="t" id="g_email" type="email" autocomplete="email"><div class="err hidden" data-e="g_email"></div></div>
         </div>
-        <div class="q"><label class="chk"><input type="checkbox" id="g_consent"><span>I agree that Vast Wealth Advisors Pvt Ltd may save these details and contact me about my loan enquiry.</span></label><div class="err hidden" data-e="g_consent"></div></div>
+        <div class="q"><label class="chk"><input type="checkbox" id="g_consent"><span data-t="c1"></span></label><div class="err hidden" data-e="g_consent"></div></div>
         <div class="err hidden" id="g_error" style="margin-bottom:8px"></div>
-        <button type="button" class="btn" id="g_next">Save and continue</button>
+        <button type="button" class="btn" id="g_next" data-t="save"></button>
       </div>
       <div id="contactDone" class="hidden" style="font-size:14.5px"></div>
       <div id="existBox" class="note warn hidden"></div>
@@ -104,54 +114,54 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 
     <div id="rest" class="lock">
       <section class="card">
-        <p class="ct">2 · Your loan</p>
-        <div class="q" data-q="loanType"><span class="ql">What do you need?</span><div class="grp" data-k="loanType"></div><div class="err hidden" data-e="loanType"></div></div>
-        <div class="q hidden" data-q="bandBL"><span class="ql">Your business turnover last year</span><div class="grp" data-k="band" data-g="bandBL"></div><div class="err hidden" data-e="bandBL"></div></div>
+        <p class="ct" data-t="s2"></p>
+        <div class="q" data-q="loanType"><span class="ql" data-t="qType"></span><div class="grp" data-k="loanType"></div><div class="err hidden" data-e="loanType"></div></div>
+        <div class="q hidden" data-q="bandBL"><span class="ql" data-t="qBandBL"></span><div class="grp" data-k="band" data-g="bandBL"></div><div class="err hidden" data-e="bandBL"></div></div>
         <div id="routeBox" class="note hidden"></div>
         <div id="body" class="hidden">
-          <div class="q" data-q="amountKey"><span class="ql">Loan amount needed</span><div class="grp" data-k="amountKey"></div><div class="err hidden" data-e="amountKey"></div></div>
-          <div class="q hidden" data-q="employmentType"><span class="ql">Are you salaried or self-employed?</span><div class="grp" data-k="employmentType"></div><div class="err hidden" data-e="employmentType"></div></div>
-          <div id="wcBox" class="note hidden"><b>Own a business? Try Working Capital.</b> Get up to 150% of your property value, and up to 25% of your annual turnover.<br><button type="button" class="btn sm gold" id="wcSwitch">Switch to Working Capital</button></div>
+          <div class="q" data-q="amountKey"><span class="ql" data-t="qAmt"></span><div class="grp" data-k="amountKey"></div><div class="err hidden" data-e="amountKey"></div></div>
+          <div class="q hidden" data-q="employmentType"><span class="ql" data-t="qEmp"></span><div class="grp" data-k="employmentType"></div><div class="err hidden" data-e="employmentType"></div></div>
+          <div id="wcBox" class="note hidden"><b data-t="wcT"></b> <span data-t="wcX"></span><br><button type="button" class="btn sm gold" id="wcSwitch" data-t="wcB"></button></div>
         </div>
       </section>
 
       <section class="card hidden" id="cBiz">
-        <p class="ct">3 · Your business</p>
-        <div class="q" data-q="companyType"><span class="ql">Type of business</span><div class="grp" data-k="companyType"></div><div class="err hidden" data-e="companyType"></div></div>
-        <div class="q hidden" data-q="personCount"><span class="ql" id="pcLabel">Number of partners</span><div class="grp c5" data-k="personCount"></div><div class="err hidden" data-e="personCount"></div></div>
-        <div class="q" data-q="businessStart"><span class="ql">Year the business started</span><div class="grp" data-k="businessStart"></div><div class="err hidden" data-e="businessStart"></div></div>
-        <div id="startupBox" class="note warn hidden"><b>This looks like a startup.</b> Startup loans go up to ₹5 lakh, and this form is for bigger loans to businesses at least a year old.<br><button type="button" class="btn sm gold" id="startupGo">See startup lenders</button></div>
-        <div class="q hidden" data-q="bandSE"><span class="ql">Last year's turnover</span><div class="grp c3" data-k="band" data-g="bandSE"></div><div class="err hidden" data-e="bandSE"></div></div>
+        <p class="ct" data-t="s3"></p>
+        <div class="q" data-q="companyType"><span class="ql" data-t="qCo"></span><div class="grp" data-k="companyType"></div><div class="err hidden" data-e="companyType"></div></div>
+        <div class="q hidden" data-q="personCount"><span class="ql" id="pcLabel"></span><div class="grp c5" data-k="personCount"></div><div class="err hidden" data-e="personCount"></div></div>
+        <div class="q" data-q="businessStart"><span class="ql" data-t="qStart"></span><div class="grp" data-k="businessStart"></div><div class="err hidden" data-e="businessStart"></div></div>
+        <div id="startupBox" class="note warn hidden"><b data-t="suT"></b> <span data-t="suX"></span><br><button type="button" class="btn sm gold" id="startupGo" data-t="suB"></button></div>
+        <div class="q hidden" data-q="bandSE"><span class="ql" data-t="qBandSE"></span><div class="grp c3" data-k="band" data-g="bandSE"></div><div class="err hidden" data-e="bandSE"></div></div>
       </section>
 
       <section class="card hidden" id="cProp">
-        <p class="ct">Property</p>
-        <div class="q" data-q="propertyType"><span class="ql">Type of property</span><div class="grp" data-k="propertyType"></div><div class="err hidden" data-e="propertyType"></div></div>
-        <div class="q" data-q="valueKey"><span class="ql">Approximate market value</span><div class="grp" data-k="valueKey"></div><div class="err hidden" data-e="valueKey"></div></div>
+        <p class="ct" data-t="sP"></p>
+        <div class="q" data-q="propertyType"><span class="ql" data-t="qPT"></span><div class="grp" data-k="propertyType"></div><div class="err hidden" data-e="propertyType"></div></div>
+        <div class="q" data-q="valueKey"><span class="ql" data-t="qPV"></span><div class="grp" data-k="valueKey"></div><div class="err hidden" data-e="valueKey"></div></div>
       </section>
 
       <section class="card hidden" id="cCredit">
-        <p class="ct">Credit profile</p>
-        <div class="q" data-q="cibilBracket"><span class="ql">Your CIBIL score</span><div class="grp" data-k="cibilBracket"></div><div class="hint">Not sure? Pick that and our advisor will help.</div><div class="err hidden" data-e="cibilBracket"></div></div>
-        <div class="q" data-q="bounces"><span class="ql">EMI or cheque bounces in the last 6 months</span><div class="grp c3" data-k="bounces"></div><div class="err hidden" data-e="bounces"></div></div>
-        <div class="q hidden" data-q="bounceCleared"><span class="ql">Have those payments been cleared?</span><div class="grp" data-k="bounceCleared"></div><div class="err hidden" data-e="bounceCleared"></div></div>
+        <p class="ct" data-t="sC"></p>
+        <div class="q" data-q="cibilBracket"><span class="ql" data-t="qCib"></span><div class="grp" data-k="cibilBracket"></div><div class="hint" data-t="cibH"></div><div class="err hidden" data-e="cibilBracket"></div></div>
+        <div class="q" data-q="bounces"><span class="ql" data-t="qBn"></span><div class="grp c3" data-k="bounces"></div><div class="err hidden" data-e="bounces"></div></div>
+        <div class="q hidden" data-q="bounceCleared"><span class="ql" data-t="qBc"></span><div class="grp" data-k="bounceCleared"></div><div class="err hidden" data-e="bounceCleared"></div></div>
         <div id="bounceBox" class="note warn hidden"></div>
       </section>
 
       <section class="card hidden" id="cType">
-        <p class="ct">Last step · type a few details</p>
-        <div class="q hidden" data-q="companyName"><label for="f_companyName">Business name</label><input class="t" id="f_companyName" placeholder="As on your GST / Udyam certificate" autocomplete="organization"><div class="err hidden" data-e="companyName"></div></div>
+        <p class="ct" data-t="sL"></p>
+        <div class="q hidden" data-q="companyName"><label for="f_companyName" data-t="coN"></label><input class="t" id="f_companyName" data-tp="coP" autocomplete="organization"><div class="err hidden" data-e="companyName"></div></div>
         <div class="row2">
-          <div class="q"><label for="f_pincode">Your PIN code</label><input class="t" id="f_pincode" type="tel" inputmode="numeric" maxlength="6" autocomplete="postal-code"><div class="err hidden" data-e="pincode"></div></div>
-          <div class="q hidden" data-q="propertyPincode"><label for="f_ppin">Property PIN code</label><input class="t" id="f_ppin" type="tel" inputmode="numeric" maxlength="6"><div class="err hidden" data-e="propertyPincode"></div></div>
+          <div class="q"><label for="f_pincode" data-t="pin"></label><input class="t" id="f_pincode" type="tel" inputmode="numeric" maxlength="6" autocomplete="postal-code"><div class="err hidden" data-e="pincode"></div></div>
+          <div class="q hidden" data-q="propertyPincode"><label for="f_ppin" data-t="ppin"></label><input class="t" id="f_ppin" type="tel" inputmode="numeric" maxlength="6"><div class="err hidden" data-e="propertyPincode"></div></div>
         </div>
-        <div class="q"><label for="f_state">State</label><input class="t" id="f_state" list="stList" autocomplete="off" placeholder="Start typing, then pick from the list"><datalist id="stList"></datalist><div class="err hidden" data-e="state"></div></div>
+        <div class="q"><label for="f_state" data-t="st"></label><input class="t" id="f_state" list="stList" autocomplete="off" data-tp="stP"><datalist id="stList"></datalist><div class="err hidden" data-e="state"></div></div>
         <div class="row2">
-          <div class="q"><label for="f_income" id="incLabel">Monthly net income (₹)</label><input class="t" id="f_income" inputmode="numeric" placeholder="e.g. 60000"><div class="err hidden" data-e="monthlyIncome"></div></div>
-          <div class="q"><label for="f_emi">Total monthly EMIs (₹)</label><input class="t" id="f_emi" inputmode="numeric" placeholder="0 if none"><div class="err hidden" data-e="existingEmi"></div></div>
+          <div class="q"><label for="f_income" id="incLabel"></label><input class="t" id="f_income" inputmode="numeric" placeholder="60000"><div class="err hidden" data-e="monthlyIncome"></div></div>
+          <div class="q"><label for="f_emi" data-t="emi"></label><input class="t" id="f_emi" inputmode="numeric" data-tp="emiP"><div class="err hidden" data-e="existingEmi"></div></div>
         </div>
-        <div class="q"><label for="f_pan">PAN number</label><input class="t" id="f_pan" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="ABCDE1234F"><div class="hint">Lenders use your PAN to check eligibility. It stays confidential.</div><div class="err hidden" data-e="pan"></div></div>
-        <div class="q"><label class="chk"><input type="checkbox" id="f_consent"><span>I authorise Vast Wealth Advisors Pvt Ltd to share my details with partner banks, NBFCs and their representatives for processing this loan application.</span></label><div class="err hidden" data-e="f_consent"></div></div>
+        <div class="q"><label for="f_pan" data-t="pan"></label><input class="t" id="f_pan" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="ABCDE1234F"><div class="hint" data-t="panH"></div><div class="err hidden" data-e="pan"></div></div>
+        <div class="q"><label class="chk"><input type="checkbox" id="f_consent"><span data-t="c2"></span></label><div class="err hidden" data-e="f_consent"></div></div>
         <div class="err hidden" id="formError"></div>
       </section>
     </div>
@@ -159,21 +169,21 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 
   <div id="ack" class="hidden">
     <section class="card">
-      <div class="done">✅</div><h1 style="text-align:center">Application received</h1>
+      <div class="done">✅</div><h1 style="text-align:center" data-t="ackT"></h1>
       <p style="text-align:center;margin:0"><span class="idbox" id="ackId"></span></p>
       <p class="sub" style="text-align:center;margin-top:8px" id="ackSub"></p>
     </section>
     <section class="card">
-      <p class="ct">Documents for your application</p>
-      <p class="sect">Please upload these first</p><ul class="dl" id="docNow"></ul>
-      <p class="sect" id="laterHead">You can add these later</p><ul class="dl" id="docLater"></ul>
-      <a class="btn gold" id="ackUpload" href="#">Upload documents now</a>
-      <a class="btn ghost" style="margin-top:8px" href="index.html">I'll upload later</a>
+      <p class="ct" data-t="dT"></p>
+      <p class="sect" data-t="dN"></p><ul class="dl" id="docNow"></ul>
+      <p class="sect" id="laterHead" data-t="dL"></p><ul class="dl" id="docLater"></ul>
+      <a class="btn gold" id="ackUpload" href="#" data-t="up"></a>
+      <a class="btn ghost" style="margin-top:8px" href="index.html" data-t="later"></a>
     </section>
   </div>
 </main>
 
-<div class="bar hidden" id="bar"><div class="in2"><button type="button" class="btn gold" id="submitBtn">Submit application</button><small>🔒 Next, you will upload your documents.</small></div></div>
+<div class="bar hidden" id="bar"><div class="in2"><button type="button" class="btn gold" id="submitBtn" data-t="submit"></button><small data-t="bar"></small></div></div>
 
 <script src="config.js"></script>
 <script src="common.js"></script>
@@ -186,6 +196,324 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function dl(ev) { try { (window.dataLayer = window.dataLayer || []).push({ event: ev }); } catch (e) {} }
+
+  /* ---------- translations (English is the source; a missing key falls back to English). Please get each language read by a native speaker once. ---------- */
+  var LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['mr', 'मराठी'], ['gu', 'ગુજરાતી'], ['ml', 'മലയാളം'], ['te', 'తెలుగు'], ['ta', 'தமிழ்'], ['kn', 'ಕನ್ನಡ']];
+  var FAMILY = { hi: 'Noto+Sans+Devanagari', mr: 'Noto+Sans+Devanagari', gu: 'Noto+Sans+Gujarati', ml: 'Noto+Sans+Malayalam', te: 'Noto+Sans+Telugu', ta: 'Noto+Sans+Tamil', kn: 'Noto+Sans+Kannada' };
+  var UN = {
+    en: { lk: 'lakh', cr: 'crore', ab: 'Above {x}', be: 'Below {x}' },
+    hi: { lk: 'लाख', cr: 'करोड़', ab: '{x} से अधिक', be: '{x} से कम' },
+    mr: { lk: 'लाख', cr: 'कोटी', ab: '{x} पेक्षा जास्त', be: '{x} पेक्षा कमी' },
+    gu: { lk: 'લાખ', cr: 'કરોડ', ab: '{x} થી વધુ', be: '{x} થી ઓછું' },
+    ml: { lk: 'ലക്ഷം', cr: 'കോടി', ab: '{x}-ൽ കൂടുതൽ', be: '{x}-ൽ താഴെ' },
+    te: { lk: 'లక్షలు', cr: 'కోట్లు', ab: '{x} కంటే ఎక్కువ', be: '{x} కంటే తక్కువ' },
+    ta: { lk: 'லட்சம்', cr: 'கோடி', ab: '{x}க்கு மேல்', be: '{x}க்குக் கீழ்' },
+    kn: { lk: 'ಲಕ್ಷ', cr: 'ಕೋಟಿ', ab: '{x} ಕ್ಕಿಂತ ಹೆಚ್ಚು', be: '{x} ಕ್ಕಿಂತ ಕಡಿಮೆ' }
+  };
+  var T = {
+    en: {
+      title: 'Business, property & home loans', sub: 'One short form, about 2 minutes. Tap your answers first, then type a few details at the end.',
+      s1: '1 · Your details', name: 'Full name', mobile: 'Mobile number', email: 'Email ID',
+      c1: 'I agree that Vast Wealth Advisors Pvt Ltd may save these details and contact me about my loan enquiry.', save: 'Save and continue', saving: 'Saving…', loadingD: 'Loading your details…',
+      s2: '2 · Your loan', qType: 'What do you need?', qBandBL: 'Your business turnover last year', qAmt: 'Loan amount needed', qEmp: 'Are you salaried or self-employed?',
+      wcT: 'Own a business? Try Working Capital.', wcX: 'Get up to 150% of your property value, and up to 25% of your annual turnover.', wcB: 'Switch to Working Capital',
+      s3: '3 · Your business', qCo: 'Type of business', qDir: 'Number of directors', qPar: 'Number of partners', qStart: 'Year the business started', qBandSE: "Last year's turnover",
+      suT: 'This looks like a startup.', suX: 'Startup loans go up to ₹5 lakh, and this form is for bigger loans to businesses at least a year old.', suB: 'See startup lenders',
+      sP: 'Property', qPT: 'Type of property', qPV: 'Approximate market value',
+      sC: 'Credit profile', qCib: 'Your CIBIL score', cibH: 'Not sure? Pick that and our advisor will help.', qBn: 'EMI or cheque bounces in the last 6 months', qBc: 'Have those payments been cleared?',
+      bnBL: 'With bounced payments still pending, an unsecured business loan is hard to move forward. If you own a property, a Loan Against Property is often easier for lenders to consider.', bnBLb: 'Switch to Loan Against Property',
+      bnOt: 'Thanks for being upfront. Lenders will want those dues settled, so please clear them as soon as you can. We will flag it for our advisor.',
+      sL: 'Last step · type a few details', coN: 'Business name', coP: 'As on your GST / Udyam certificate', pin: 'Your PIN code', ppin: 'Property PIN code', st: 'State', stP: 'Start typing, then pick from the list',
+      inc1: 'Monthly net income (₹)', inc2: 'Monthly business income (₹)', emi: 'Total monthly EMIs (₹)', emiP: '0 if none', pan: 'PAN number', panH: 'Lenders use your PAN to check eligibility. It stays confidential.',
+      c2: 'I authorise Vast Wealth Advisors Pvt Ltd to share my details with partner banks, NBFCs and their representatives for processing this loan application.',
+      submit: 'Submit application', submitting: 'Submitting…', bar: 'Next, you will upload your documents.',
+      sug: 'Our suggestion', low: 'For a turnover below ₹1 crore, instant business-loan lenders are usually the best fit: a quick eligibility check with minimal paperwork. Compare a few lenders and choose the best fit.',
+      sal: 'Business loans are for business owners. For a salaried person the quickest way is a personal loan from our instant lenders. Compare a few and choose the best fit.', instB: 'See instant lenders',
+      exT: 'You already have an application with us.', exX: 'An application already exists for this mobile number. You can continue it and upload documents, or start a separate new one.', exC: 'Continue my application', exN: 'Start a new one anyway',
+      eName: 'Please enter your full name.', eMob: 'Enter a valid 10-digit mobile number.', eEmail: 'Enter a valid email address.', eCons: 'Please tick the box to continue.',
+      eType: 'Please choose what you need.', eBandBL: 'Please choose your turnover.', eAmt: 'Please choose the loan amount.', eEmp: 'Please choose Salaried or Self-Employed.', eCo: 'Please choose the type of business.',
+      eCnt: 'Please choose the number.', eStart: 'Please choose the year the business started.', eBandSE: "Please choose last year's turnover.", ePT: 'Please choose the property type.', ePV: 'Please choose the approximate property value.',
+      eCib: 'Please choose your CIBIL score range.', eBn: 'Please choose an option.', eBc: 'Please tell us if the payments are cleared.', eCoN: 'Please enter the business name.', ePin: 'Enter a valid 6-digit PIN code.',
+      eSt: 'Please pick your state from the list.', ePPin: 'Enter the property PIN code.', eInc: 'Enter your monthly income.', eEmi: 'Enter your EMIs, or 0 if none.', ePan: 'Enter a valid PAN, like ABCDE1234F.', eC2: 'Please tick the consent box to submit.',
+      eSave: 'We could not save your details. Please try again.', eNet: 'Network problem. Please check your connection and try again.', eSub: 'We could not save your application. Please try again.', eKeep: 'Your answers are still here. Tap again.',
+      welcome: 'Welcome back. Your answers are saved.', saved: '✓ Saved', saved2: 'Details saved',
+      ackT: 'Application received', ackId: 'Application ID', ackSub: 'Our advisor will call you soon. To speed things up, upload your documents now.', thanks: 'Thank you',
+      dT: 'Documents for your application', dN: 'Please upload these first', dL: 'You can add these later', up: 'Upload documents now', later: "I'll upload later",
+      d1: 'PAN card', d2: 'Aadhaar card', d3: 'Bank statement, last 6 months (PDF)', d4: 'Your selfie / photo', d5: 'Salary slips, last 3 months', d6: 'Residence proof (utility bill or rent agreement)',
+      d7: 'PAN card and Aadhaar card of each of the {n} {w}', d8: 'Current account statement, last 6 months (PDF)', d9: 'Selfie / photo of each {w}', d10: 'GST certificate', d11: 'Your PAN card and Aadhaar card',
+      d12: 'Co-applicant PAN, Aadhaar and selfie', d13: 'Property papers (sale deed or agreement, tax receipt)', wDir: 'director', wDirs: 'directors', wPar: 'partner', wPars: 'partners',
+      o_BL: 'Business Loan', o_HL: 'Home Loan', o_LAP: 'Loan Against Property', o_WC: 'Working Capital', o_wcs: 'up to 150% of property value', o_SAL: "I'm salaried", o_Salaried: 'Salaried', o_Self: 'Self-Employed',
+      o_Proprietorship: 'Proprietorship', o_Partnership: 'Partnership', o_Pvt: 'Private Ltd', o_LLP: 'LLP', o_Residential: 'Residential', o_Commercial: 'Commercial', o_Industrial: 'Industrial', o_Plot: 'Plot / land',
+      o_c750: '750 or more', o_Notsure: 'Not sure', o_none: 'None', o_b12: '1 or 2', o_b3: '3 or more', o_yes: 'Yes, cleared', o_not: 'Not yet', o_before: 'Before {y}'
+    },
+    hi: {
+      title: 'बिज़नेस, प्रॉपर्टी और होम लोन', sub: 'एक छोटा फ़ॉर्म, लगभग 2 मिनट। पहले अपने जवाब चुनें, फिर अंत में कुछ जानकारी टाइप करें।',
+      s1: '1 · आपकी जानकारी', name: 'पूरा नाम', mobile: 'मोबाइल नंबर', email: 'ईमेल आईडी', c1: 'मैं सहमत हूँ कि Vast Wealth Advisors Pvt Ltd ये जानकारी सहेज सकती है और मेरी लोन पूछताछ के बारे में मुझसे संपर्क कर सकती है।',
+      save: 'सेव करें और आगे बढ़ें', saving: 'सेव हो रहा है…', loadingD: 'आपकी जानकारी लोड हो रही है…', s2: '2 · आपका लोन', qType: 'आपको क्या चाहिए?', qBandBL: 'पिछले साल आपके बिज़नेस का टर्नओवर', qAmt: 'लोन की रकम',
+      qEmp: 'आप नौकरीपेशा हैं या स्वरोज़गार?', wcT: 'बिज़नेस है? वर्किंग कैपिटल देखें।', wcX: 'अपनी प्रॉपर्टी की कीमत का 150% तक और सालाना टर्नओवर का 25% तक पाएँ।', wcB: 'वर्किंग कैपिटल चुनें',
+      s3: '3 · आपका बिज़नेस', qCo: 'बिज़नेस का प्रकार', qDir: 'डायरेक्टर की संख्या', qPar: 'पार्टनर की संख्या', qStart: 'बिज़नेस किस साल शुरू हुआ', qBandSE: 'पिछले साल का टर्नओवर',
+      suT: 'यह स्टार्टअप लगता है।', suX: 'स्टार्टअप लोन ₹5 लाख तक मिलते हैं। यह फ़ॉर्म कम से कम एक साल पुराने बिज़नेस के बड़े लोन के लिए है।', suB: 'स्टार्टअप लेंडर देखें',
+      sP: 'प्रॉपर्टी', qPT: 'प्रॉपर्टी का प्रकार', qPV: 'अनुमानित बाज़ार मूल्य', sC: 'क्रेडिट प्रोफ़ाइल', qCib: 'आपका CIBIL स्कोर', cibH: 'पक्का नहीं पता? यही चुनें, हमारे एडवाइज़र मदद करेंगे।',
+      qBn: 'पिछले 6 महीनों में EMI या चेक बाउंस', qBc: 'क्या वे भुगतान चुका दिए गए हैं?',
+      bnBL: 'बाउंस हुए भुगतान बाकी होने पर बिना गिरवी वाला बिज़नेस लोन आगे बढ़ाना मुश्किल है। अगर आपके पास प्रॉपर्टी है तो लोन अगेंस्ट प्रॉपर्टी पर विचार करना अक्सर आसान होता है।', bnBLb: 'लोन अगेंस्ट प्रॉपर्टी चुनें',
+      bnOt: 'सच बताने के लिए धन्यवाद। लेंडर ये बकाया चुकाने को कहेंगे, इसलिए कृपया जल्द चुका दें। हम आपके एडवाइज़र को इसकी जानकारी दे देंगे।',
+      sL: 'आख़िरी चरण · कुछ जानकारी टाइप करें', coN: 'बिज़नेस का नाम', coP: 'जैसा GST / उद्यम प्रमाणपत्र पर है', pin: 'आपका पिन कोड', ppin: 'प्रॉपर्टी का पिन कोड', st: 'राज्य', stP: 'टाइप करें, फिर सूची से चुनें',
+      inc1: 'मासिक नेट आय (₹)', inc2: 'मासिक बिज़नेस आय (₹)', emi: 'कुल मासिक EMI (₹)', emiP: 'नहीं है तो 0', pan: 'पैन नंबर', panH: 'लेंडर पात्रता जाँचने के लिए पैन का उपयोग करते हैं। यह गोपनीय रहता है।',
+      c2: 'मैं Vast Wealth Advisors Pvt Ltd को इस लोन आवेदन की प्रक्रिया के लिए अपनी जानकारी पार्टनर बैंकों, NBFC और उनके प्रतिनिधियों के साथ साझा करने की अनुमति देता/देती हूँ।',
+      submit: 'आवेदन जमा करें', submitting: 'जमा हो रहा है…', bar: 'इसके बाद आप अपने दस्तावेज़ अपलोड करेंगे।', sug: 'हमारा सुझाव', 
+      low: '₹1 करोड़ से कम टर्नओवर के लिए इंस्टेंट बिज़नेस लोन लेंडर आमतौर पर सबसे अच्छे रहते हैं: तेज़ पात्रता जाँच और कम काग़ज़ी कार्रवाई। कुछ लेंडर की तुलना करके सबसे सही चुनें।',
+      sal: 'बिज़नेस लोन बिज़नेस मालिकों के लिए हैं। नौकरीपेशा व्यक्ति के लिए हमारे इंस्टेंट लेंडर से पर्सनल लोन सबसे तेज़ रहता है। कुछ की तुलना करके सबसे सही चुनें।', instB: 'इंस्टेंट लेंडर देखें',
+      exT: 'आपका आवेदन पहले से हमारे पास है।', exX: 'इस मोबाइल नंबर पर पहले से एक आवेदन है। आप उसे जारी रखकर दस्तावेज़ अपलोड कर सकते हैं, या नया अलग आवेदन शुरू कर सकते हैं।', exC: 'मेरा आवेदन जारी रखें', exN: 'फिर भी नया शुरू करें',
+      eName: 'कृपया अपना पूरा नाम लिखें।', eMob: 'सही 10 अंकों का मोबाइल नंबर लिखें।', eEmail: 'सही ईमेल पता लिखें।', eCons: 'आगे बढ़ने के लिए बॉक्स पर टिक करें।', eType: 'कृपया चुनें कि आपको क्या चाहिए।', eBandBL: 'कृपया टर्नओवर चुनें।',
+      eAmt: 'कृपया लोन की रकम चुनें।', eEmp: 'कृपया नौकरीपेशा या स्वरोज़गार चुनें।', eCo: 'कृपया बिज़नेस का प्रकार चुनें।', eCnt: 'कृपया संख्या चुनें।', eStart: 'कृपया बिज़नेस शुरू होने का साल चुनें।', eBandSE: 'कृपया पिछले साल का टर्नओवर चुनें।',
+      ePT: 'कृपया प्रॉपर्टी का प्रकार चुनें।', ePV: 'कृपया प्रॉपर्टी का अनुमानित मूल्य चुनें।', eCib: 'कृपया अपने CIBIL स्कोर की रेंज चुनें।', eBn: 'कृपया एक विकल्प चुनें।', eBc: 'कृपया बताएँ कि भुगतान चुका दिए गए हैं या नहीं।',
+      eCoN: 'कृपया बिज़नेस का नाम लिखें।', ePin: 'सही 6 अंकों का पिन कोड लिखें।', eSt: 'कृपया सूची से अपना राज्य चुनें।', ePPin: 'प्रॉपर्टी का पिन कोड लिखें।', eInc: 'अपनी मासिक आय लिखें।', eEmi: 'अपनी EMI लिखें, नहीं है तो 0।',
+      ePan: 'सही पैन लिखें, जैसे ABCDE1234F।', eC2: 'जमा करने के लिए सहमति बॉक्स पर टिक करें।', eSave: 'हम आपकी जानकारी सेव नहीं कर पाए। कृपया दोबारा कोशिश करें।', eNet: 'नेटवर्क की समस्या है। कृपया कनेक्शन जाँचकर दोबारा कोशिश करें।',
+      eSub: 'हम आपका आवेदन सेव नहीं कर पाए। कृपया दोबारा कोशिश करें।', eKeep: 'आपके जवाब यहीं हैं। दोबारा टैप करें।', welcome: 'वापसी पर स्वागत है। आपके जवाब सेव हैं।', saved: '✓ सेव हुआ', saved2: 'जानकारी सेव हो गई',
+      ackT: 'आवेदन मिल गया', ackId: 'आवेदन आईडी', ackSub: 'हमारे एडवाइज़र जल्द ही आपको कॉल करेंगे। काम तेज़ करने के लिए अभी अपने दस्तावेज़ अपलोड करें।', thanks: 'धन्यवाद',
+      dT: 'आपके आवेदन के दस्तावेज़', dN: 'कृपया पहले ये अपलोड करें', dL: 'ये बाद में भी जोड़ सकते हैं', up: 'अभी दस्तावेज़ अपलोड करें', later: 'बाद में अपलोड करूँगा/करूँगी',
+      d1: 'पैन कार्ड', d2: 'आधार कार्ड', d3: 'बैंक स्टेटमेंट, पिछले 6 महीने (PDF)', d4: 'आपकी सेल्फ़ी / फ़ोटो', d5: 'सैलरी स्लिप, पिछले 3 महीने', d6: 'निवास प्रमाण (बिजली बिल या किराया समझौता)',
+      d7: '{n} {w} में से हर एक का पैन कार्ड और आधार कार्ड', d8: 'चालू खाते का स्टेटमेंट, पिछले 6 महीने (PDF)', d9: 'हर {w} की सेल्फ़ी / फ़ोटो', d10: 'GST प्रमाणपत्र', d11: 'आपका पैन कार्ड और आधार कार्ड',
+      d12: 'को-एप्लिकेंट का पैन, आधार और सेल्फ़ी', d13: 'प्रॉपर्टी के काग़ज़ (सेल डीड या एग्रीमेंट, टैक्स रसीद)', wDir: 'डायरेक्टर', wDirs: 'डायरेक्टरों', wPar: 'पार्टनर', wPars: 'पार्टनरों',
+      o_BL: 'बिज़नेस लोन', o_HL: 'होम लोन', o_LAP: 'लोन अगेंस्ट प्रॉपर्टी', o_WC: 'वर्किंग कैपिटल', o_wcs: 'प्रॉपर्टी की कीमत का 150% तक', o_SAL: 'मैं नौकरीपेशा हूँ', o_Salaried: 'नौकरीपेशा', o_Self: 'स्वरोज़गार',
+      o_Proprietorship: 'प्रोप्राइटरशिप', o_Partnership: 'पार्टनरशिप', o_Pvt: 'प्राइवेट लिमिटेड', o_LLP: 'LLP', o_Residential: 'रिहायशी', o_Commercial: 'कमर्शियल', o_Industrial: 'इंडस्ट्रियल', o_Plot: 'प्लॉट / ज़मीन',
+      o_c750: '750 या अधिक', o_Notsure: 'पक्का नहीं पता', o_none: 'कोई नहीं', o_b12: '1 या 2', o_b3: '3 या अधिक', o_yes: 'हाँ, चुका दिए', o_not: 'अभी नहीं', o_before: '{y} से पहले'
+    },
+    mr: {
+      title: 'बिझनेस, प्रॉपर्टी आणि होम लोन', sub: 'एक छोटा फॉर्म, सुमारे 2 मिनिटे. आधी उत्तरे निवडा, मग शेवटी थोडी माहिती टाइप करा.',
+      s1: '1 · तुमची माहिती', name: 'पूर्ण नाव', mobile: 'मोबाइल नंबर', email: 'ईमेल आयडी', c1: 'Vast Wealth Advisors Pvt Ltd ने ही माहिती जतन करावी आणि माझ्या लोन चौकशीबद्दल माझ्याशी संपर्क करावा याला माझी संमती आहे.',
+      save: 'सेव्ह करा आणि पुढे जा', saving: 'सेव्ह होत आहे…', loadingD: 'तुमची माहिती लोड होत आहे…', s2: '2 · तुमचे लोन', qType: 'तुम्हाला काय हवे आहे?', qBandBL: 'गेल्या वर्षीची तुमच्या बिझनेसची उलाढाल', qAmt: 'हवी असलेली लोन रक्कम',
+      qEmp: 'तुम्ही नोकरदार आहात की स्वयंरोजगार?', wcT: 'बिझनेस आहे? वर्किंग कॅपिटल पहा.', wcX: 'तुमच्या प्रॉपर्टीच्या किमतीच्या 150% पर्यंत आणि वार्षिक उलाढालीच्या 25% पर्यंत मिळवा.', wcB: 'वर्किंग कॅपिटल निवडा',
+      s3: '3 · तुमचा बिझनेस', qCo: 'बिझनेसचा प्रकार', qDir: 'संचालकांची संख्या', qPar: 'भागीदारांची संख्या', qStart: 'बिझनेस कोणत्या वर्षी सुरू झाला', qBandSE: 'गेल्या वर्षीची उलाढाल',
+      suT: 'हा स्टार्टअप दिसतो.', suX: 'स्टार्टअप लोन ₹5 लाखांपर्यंत मिळते. हा फॉर्म किमान एक वर्ष जुन्या बिझनेसच्या मोठ्या लोनसाठी आहे.', suB: 'स्टार्टअप लेंडर पहा',
+      sP: 'प्रॉपर्टी', qPT: 'प्रॉपर्टीचा प्रकार', qPV: 'अंदाजे बाजारमूल्य', sC: 'क्रेडिट प्रोफाइल', qCib: 'तुमचा CIBIL स्कोअर', cibH: 'खात्री नाही? हेच निवडा, आमचे सल्लागार मदत करतील.',
+      qBn: 'गेल्या 6 महिन्यांत EMI किंवा चेक बाउन्स', qBc: 'ते पेमेंट भरले गेले आहेत का?',
+      bnBL: 'बाउन्स झालेली पेमेंट बाकी असताना विनातारण बिझनेस लोन पुढे नेणे अवघड असते. तुमच्याकडे प्रॉपर्टी असेल तर लोन अगेन्स्ट प्रॉपर्टीचा विचार करणे अनेकदा सोपे ठरते.', bnBLb: 'लोन अगेन्स्ट प्रॉपर्टी निवडा',
+      bnOt: 'खरे सांगितल्याबद्दल धन्यवाद. लेंडर ही थकबाकी भरण्यास सांगतील, म्हणून कृपया लवकर भरा. आम्ही आमच्या सल्लागारांना कळवू.',
+      sL: 'शेवटचा टप्पा · थोडी माहिती टाइप करा', coN: 'बिझनेसचे नाव', coP: 'GST / उद्यम प्रमाणपत्रावर आहे तसे', pin: 'तुमचा पिन कोड', ppin: 'प्रॉपर्टीचा पिन कोड', st: 'राज्य', stP: 'टाइप करा, मग यादीतून निवडा',
+      inc1: 'मासिक निव्वळ उत्पन्न (₹)', inc2: 'मासिक बिझनेस उत्पन्न (₹)', emi: 'एकूण मासिक EMI (₹)', emiP: 'नसल्यास 0', pan: 'पॅन नंबर', panH: 'लेंडर पात्रता तपासण्यासाठी पॅन वापरतात. ते गोपनीय राहते.',
+      c2: 'या लोन अर्जावर प्रक्रिया करण्यासाठी Vast Wealth Advisors Pvt Ltd ने माझी माहिती पार्टनर बँका, NBFC आणि त्यांच्या प्रतिनिधींना द्यावी याला माझी परवानगी आहे.',
+      submit: 'अर्ज सबमिट करा', submitting: 'सबमिट होत आहे…', bar: 'यानंतर तुम्ही कागदपत्रे अपलोड कराल.', sug: 'आमची सूचना',
+      low: '₹1 कोटींपेक्षा कमी उलाढालीसाठी इन्स्टंट बिझनेस लोन लेंडर सहसा सर्वात योग्य असतात: जलद पात्रता तपासणी आणि कमी कागदपत्रे. काही लेंडरची तुलना करून योग्य निवडा.',
+      sal: 'बिझनेस लोन बिझनेस मालकांसाठी आहेत. नोकरदारासाठी आमच्या इन्स्टंट लेंडरकडून पर्सनल लोन सर्वात जलद. काहींची तुलना करून योग्य निवडा.', instB: 'इन्स्टंट लेंडर पहा',
+      exT: 'तुमचा अर्ज आधीच आमच्याकडे आहे.', exX: 'या मोबाइल नंबरवर आधीच एक अर्ज आहे. तुम्ही तो पुढे सुरू ठेवून कागदपत्रे अपलोड करू शकता किंवा वेगळा नवीन अर्ज सुरू करू शकता.', exC: 'माझा अर्ज पुढे सुरू ठेवा', exN: 'तरीही नवीन सुरू करा',
+      eName: 'कृपया पूर्ण नाव लिहा.', eMob: 'योग्य 10 अंकी मोबाइल नंबर लिहा.', eEmail: 'योग्य ईमेल पत्ता लिहा.', eCons: 'पुढे जाण्यासाठी बॉक्सवर टिक करा.', eType: 'कृपया तुम्हाला काय हवे ते निवडा.', eBandBL: 'कृपया उलाढाल निवडा.',
+      eAmt: 'कृपया लोन रक्कम निवडा.', eEmp: 'कृपया नोकरदार किंवा स्वयंरोजगार निवडा.', eCo: 'कृपया बिझनेसचा प्रकार निवडा.', eCnt: 'कृपया संख्या निवडा.', eStart: 'कृपया बिझनेस सुरू झाल्याचे वर्ष निवडा.', eBandSE: 'कृपया गेल्या वर्षीची उलाढाल निवडा.',
+      ePT: 'कृपया प्रॉपर्टीचा प्रकार निवडा.', ePV: 'कृपया प्रॉपर्टीचे अंदाजे मूल्य निवडा.', eCib: 'कृपया CIBIL स्कोअरची श्रेणी निवडा.', eBn: 'कृपया एक पर्याय निवडा.', eBc: 'कृपया पेमेंट भरले आहेत का ते सांगा.',
+      eCoN: 'कृपया बिझनेसचे नाव लिहा.', ePin: 'योग्य 6 अंकी पिन कोड लिहा.', eSt: 'कृपया यादीतून तुमचे राज्य निवडा.', ePPin: 'प्रॉपर्टीचा पिन कोड लिहा.', eInc: 'तुमचे मासिक उत्पन्न लिहा.', eEmi: 'तुमचा EMI लिहा, नसल्यास 0.',
+      ePan: 'योग्य पॅन लिहा, उदा. ABCDE1234F.', eC2: 'सबमिट करण्यासाठी संमती बॉक्सवर टिक करा.', eSave: 'आम्ही तुमची माहिती सेव्ह करू शकलो नाही. कृपया पुन्हा प्रयत्न करा.', eNet: 'नेटवर्कची अडचण आहे. कृपया कनेक्शन तपासून पुन्हा प्रयत्न करा.',
+      eSub: 'आम्ही तुमचा अर्ज सेव्ह करू शकलो नाही. कृपया पुन्हा प्रयत्न करा.', eKeep: 'तुमची उत्तरे येथेच आहेत. पुन्हा टॅप करा.', welcome: 'पुन्हा स्वागत. तुमची उत्तरे सेव्ह आहेत.', saved: '✓ सेव्ह झाले', saved2: 'माहिती सेव्ह झाली',
+      ackT: 'अर्ज मिळाला', ackId: 'अर्ज आयडी', ackSub: 'आमचे सल्लागार लवकरच तुम्हाला कॉल करतील. प्रक्रिया जलद होण्यासाठी आता कागदपत्रे अपलोड करा.', thanks: 'धन्यवाद',
+      dT: 'तुमच्या अर्जासाठी कागदपत्रे', dN: 'कृपया आधी ही अपलोड करा', dL: 'ही नंतरही जोडता येतील', up: 'आता कागदपत्रे अपलोड करा', later: 'मी नंतर अपलोड करेन',
+      d1: 'पॅन कार्ड', d2: 'आधार कार्ड', d3: 'बँक स्टेटमेंट, गेले 6 महिने (PDF)', d4: 'तुमचा सेल्फी / फोटो', d5: 'पगार स्लिप, गेले 3 महिने', d6: 'राहण्याचा पुरावा (वीज बिल किंवा भाडेकरार)',
+      d7: '{n} {w} पैकी प्रत्येकाचे पॅन कार्ड आणि आधार कार्ड', d8: 'चालू खात्याचे स्टेटमेंट, गेले 6 महिने (PDF)', d9: 'प्रत्येक {w} चा सेल्फी / फोटो', d10: 'GST प्रमाणपत्र', d11: 'तुमचे पॅन कार्ड आणि आधार कार्ड',
+      d12: 'सह-अर्जदाराचे पॅन, आधार आणि सेल्फी', d13: 'प्रॉपर्टीची कागदपत्रे (खरेदीखत किंवा करार, कर पावती)', wDir: 'संचालक', wDirs: 'संचालकां', wPar: 'भागीदार', wPars: 'भागीदारां',
+      o_BL: 'बिझनेस लोन', o_HL: 'होम लोन', o_LAP: 'लोन अगेन्स्ट प्रॉपर्टी', o_WC: 'वर्किंग कॅपिटल', o_wcs: 'प्रॉपर्टी मूल्याच्या 150% पर्यंत', o_SAL: 'मी नोकरदार आहे', o_Salaried: 'नोकरदार', o_Self: 'स्वयंरोजगार',
+      o_Proprietorship: 'प्रोप्रायटरशिप', o_Partnership: 'पार्टनरशिप', o_Pvt: 'प्रायव्हेट लिमिटेड', o_LLP: 'LLP', o_Residential: 'निवासी', o_Commercial: 'व्यावसायिक', o_Industrial: 'औद्योगिक', o_Plot: 'प्लॉट / जमीन',
+      o_c750: '750 किंवा अधिक', o_Notsure: 'खात्री नाही', o_none: 'एकही नाही', o_b12: '1 किंवा 2', o_b3: '3 किंवा अधिक', o_yes: 'हो, भरले', o_not: 'अजून नाही', o_before: '{y} च्या आधी'
+    },
+    gu: {
+      title: 'બિઝનેસ, પ્રોપર્ટી અને હોમ લોન', sub: 'એક નાનું ફોર્મ, લગભગ 2 મિનિટ. પહેલા જવાબો પસંદ કરો, પછી અંતે થોડી વિગતો ટાઇપ કરો.',
+      s1: '1 · તમારી વિગતો', name: 'પૂરું નામ', mobile: 'મોબાઇલ નંબર', email: 'ઇમેઇલ આઈડી', c1: 'હું સંમત છું કે Vast Wealth Advisors Pvt Ltd આ વિગતો સાચવી શકે અને મારી લોન પૂછપરછ અંગે મારો સંપર્ક કરી શકે.',
+      save: 'સેવ કરો અને આગળ વધો', saving: 'સેવ થઈ રહ્યું છે…', loadingD: 'તમારી વિગતો લોડ થઈ રહી છે…', s2: '2 · તમારી લોન', qType: 'તમને શું જોઈએ છે?', qBandBL: 'ગયા વર્ષે તમારા બિઝનેસનું ટર્નઓવર', qAmt: 'જોઈતી લોનની રકમ',
+      qEmp: 'તમે નોકરિયાત છો કે સ્વરોજગાર?', wcT: 'બિઝનેસ છે? વર્કિંગ કેપિટલ જુઓ.', wcX: 'તમારી પ્રોપર્ટીની કિંમતના 150% સુધી અને વાર્ષિક ટર્નઓવરના 25% સુધી મેળવો.', wcB: 'વર્કિંગ કેપિટલ પસંદ કરો',
+      s3: '3 · તમારો બિઝનેસ', qCo: 'બિઝનેસનો પ્રકાર', qDir: 'ડિરેક્ટરોની સંખ્યા', qPar: 'ભાગીદારોની સંખ્યા', qStart: 'બિઝનેસ કયા વર્ષે શરૂ થયો', qBandSE: 'ગયા વર્ષનું ટર્નઓવર',
+      suT: 'આ સ્ટાર્ટઅપ લાગે છે.', suX: 'સ્ટાર્ટઅપ લોન ₹5 લાખ સુધી મળે છે. આ ફોર્મ ઓછામાં ઓછા એક વર્ષ જૂના બિઝનેસની મોટી લોન માટે છે.', suB: 'સ્ટાર્ટઅપ લેન્ડર જુઓ',
+      sP: 'પ્રોપર્ટી', qPT: 'પ્રોપર્ટીનો પ્રકાર', qPV: 'અંદાજિત બજાર કિંમત', sC: 'ક્રેડિટ પ્રોફાઇલ', qCib: 'તમારો CIBIL સ્કોર', cibH: 'ખાતરી નથી? એ પસંદ કરો, અમારા એડવાઇઝર મદદ કરશે.',
+      qBn: 'છેલ્લા 6 મહિનામાં EMI અથવા ચેક બાઉન્સ', qBc: 'શું એ ચુકવણીઓ ભરપાઈ થઈ ગઈ છે?',
+      bnBL: 'બાઉન્સ થયેલી ચુકવણીઓ બાકી હોય ત્યારે વિના ગીરો બિઝનેસ લોન આગળ વધારવી મુશ્કેલ છે. જો તમારી પાસે પ્રોપર્ટી હોય તો લોન અગેઇન્સ્ટ પ્રોપર્ટીનો વિચાર ઘણીવાર સરળ રહે છે.', bnBLb: 'લોન અગેઇન્સ્ટ પ્રોપર્ટી પસંદ કરો',
+      bnOt: 'સાચું જણાવવા બદલ આભાર. લેન્ડર આ બાકી રકમ ભરવાનું કહેશે, તેથી કૃપા કરીને વહેલી ભરી દો. અમે અમારા એડવાઇઝરને જણાવીશું.',
+      sL: 'છેલ્લો તબક્કો · થોડી વિગતો ટાઇપ કરો', coN: 'બિઝનેસનું નામ', coP: 'GST / ઉદ્યમ પ્રમાણપત્ર મુજબ', pin: 'તમારો પિન કોડ', ppin: 'પ્રોપર્ટીનો પિન કોડ', st: 'રાજ્ય', stP: 'ટાઇપ કરો, પછી યાદીમાંથી પસંદ કરો',
+      inc1: 'માસિક નેટ આવક (₹)', inc2: 'માસિક બિઝનેસ આવક (₹)', emi: 'કુલ માસિક EMI (₹)', emiP: 'ન હોય તો 0', pan: 'પાન નંબર', panH: 'લેન્ડર પાત્રતા તપાસવા માટે પાનનો ઉપયોગ કરે છે. તે ગોપનીય રહે છે.',
+      c2: 'આ લોન અરજી પર પ્રક્રિયા કરવા માટે Vast Wealth Advisors Pvt Ltd મારી વિગતો પાર્ટનર બેંકો, NBFC અને તેમના પ્રતિનિધિઓ સાથે શેર કરે તેની હું પરવાનગી આપું છું.',
+      submit: 'અરજી સબમિટ કરો', submitting: 'સબમિટ થઈ રહ્યું છે…', bar: 'ત્યારબાદ તમે તમારા દસ્તાવેજો અપલોડ કરશો.', sug: 'અમારું સૂચન',
+      low: '₹1 કરોડથી ઓછા ટર્નઓવર માટે ઇન્સ્ટન્ટ બિઝનેસ લોન લેન્ડર સામાન્ય રીતે શ્રેષ્ઠ રહે છે: ઝડપી પાત્રતા તપાસ અને ઓછા કાગળ. થોડા લેન્ડરની સરખામણી કરી યોગ્ય પસંદ કરો.',
+      sal: 'બિઝનેસ લોન બિઝનેસ માલિકો માટે છે. નોકરિયાત માટે અમારા ઇન્સ્ટન્ટ લેન્ડર પાસેથી પર્સનલ લોન સૌથી ઝડપી છે. થોડાની સરખામણી કરી યોગ્ય પસંદ કરો.', instB: 'ઇન્સ્ટન્ટ લેન્ડર જુઓ',
+      exT: 'તમારી અરજી પહેલેથી અમારી પાસે છે.', exX: 'આ મોબાઇલ નંબર પર પહેલેથી એક અરજી છે. તમે તે ચાલુ રાખી દસ્તાવેજો અપલોડ કરી શકો છો, અથવા અલગ નવી અરજી શરૂ કરી શકો છો.', exC: 'મારી અરજી ચાલુ રાખો', exN: 'તો પણ નવી શરૂ કરો',
+      eName: 'કૃપા કરીને પૂરું નામ લખો.', eMob: 'સાચો 10 અંકનો મોબાઇલ નંબર લખો.', eEmail: 'સાચું ઇમેઇલ સરનામું લખો.', eCons: 'આગળ વધવા બોક્સ પર ટિક કરો.', eType: 'કૃપા કરીને તમને શું જોઈએ છે તે પસંદ કરો.', eBandBL: 'કૃપા કરીને ટર્નઓવર પસંદ કરો.',
+      eAmt: 'કૃપા કરીને લોનની રકમ પસંદ કરો.', eEmp: 'કૃપા કરીને નોકરિયાત કે સ્વરોજગાર પસંદ કરો.', eCo: 'કૃપા કરીને બિઝનેસનો પ્રકાર પસંદ કરો.', eCnt: 'કૃપા કરીને સંખ્યા પસંદ કરો.', eStart: 'કૃપા કરીને બિઝનેસ શરૂ થયાનું વર્ષ પસંદ કરો.', eBandSE: 'કૃપા કરીને ગયા વર્ષનું ટર્નઓવર પસંદ કરો.',
+      ePT: 'કૃપા કરીને પ્રોપર્ટીનો પ્રકાર પસંદ કરો.', ePV: 'કૃપા કરીને પ્રોપર્ટીની અંદાજિત કિંમત પસંદ કરો.', eCib: 'કૃપા કરીને CIBIL સ્કોરની શ્રેણી પસંદ કરો.', eBn: 'કૃપા કરીને એક વિકલ્પ પસંદ કરો.', eBc: 'કૃપા કરીને જણાવો કે ચુકવણીઓ ભરપાઈ થઈ છે કે નહીં.',
+      eCoN: 'કૃપા કરીને બિઝનેસનું નામ લખો.', ePin: 'સાચો 6 અંકનો પિન કોડ લખો.', eSt: 'કૃપા કરીને યાદીમાંથી તમારું રાજ્ય પસંદ કરો.', ePPin: 'પ્રોપર્ટીનો પિન કોડ લખો.', eInc: 'તમારી માસિક આવક લખો.', eEmi: 'તમારો EMI લખો, ન હોય તો 0.',
+      ePan: 'સાચો પાન લખો, જેમ કે ABCDE1234F.', eC2: 'સબમિટ કરવા સંમતિ બોક્સ પર ટિક કરો.', eSave: 'અમે તમારી વિગતો સેવ કરી શક્યા નથી. કૃપા કરીને ફરી પ્રયાસ કરો.', eNet: 'નેટવર્કની સમસ્યા છે. કૃપા કરીને કનેક્શન તપાસી ફરી પ્રયાસ કરો.',
+      eSub: 'અમે તમારી અરજી સેવ કરી શક્યા નથી. કૃપા કરીને ફરી પ્રયાસ કરો.', eKeep: 'તમારા જવાબો અહીં જ છે. ફરી ટેપ કરો.', welcome: 'ફરી સ્વાગત છે. તમારા જવાબો સેવ છે.', saved: '✓ સેવ થયું', saved2: 'વિગતો સેવ થઈ',
+      ackT: 'અરજી મળી ગઈ', ackId: 'અરજી આઈડી', ackSub: 'અમારા એડવાઇઝર જલ્દી તમને કૉલ કરશે. કામ ઝડપી બનાવવા હમણાં દસ્તાવેજો અપલોડ કરો.', thanks: 'આભાર',
+      dT: 'તમારી અરજી માટે દસ્તાવેજો', dN: 'કૃપા કરીને પહેલા આ અપલોડ કરો', dL: 'આ પછીથી પણ ઉમેરી શકાય', up: 'હમણાં દસ્તાવેજો અપલોડ કરો', later: 'હું પછી અપલોડ કરીશ',
+      d1: 'પાન કાર્ડ', d2: 'આધાર કાર્ડ', d3: 'બેંક સ્ટેટમેન્ટ, છેલ્લા 6 મહિના (PDF)', d4: 'તમારી સેલ્ફી / ફોટો', d5: 'પગાર સ્લિપ, છેલ્લા 3 મહિના', d6: 'રહેઠાણનો પુરાવો (લાઇટ બિલ અથવા ભાડા કરાર)',
+      d7: '{n} {w} માંથી દરેકનું પાન કાર્ડ અને આધાર કાર્ડ', d8: 'કરંટ એકાઉન્ટ સ્ટેટમેન્ટ, છેલ્લા 6 મહિના (PDF)', d9: 'દરેક {w} ની સેલ્ફી / ફોટો', d10: 'GST પ્રમાણપત્ર', d11: 'તમારું પાન કાર્ડ અને આધાર કાર્ડ',
+      d12: 'સહ-અરજદારનું પાન, આધાર અને સેલ્ફી', d13: 'પ્રોપર્ટીના કાગળો (દસ્તાવેજ અથવા કરાર, ટેક્સ રસીદ)', wDir: 'ડિરેક્ટર', wDirs: 'ડિરેક્ટરો', wPar: 'ભાગીદાર', wPars: 'ભાગીદારો',
+      o_BL: 'બિઝનેસ લોન', o_HL: 'હોમ લોન', o_LAP: 'લોન અગેઇન્સ્ટ પ્રોપર્ટી', o_WC: 'વર્કિંગ કેપિટલ', o_wcs: 'પ્રોપર્ટી કિંમતના 150% સુધી', o_SAL: 'હું નોકરિયાત છું', o_Salaried: 'નોકરિયાત', o_Self: 'સ્વરોજગાર',
+      o_Proprietorship: 'પ્રોપ્રાઇટરશિપ', o_Partnership: 'પાર્ટનરશિપ', o_Pvt: 'પ્રાઇવેટ લિમિટેડ', o_LLP: 'LLP', o_Residential: 'રહેણાંક', o_Commercial: 'કોમર્શિયલ', o_Industrial: 'ઔદ્યોગિક', o_Plot: 'પ્લોટ / જમીન',
+      o_c750: '750 કે વધુ', o_Notsure: 'ખાતરી નથી', o_none: 'એકપણ નહીં', o_b12: '1 કે 2', o_b3: '3 કે વધુ', o_yes: 'હા, ભરપાઈ થયા', o_not: 'હજુ નહીં', o_before: '{y} પહેલા'
+    },
+    ml: {
+      title: 'ബിസിനസ്, പ്രോപ്പർട്ടി, ഹോം ലോണുകൾ', sub: 'ഒരു ചെറിയ ഫോം, ഏകദേശം 2 മിനിറ്റ്. ആദ്യം ഉത്തരങ്ങൾ തിരഞ്ഞെടുക്കുക, അവസാനം കുറച്ച് വിവരങ്ങൾ ടൈപ്പ് ചെയ്യുക.',
+      s1: '1 · നിങ്ങളുടെ വിവരങ്ങൾ', name: 'പൂർണ്ണ പേര്', mobile: 'മൊബൈൽ നമ്പർ', email: 'ഇമെയിൽ ഐഡി', c1: 'Vast Wealth Advisors Pvt Ltd ഈ വിവരങ്ങൾ സൂക്ഷിക്കാനും എന്റെ ലോൺ അന്വേഷണത്തെക്കുറിച്ച് എന്നെ ബന്ധപ്പെടാനും ഞാൻ സമ്മതിക്കുന്നു.',
+      save: 'സേവ് ചെയ്ത് തുടരുക', saving: 'സേവ് ചെയ്യുന്നു…', loadingD: 'നിങ്ങളുടെ വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു…', s2: '2 · നിങ്ങളുടെ ലോൺ', qType: 'നിങ്ങൾക്ക് എന്താണ് വേണ്ടത്?', qBandBL: 'കഴിഞ്ഞ വർഷത്തെ ബിസിനസ് വിറ്റുവരവ്', qAmt: 'ആവശ്യമായ ലോൺ തുക',
+      qEmp: 'നിങ്ങൾ ശമ്പളക്കാരനാണോ സ്വയംതൊഴിലാണോ?', wcT: 'ബിസിനസ് ഉണ്ടോ? വർക്കിംഗ് ക്യാപിറ്റൽ നോക്കൂ.', wcX: 'പ്രോപ്പർട്ടി മൂല്യത്തിന്റെ 150% വരെയും വാർഷിക വിറ്റുവരവിന്റെ 25% വരെയും നേടാം.', wcB: 'വർക്കിംഗ് ക്യാപിറ്റലിലേക്ക് മാറുക',
+      s3: '3 · നിങ്ങളുടെ ബിസിനസ്', qCo: 'ബിസിനസ് തരം', qDir: 'ഡയറക്ടർമാരുടെ എണ്ണം', qPar: 'പങ്കാളികളുടെ എണ്ണം', qStart: 'ബിസിനസ് തുടങ്ങിയ വർഷം', qBandSE: 'കഴിഞ്ഞ വർഷത്തെ വിറ്റുവരവ്',
+      suT: 'ഇത് ഒരു സ്റ്റാർട്ടപ്പ് പോലെ തോന്നുന്നു.', suX: 'സ്റ്റാർട്ടപ്പ് ലോൺ ₹5 ലക്ഷം വരെയാണ്. ഈ ഫോം കുറഞ്ഞത് ഒരു വർഷം പഴക്കമുള്ള ബിസിനസുകളുടെ വലിയ ലോണുകൾക്കുള്ളതാണ്.', suB: 'സ്റ്റാർട്ടപ്പ് ലെൻഡർമാരെ കാണുക',
+      sP: 'പ്രോപ്പർട്ടി', qPT: 'പ്രോപ്പർട്ടി തരം', qPV: 'ഏകദേശ വിപണി മൂല്യം', sC: 'ക്രെഡിറ്റ് പ്രൊഫൈൽ', qCib: 'നിങ്ങളുടെ CIBIL സ്കോർ', cibH: 'ഉറപ്പില്ലേ? അത് തിരഞ്ഞെടുക്കൂ, ഞങ്ങളുടെ അഡ്വൈസർ സഹായിക്കും.',
+      qBn: 'കഴിഞ്ഞ 6 മാസത്തിൽ EMI അല്ലെങ്കിൽ ചെക്ക് ബൗൺസ്', qBc: 'ആ പേയ്മെന്റുകൾ അടച്ചു തീർത്തോ?',
+      bnBL: 'ബൗൺസായ പേയ്മെന്റുകൾ ബാക്കിയുള്ളപ്പോൾ ജാമ്യമില്ലാത്ത ബിസിനസ് ലോൺ മുന്നോട്ട് കൊണ്ടുപോകാൻ പ്രയാസമാണ്. പ്രോപ്പർട്ടി ഉണ്ടെങ്കിൽ ലോൺ എഗെയ്ൻസ്റ്റ് പ്രോപ്പർട്ടി പലപ്പോഴും എളുപ്പമാണ്.', bnBLb: 'ലോൺ എഗെയ്ൻസ്റ്റ് പ്രോപ്പർട്ടിയിലേക്ക് മാറുക',
+      bnOt: 'സത്യം പറഞ്ഞതിന് നന്ദി. ലെൻഡർമാർ ഈ കുടിശ്ശിക അടയ്ക്കാൻ ആവശ്യപ്പെടും, അതിനാൽ എത്രയും വേഗം അടയ്ക്കുക. ഞങ്ങൾ അഡ്വൈസറെ അറിയിക്കും.',
+      sL: 'അവസാന ഘട്ടം · കുറച്ച് വിവരങ്ങൾ ടൈപ്പ് ചെയ്യുക', coN: 'ബിസിനസിന്റെ പേര്', coP: 'GST / ഉദ്യം സർട്ടിഫിക്കറ്റിലെ പോലെ', pin: 'നിങ്ങളുടെ പിൻ കോഡ്', ppin: 'പ്രോപ്പർട്ടിയുടെ പിൻ കോഡ്', st: 'സംസ്ഥാനം', stP: 'ടൈപ്പ് ചെയ്ത് പട്ടികയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക',
+      inc1: 'പ്രതിമാസ അറ്റവരുമാനം (₹)', inc2: 'പ്രതിമാസ ബിസിനസ് വരുമാനം (₹)', emi: 'ആകെ പ്രതിമാസ EMI (₹)', emiP: 'ഇല്ലെങ്കിൽ 0', pan: 'പാൻ നമ്പർ', panH: 'യോഗ്യത പരിശോധിക്കാൻ ലെൻഡർമാർ പാൻ ഉപയോഗിക്കുന്നു. ഇത് രഹസ്യമായിരിക്കും.',
+      c2: 'ഈ ലോൺ അപേക്ഷ പ്രോസസ് ചെയ്യുന്നതിനായി Vast Wealth Advisors Pvt Ltd എന്റെ വിവരങ്ങൾ പങ്കാളി ബാങ്കുകൾ, NBFC-കൾ, അവരുടെ പ്രതിനിധികൾ എന്നിവരുമായി പങ്കിടാൻ ഞാൻ അനുമതി നൽകുന്നു.',
+      submit: 'അപേക്ഷ സമർപ്പിക്കുക', submitting: 'സമർപ്പിക്കുന്നു…', bar: 'അടുത്തതായി നിങ്ങൾ രേഖകൾ അപ്‌ലോഡ് ചെയ്യും.', sug: 'ഞങ്ങളുടെ നിർദ്ദേശം',
+      low: '₹1 കോടിയിൽ താഴെ വിറ്റുവരവിന് ഇൻസ്റ്റന്റ് ബിസിനസ് ലോൺ ലെൻഡർമാരാണ് സാധാരണ ഏറ്റവും അനുയോജ്യം: വേഗത്തിലുള്ള യോഗ്യതാ പരിശോധനയും കുറഞ്ഞ രേഖകളും. ചിലരെ താരതമ്യം ചെയ്ത് മികച്ചത് തിരഞ്ഞെടുക്കുക.',
+      sal: 'ബിസിനസ് ലോണുകൾ ബിസിനസ് ഉടമകൾക്കുള്ളതാണ്. ശമ്പളക്കാർക്ക് ഞങ്ങളുടെ ഇൻസ്റ്റന്റ് ലെൻഡർമാരിൽ നിന്നുള്ള പേഴ്സണൽ ലോൺ ആണ് ഏറ്റവും വേഗം. ചിലരെ താരതമ്യം ചെയ്ത് മികച്ചത് തിരഞ്ഞെടുക്കുക.', instB: 'ഇൻസ്റ്റന്റ് ലെൻഡർമാരെ കാണുക',
+      exT: 'നിങ്ങൾക്ക് ഇതിനകം ഞങ്ങളുടെ അടുത്ത് ഒരു അപേക്ഷയുണ്ട്.', exX: 'ഈ മൊബൈൽ നമ്പറിൽ ഇതിനകം ഒരു അപേക്ഷയുണ്ട്. അത് തുടർന്ന് രേഖകൾ അപ്‌ലോഡ് ചെയ്യാം, അല്ലെങ്കിൽ പുതിയതൊന്ന് തുടങ്ങാം.', exC: 'എന്റെ അപേക്ഷ തുടരുക', exN: 'എങ്കിലും പുതിയത് തുടങ്ങുക',
+      eName: 'ദയവായി പൂർണ്ണ പേര് നൽകുക.', eMob: 'ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.', eEmail: 'ശരിയായ ഇമെയിൽ വിലാസം നൽകുക.', eCons: 'തുടരാൻ ബോക്സിൽ ടിക്ക് ചെയ്യുക.', eType: 'നിങ്ങൾക്ക് എന്താണ് വേണ്ടതെന്ന് തിരഞ്ഞെടുക്കുക.', eBandBL: 'വിറ്റുവരവ് തിരഞ്ഞെടുക്കുക.',
+      eAmt: 'ലോൺ തുക തിരഞ്ഞെടുക്കുക.', eEmp: 'ശമ്പളക്കാരൻ അല്ലെങ്കിൽ സ്വയംതൊഴിൽ തിരഞ്ഞെടുക്കുക.', eCo: 'ബിസിനസ് തരം തിരഞ്ഞെടുക്കുക.', eCnt: 'എണ്ണം തിരഞ്ഞെടുക്കുക.', eStart: 'ബിസിനസ് തുടങ്ങിയ വർഷം തിരഞ്ഞെടുക്കുക.', eBandSE: 'കഴിഞ്ഞ വർഷത്തെ വിറ്റുവരവ് തിരഞ്ഞെടുക്കുക.',
+      ePT: 'പ്രോപ്പർട്ടി തരം തിരഞ്ഞെടുക്കുക.', ePV: 'പ്രോപ്പർട്ടിയുടെ ഏകദേശ മൂല്യം തിരഞ്ഞെടുക്കുക.', eCib: 'CIBIL സ്കോർ പരിധി തിരഞ്ഞെടുക്കുക.', eBn: 'ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക.', eBc: 'പേയ്മെന്റുകൾ അടച്ചോ എന്ന് അറിയിക്കുക.',
+      eCoN: 'ബിസിനസിന്റെ പേര് നൽകുക.', ePin: 'ശരിയായ 6 അക്ക പിൻ കോഡ് നൽകുക.', eSt: 'പട്ടികയിൽ നിന്ന് സംസ്ഥാനം തിരഞ്ഞെടുക്കുക.', ePPin: 'പ്രോപ്പർട്ടിയുടെ പിൻ കോഡ് നൽകുക.', eInc: 'പ്രതിമാസ വരുമാനം നൽകുക.', eEmi: 'EMI നൽകുക, ഇല്ലെങ്കിൽ 0.',
+      ePan: 'ശരിയായ പാൻ നൽകുക, ഉദാ. ABCDE1234F.', eC2: 'സമർപ്പിക്കാൻ സമ്മത ബോക്സിൽ ടിക്ക് ചെയ്യുക.', eSave: 'നിങ്ങളുടെ വിവരങ്ങൾ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.', eNet: 'നെറ്റ്‌വർക്ക് പ്രശ്നം. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.',
+      eSub: 'നിങ്ങളുടെ അപേക്ഷ സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.', eKeep: 'ഉത്തരങ്ങൾ ഇവിടെ തന്നെയുണ്ട്. വീണ്ടും ടാപ്പ് ചെയ്യുക.', welcome: 'വീണ്ടും സ്വാഗതം. ഉത്തരങ്ങൾ സേവ് ചെയ്തിട്ടുണ്ട്.', saved: '✓ സേവ് ചെയ്തു', saved2: 'വിവരങ്ങൾ സേവ് ചെയ്തു',
+      ackT: 'അപേക്ഷ ലഭിച്ചു', ackId: 'അപേക്ഷ ഐഡി', ackSub: 'ഞങ്ങളുടെ അഡ്വൈസർ ഉടൻ വിളിക്കും. വേഗത്തിലാക്കാൻ ഇപ്പോൾ രേഖകൾ അപ്‌ലോഡ് ചെയ്യുക.', thanks: 'നന്ദി',
+      dT: 'നിങ്ങളുടെ അപേക്ഷയ്ക്കുള്ള രേഖകൾ', dN: 'ആദ്യം ഇവ അപ്‌ലോഡ് ചെയ്യുക', dL: 'ഇവ പിന്നീടും ചേർക്കാം', up: 'ഇപ്പോൾ രേഖകൾ അപ്‌ലോഡ് ചെയ്യുക', later: 'പിന്നീട് അപ്‌ലോഡ് ചെയ്യാം',
+      d1: 'പാൻ കാർഡ്', d2: 'ആധാർ കാർഡ്', d3: 'ബാങ്ക് സ്റ്റേറ്റ്മെന്റ്, കഴിഞ്ഞ 6 മാസം (PDF)', d4: 'നിങ്ങളുടെ സെൽഫി / ഫോട്ടോ', d5: 'ശമ്പള സ്ലിപ്പ്, കഴിഞ്ഞ 3 മാസം', d6: 'താമസ തെളിവ് (വൈദ്യുതി ബിൽ അല്ലെങ്കിൽ വാടക കരാർ)',
+      d7: '{n} {w} ഓരോരുത്തരുടെയും പാൻ കാർഡും ആധാർ കാർഡും', d8: 'കറന്റ് അക്കൗണ്ട് സ്റ്റേറ്റ്മെന്റ്, കഴിഞ്ഞ 6 മാസം (PDF)', d9: 'ഓരോ {w}-ന്റെയും സെൽഫി / ഫോട്ടോ', d10: 'GST സർട്ടിഫിക്കറ്റ്', d11: 'നിങ്ങളുടെ പാൻ കാർഡും ആധാർ കാർഡും',
+      d12: 'സഹ-അപേക്ഷകന്റെ പാൻ, ആധാർ, സെൽഫി', d13: 'പ്രോപ്പർട്ടി രേഖകൾ (ആധാരം അല്ലെങ്കിൽ കരാർ, നികുതി രസീത്)', wDir: 'ഡയറക്ടർ', wDirs: 'ഡയറക്ടർമാർ', wPar: 'പങ്കാളി', wPars: 'പങ്കാളികൾ',
+      o_BL: 'ബിസിനസ് ലോൺ', o_HL: 'ഹോം ലോൺ', o_LAP: 'ലോൺ എഗെയ്ൻസ്റ്റ് പ്രോപ്പർട്ടി', o_WC: 'വർക്കിംഗ് ക്യാപിറ്റൽ', o_wcs: 'പ്രോപ്പർട്ടി മൂല്യത്തിന്റെ 150% വരെ', o_SAL: 'ഞാൻ ശമ്പളക്കാരനാണ്', o_Salaried: 'ശമ്പളക്കാരൻ', o_Self: 'സ്വയംതൊഴിൽ',
+      o_Proprietorship: 'പ്രൊപ്രൈറ്റർഷിപ്പ്', o_Partnership: 'പാർട്ണർഷിപ്പ്', o_Pvt: 'പ്രൈവറ്റ് ലിമിറ്റഡ്', o_LLP: 'LLP', o_Residential: 'റസിഡൻഷ്യൽ', o_Commercial: 'കൊമേഴ്സ്യൽ', o_Industrial: 'ഇൻഡസ്ട്രിയൽ', o_Plot: 'പ്ലോട്ട് / ഭൂമി',
+      o_c750: '750 അല്ലെങ്കിൽ കൂടുതൽ', o_Notsure: 'ഉറപ്പില്ല', o_none: 'ഇല്ല', o_b12: '1 അല്ലെങ്കിൽ 2', o_b3: '3 അല്ലെങ്കിൽ കൂടുതൽ', o_yes: 'അതെ, അടച്ചു', o_not: 'ഇതുവരെ ഇല്ല', o_before: '{y}-ന് മുമ്പ്'
+    },
+    te: {
+      title: 'బిజినెస్, ప్రాపర్టీ & హోమ్ లోన్లు', sub: 'ఒక చిన్న ఫారం, సుమారు 2 నిమిషాలు. ముందు సమాధానాలు ఎంచుకోండి, చివరలో కొన్ని వివరాలు టైప్ చేయండి.',
+      s1: '1 · మీ వివరాలు', name: 'పూర్తి పేరు', mobile: 'మొబైల్ నంబర్', email: 'ఈమెయిల్ ఐడి', c1: 'Vast Wealth Advisors Pvt Ltd ఈ వివరాలను భద్రపరచడానికి, నా లోన్ విచారణ గురించి నన్ను సంప్రదించడానికి నేను అంగీకరిస్తున్నాను.',
+      save: 'సేవ్ చేసి కొనసాగండి', saving: 'సేవ్ అవుతోంది…', loadingD: 'మీ వివరాలు లోడ్ అవుతున్నాయి…', s2: '2 · మీ లోన్', qType: 'మీకు ఏమి కావాలి?', qBandBL: 'గత సంవత్సరం మీ బిజినెస్ టర్నోవర్', qAmt: 'కావలసిన లోన్ మొత్తం',
+      qEmp: 'మీరు ఉద్యోగస్తులా లేక స్వయం ఉపాధా?', wcT: 'బిజినెస్ ఉందా? వర్కింగ్ క్యాపిటల్ చూడండి.', wcX: 'మీ ప్రాపర్టీ విలువలో 150% వరకు, వార్షిక టర్నోవర్‌లో 25% వరకు పొందండి.', wcB: 'వర్కింగ్ క్యాపిటల్‌కు మారండి',
+      s3: '3 · మీ బిజినెస్', qCo: 'బిజినెస్ రకం', qDir: 'డైరెక్టర్ల సంఖ్య', qPar: 'భాగస్వాముల సంఖ్య', qStart: 'బిజినెస్ ప్రారంభమైన సంవత్సరం', qBandSE: 'గత సంవత్సరం టర్నోవర్',
+      suT: 'ఇది స్టార్టప్‌లా ఉంది.', suX: 'స్టార్టప్ లోన్లు ₹5 లక్షల వరకు ఉంటాయి. ఈ ఫారం కనీసం ఒక సంవత్సరం పాత బిజినెస్‌ల పెద్ద లోన్ల కోసం.', suB: 'స్టార్టప్ లెండర్లను చూడండి',
+      sP: 'ప్రాపర్టీ', qPT: 'ప్రాపర్టీ రకం', qPV: 'సుమారు మార్కెట్ విలువ', sC: 'క్రెడిట్ ప్రొఫైల్', qCib: 'మీ CIBIL స్కోరు', cibH: 'తెలియదా? అదే ఎంచుకోండి, మా అడ్వైజర్ సహాయం చేస్తారు.',
+      qBn: 'గత 6 నెలల్లో EMI లేదా చెక్ బౌన్స్', qBc: 'ఆ చెల్లింపులు క్లియర్ అయ్యాయా?',
+      bnBL: 'బౌన్స్ అయిన చెల్లింపులు పెండింగ్‌లో ఉంటే తాకట్టు లేని బిజినెస్ లోన్ ముందుకు వెళ్లడం కష్టం. మీకు ప్రాపర్టీ ఉంటే లోన్ అగైన్స్ట్ ప్రాపర్టీ తరచూ సులభం.', bnBLb: 'లోన్ అగైన్స్ట్ ప్రాపర్టీకి మారండి',
+      bnOt: 'నిజం చెప్పినందుకు ధన్యవాదాలు. లెండర్లు ఆ బకాయిలు చెల్లించమని అడుగుతారు, కాబట్టి త్వరగా చెల్లించండి. మేము మా అడ్వైజర్‌కు తెలియజేస్తాము.',
+      sL: 'చివరి దశ · కొన్ని వివరాలు టైప్ చేయండి', coN: 'బిజినెస్ పేరు', coP: 'GST / ఉద్యమ్ సర్టిఫికెట్‌లో ఉన్నట్లు', pin: 'మీ పిన్ కోడ్', ppin: 'ప్రాపర్టీ పిన్ కోడ్', st: 'రాష్ట్రం', stP: 'టైప్ చేసి, జాబితా నుండి ఎంచుకోండి',
+      inc1: 'నెలవారీ నికర ఆదాయం (₹)', inc2: 'నెలవారీ బిజినెస్ ఆదాయం (₹)', emi: 'మొత్తం నెలవారీ EMIలు (₹)', emiP: 'లేకపోతే 0', pan: 'పాన్ నంబర్', panH: 'అర్హత చూడటానికి లెండర్లు పాన్‌ను ఉపయోగిస్తారు. ఇది గోప్యంగా ఉంటుంది.',
+      c2: 'ఈ లోన్ దరఖాస్తును ప్రాసెస్ చేయడానికి Vast Wealth Advisors Pvt Ltd నా వివరాలను భాగస్వామ్య బ్యాంకులు, NBFCలు, వారి ప్రతినిధులతో పంచుకోవడానికి నేను అనుమతిస్తున్నాను.',
+      submit: 'దరఖాస్తు సమర్పించండి', submitting: 'సమర్పిస్తోంది…', bar: 'తర్వాత మీరు మీ పత్రాలను అప్‌లోడ్ చేస్తారు.', sug: 'మా సూచన',
+      low: '₹1 కోటి కంటే తక్కువ టర్నోవర్‌కు ఇన్‌స్టంట్ బిజినెస్ లోన్ లెండర్లు సాధారణంగా ఉత్తమం: త్వరిత అర్హత పరిశీలన, తక్కువ పత్రాలు. కొందరిని పోల్చి సరైనది ఎంచుకోండి.',
+      sal: 'బిజినెస్ లోన్లు బిజినెస్ యజమానుల కోసం. ఉద్యోగస్తులకు మా ఇన్‌స్టంట్ లెండర్ల నుండి పర్సనల్ లోన్ అత్యంత వేగం. కొందరిని పోల్చి సరైనది ఎంచుకోండి.', instB: 'ఇన్‌స్టంట్ లెండర్లను చూడండి',
+      exT: 'మీ దరఖాస్తు ఇప్పటికే మా వద్ద ఉంది.', exX: 'ఈ మొబైల్ నంబర్‌పై ఇప్పటికే ఒక దరఖాస్తు ఉంది. దాన్ని కొనసాగించి పత్రాలు అప్‌లోడ్ చేయవచ్చు, లేదా వేరే కొత్తది మొదలుపెట్టవచ్చు.', exC: 'నా దరఖాస్తును కొనసాగించండి', exN: 'అయినా కొత్తది మొదలుపెట్టండి',
+      eName: 'దయచేసి మీ పూర్తి పేరు రాయండి.', eMob: 'సరైన 10 అంకెల మొబైల్ నంబర్ రాయండి.', eEmail: 'సరైన ఈమెయిల్ చిరునామా రాయండి.', eCons: 'కొనసాగడానికి బాక్స్‌ను టిక్ చేయండి.', eType: 'మీకు ఏమి కావాలో ఎంచుకోండి.', eBandBL: 'టర్నోవర్ ఎంచుకోండి.',
+      eAmt: 'లోన్ మొత్తం ఎంచుకోండి.', eEmp: 'ఉద్యోగస్తులు లేదా స్వయం ఉపాధి ఎంచుకోండి.', eCo: 'బిజినెస్ రకం ఎంచుకోండి.', eCnt: 'సంఖ్య ఎంచుకోండి.', eStart: 'బిజినెస్ ప్రారంభమైన సంవత్సరం ఎంచుకోండి.', eBandSE: 'గత సంవత్సరం టర్నోవర్ ఎంచుకోండి.',
+      ePT: 'ప్రాపర్టీ రకం ఎంచుకోండి.', ePV: 'ప్రాపర్టీ సుమారు విలువ ఎంచుకోండి.', eCib: 'CIBIL స్కోరు పరిధి ఎంచుకోండి.', eBn: 'ఒక ఎంపిక ఎంచుకోండి.', eBc: 'చెల్లింపులు క్లియర్ అయ్యాయో లేదో చెప్పండి.',
+      eCoN: 'బిజినెస్ పేరు రాయండి.', ePin: 'సరైన 6 అంకెల పిన్ కోడ్ రాయండి.', eSt: 'జాబితా నుండి మీ రాష్ట్రం ఎంచుకోండి.', ePPin: 'ప్రాపర్టీ పిన్ కోడ్ రాయండి.', eInc: 'మీ నెలవారీ ఆదాయం రాయండి.', eEmi: 'మీ EMIలు రాయండి, లేకపోతే 0.',
+      ePan: 'సరైన పాన్ రాయండి, ఉదా. ABCDE1234F.', eC2: 'సమర్పించడానికి అనుమతి బాక్స్‌ను టిక్ చేయండి.', eSave: 'మీ వివరాలను సేవ్ చేయలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.', eNet: 'నెట్‌వర్క్ సమస్య. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి.',
+      eSub: 'మీ దరఖాస్తును సేవ్ చేయలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.', eKeep: 'మీ సమాధానాలు ఇక్కడే ఉన్నాయి. మళ్లీ ట్యాప్ చేయండి.', welcome: 'మళ్లీ స్వాగతం. మీ సమాధానాలు సేవ్ అయ్యాయి.', saved: '✓ సేవ్ అయింది', saved2: 'వివరాలు సేవ్ అయ్యాయి',
+      ackT: 'దరఖాస్తు అందింది', ackId: 'దరఖాస్తు ఐడి', ackSub: 'మా అడ్వైజర్ త్వరలో కాల్ చేస్తారు. వేగం కోసం ఇప్పుడే పత్రాలు అప్‌లోడ్ చేయండి.', thanks: 'ధన్యవాదాలు',
+      dT: 'మీ దరఖాస్తు కోసం పత్రాలు', dN: 'ముందు వీటిని అప్‌లోడ్ చేయండి', dL: 'వీటిని తర్వాత కూడా జోడించవచ్చు', up: 'ఇప్పుడే పత్రాలు అప్‌లోడ్ చేయండి', later: 'తర్వాత అప్‌లోడ్ చేస్తాను',
+      d1: 'పాన్ కార్డ్', d2: 'ఆధార్ కార్డ్', d3: 'బ్యాంక్ స్టేట్‌మెంట్, గత 6 నెలలు (PDF)', d4: 'మీ సెల్ఫీ / ఫోటో', d5: 'జీతం స్లిప్పులు, గత 3 నెలలు', d6: 'నివాస రుజువు (కరెంట్ బిల్లు లేదా అద్దె ఒప్పందం)',
+      d7: '{n} {w} ప్రతి ఒక్కరి పాన్ కార్డ్ మరియు ఆధార్ కార్డ్', d8: 'కరెంట్ అకౌంట్ స్టేట్‌మెంట్, గత 6 నెలలు (PDF)', d9: 'ప్రతి {w} సెల్ఫీ / ఫోటో', d10: 'GST సర్టిఫికెట్', d11: 'మీ పాన్ కార్డ్ మరియు ఆధార్ కార్డ్',
+      d12: 'సహ-దరఖాస్తుదారు పాన్, ఆధార్, సెల్ఫీ', d13: 'ప్రాపర్టీ పత్రాలు (సేల్ డీడ్ లేదా ఒప్పందం, పన్ను రసీదు)', wDir: 'డైరెక్టర్', wDirs: 'డైరెక్టర్లు', wPar: 'భాగస్వామి', wPars: 'భాగస్వాములు',
+      o_BL: 'బిజినెస్ లోన్', o_HL: 'హోమ్ లోన్', o_LAP: 'లోన్ అగైన్స్ట్ ప్రాపర్టీ', o_WC: 'వర్కింగ్ క్యాపిటల్', o_wcs: 'ప్రాపర్టీ విలువలో 150% వరకు', o_SAL: 'నేను ఉద్యోగస్తుడిని', o_Salaried: 'ఉద్యోగస్తులు', o_Self: 'స్వయం ఉపాధి',
+      o_Proprietorship: 'ప్రొప్రైటర్‌షిప్', o_Partnership: 'పార్ట్నర్‌షిప్', o_Pvt: 'ప్రైవేట్ లిమిటెడ్', o_LLP: 'LLP', o_Residential: 'నివాస', o_Commercial: 'వాణిజ్య', o_Industrial: 'పారిశ్రామిక', o_Plot: 'ప్లాట్ / భూమి',
+      o_c750: '750 లేదా ఎక్కువ', o_Notsure: 'తెలియదు', o_none: 'లేవు', o_b12: '1 లేదా 2', o_b3: '3 లేదా ఎక్కువ', o_yes: 'అవును, క్లియర్ అయ్యాయి', o_not: 'ఇంకా లేదు', o_before: '{y} కంటే ముందు'
+    },
+    ta: {
+      title: 'பிசினஸ், சொத்து & வீட்டுக் கடன்கள்', sub: 'ஒரு சிறிய படிவம், சுமார் 2 நிமிடங்கள். முதலில் பதில்களைத் தேர்ந்தெடுங்கள், இறுதியில் சில விவரங்களை டைப் செய்யுங்கள்.',
+      s1: '1 · உங்கள் விவரங்கள்', name: 'முழுப் பெயர்', mobile: 'மொபைல் எண்', email: 'மின்னஞ்சல் ஐடி', c1: 'Vast Wealth Advisors Pvt Ltd இந்த விவரங்களைச் சேமிக்கவும், என் கடன் விசாரணை குறித்து என்னைத் தொடர்பு கொள்ளவும் நான் சம்மதிக்கிறேன்.',
+      save: 'சேமித்து தொடரவும்', saving: 'சேமிக்கிறது…', loadingD: 'உங்கள் விவரங்கள் ஏற்றப்படுகின்றன…', s2: '2 · உங்கள் கடன்', qType: 'உங்களுக்கு என்ன தேவை?', qBandBL: 'கடந்த ஆண்டு உங்கள் பிசினஸ் விற்றுமுதல்', qAmt: 'தேவையான கடன் தொகை',
+      qEmp: 'நீங்கள் சம்பளம் பெறுபவரா அல்லது சுயதொழிலா?', wcT: 'பிசினஸ் உள்ளதா? வொர்க்கிங் கேப்பிடலைப் பாருங்கள்.', wcX: 'உங்கள் சொத்து மதிப்பில் 150% வரை, ஆண்டு விற்றுமுதலில் 25% வரை பெறுங்கள்.', wcB: 'வொர்க்கிங் கேப்பிடலுக்கு மாறவும்',
+      s3: '3 · உங்கள் பிசினஸ்', qCo: 'பிசினஸ் வகை', qDir: 'இயக்குநர்களின் எண்ணிக்கை', qPar: 'பங்குதாரர்களின் எண்ணிக்கை', qStart: 'பிசினஸ் தொடங்கிய ஆண்டு', qBandSE: 'கடந்த ஆண்டு விற்றுமுதல்',
+      suT: 'இது ஸ்டார்ட்அப் போல் தெரிகிறது.', suX: 'ஸ்டார்ட்அப் கடன்கள் ₹5 லட்சம் வரை. இந்தப் படிவம் குறைந்தது ஒரு வருடம் ஆன பிசினஸ்களின் பெரிய கடன்களுக்கானது.', suB: 'ஸ்டார்ட்அப் கடனளிப்போரைப் பாருங்கள்',
+      sP: 'சொத்து', qPT: 'சொத்தின் வகை', qPV: 'தோராயமான சந்தை மதிப்பு', sC: 'கிரெடிட் விவரம்', qCib: 'உங்கள் CIBIL மதிப்பெண்', cibH: 'தெரியவில்லையா? அதைத் தேர்ந்தெடுங்கள், எங்கள் ஆலோசகர் உதவுவார்.',
+      qBn: 'கடந்த 6 மாதங்களில் EMI அல்லது காசோலை பவுன்ஸ்', qBc: 'அந்தத் தொகைகள் செலுத்தப்பட்டுவிட்டனவா?',
+      bnBL: 'பவுன்ஸ் ஆன தொகைகள் நிலுவையில் இருந்தால் அடமானம் இல்லாத பிசினஸ் கடனை முன்னெடுப்பது கடினம். உங்களிடம் சொத்து இருந்தால் சொத்து அடமானக் கடன் பெரும்பாலும் எளிது.', bnBLb: 'சொத்து அடமானக் கடனுக்கு மாறவும்',
+      bnOt: 'உண்மையைச் சொன்னதற்கு நன்றி. கடனளிப்போர் அந்த நிலுவையைச் செலுத்தச் சொல்வார்கள், எனவே விரைவில் செலுத்துங்கள். எங்கள் ஆலோசகருக்குத் தெரிவிப்போம்.',
+      sL: 'கடைசிப் படி · சில விவரங்களை டைப் செய்யுங்கள்', coN: 'பிசினஸ் பெயர்', coP: 'GST / உத்யம் சான்றிதழில் உள்ளபடி', pin: 'உங்கள் பின் குறியீடு', ppin: 'சொத்தின் பின் குறியீடு', st: 'மாநிலம்', stP: 'டைப் செய்து பட்டியலில் இருந்து தேர்ந்தெடுங்கள்',
+      inc1: 'மாத நிகர வருமானம் (₹)', inc2: 'மாத பிசினஸ் வருமானம் (₹)', emi: 'மொத்த மாத EMI (₹)', emiP: 'இல்லையெனில் 0', pan: 'பான் எண்', panH: 'தகுதியைச் சரிபார்க்க கடனளிப்போர் பானைப் பயன்படுத்துவார்கள். இது ரகசியமாக இருக்கும்.',
+      c2: 'இந்தக் கடன் விண்ணப்பத்தைச் செயல்படுத்த Vast Wealth Advisors Pvt Ltd என் விவரங்களை கூட்டாளி வங்கிகள், NBFC-கள் மற்றும் அவற்றின் பிரதிநிதிகளுடன் பகிர நான் அனுமதிக்கிறேன்.',
+      submit: 'விண்ணப்பத்தைச் சமர்ப்பிக்கவும்', submitting: 'சமர்ப்பிக்கிறது…', bar: 'அடுத்து உங்கள் ஆவணங்களைப் பதிவேற்றுவீர்கள்.', sug: 'எங்கள் பரிந்துரை',
+      low: '₹1 கோடிக்குக் குறைவான விற்றுமுதலுக்கு இன்ஸ்டன்ட் பிசினஸ் கடன் வழங்குநர்கள் பொதுவாகப் பொருத்தமானவர்கள்: விரைவான தகுதிச் சரிபார்ப்பு, குறைவான ஆவணங்கள். சிலரை ஒப்பிட்டு சிறந்ததைத் தேர்ந்தெடுங்கள்.',
+      sal: 'பிசினஸ் கடன்கள் பிசினஸ் உரிமையாளர்களுக்கானவை. சம்பளம் பெறுபவருக்கு எங்கள் இன்ஸ்டன்ட் வழங்குநர்களிடம் தனிநபர் கடன் மிக வேகமானது. சிலரை ஒப்பிட்டு சிறந்ததைத் தேர்ந்தெடுங்கள்.', instB: 'இன்ஸ்டன்ட் வழங்குநர்களைப் பாருங்கள்',
+      exT: 'உங்கள் விண்ணப்பம் ஏற்கனவே எங்களிடம் உள்ளது.', exX: 'இந்த மொபைல் எண்ணில் ஏற்கனவே ஒரு விண்ணப்பம் உள்ளது. அதைத் தொடர்ந்து ஆவணங்களைப் பதிவேற்றலாம், அல்லது தனியாகப் புதிதாகத் தொடங்கலாம்.', exC: 'என் விண்ணப்பத்தைத் தொடரவும்', exN: 'இருந்தாலும் புதிதாகத் தொடங்கவும்',
+      eName: 'முழுப் பெயரை உள்ளிடவும்.', eMob: 'சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.', eEmail: 'சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.', eCons: 'தொடர பெட்டியில் டிக் செய்யவும்.', eType: 'உங்களுக்கு என்ன தேவை என்பதைத் தேர்ந்தெடுக்கவும்.', eBandBL: 'விற்றுமுதலைத் தேர்ந்தெடுக்கவும்.',
+      eAmt: 'கடன் தொகையைத் தேர்ந்தெடுக்கவும்.', eEmp: 'சம்பளம் பெறுபவர் அல்லது சுயதொழிலைத் தேர்ந்தெடுக்கவும்.', eCo: 'பிசினஸ் வகையைத் தேர்ந்தெடுக்கவும்.', eCnt: 'எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்.', eStart: 'பிசினஸ் தொடங்கிய ஆண்டைத் தேர்ந்தெடுக்கவும்.', eBandSE: 'கடந்த ஆண்டு விற்றுமுதலைத் தேர்ந்தெடுக்கவும்.',
+      ePT: 'சொத்தின் வகையைத் தேர்ந்தெடுக்கவும்.', ePV: 'சொத்தின் தோராய மதிப்பைத் தேர்ந்தெடுக்கவும்.', eCib: 'CIBIL மதிப்பெண் வரம்பைத் தேர்ந்தெடுக்கவும்.', eBn: 'ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்.', eBc: 'தொகைகள் செலுத்தப்பட்டனவா என்று சொல்லுங்கள்.',
+      eCoN: 'பிசினஸ் பெயரை உள்ளிடவும்.', ePin: 'சரியான 6 இலக்க பின் குறியீட்டை உள்ளிடவும்.', eSt: 'பட்டியலில் இருந்து மாநிலத்தைத் தேர்ந்தெடுக்கவும்.', ePPin: 'சொத்தின் பின் குறியீட்டை உள்ளிடவும்.', eInc: 'மாத வருமானத்தை உள்ளிடவும்.', eEmi: 'EMI-ஐ உள்ளிடவும், இல்லையெனில் 0.',
+      ePan: 'சரியான பானை உள்ளிடவும், எ.கா. ABCDE1234F.', eC2: 'சமர்ப்பிக்க சம்மதப் பெட்டியில் டிக் செய்யவும்.', eSave: 'உங்கள் விவரங்களைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.', eNet: 'நெட்வொர்க் சிக்கல். இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
+      eSub: 'உங்கள் விண்ணப்பத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.', eKeep: 'உங்கள் பதில்கள் இங்கேயே உள்ளன. மீண்டும் தட்டவும்.', welcome: 'மீண்டும் வருக. உங்கள் பதில்கள் சேமிக்கப்பட்டுள்ளன.', saved: '✓ சேமிக்கப்பட்டது', saved2: 'விவரங்கள் சேமிக்கப்பட்டன',
+      ackT: 'விண்ணப்பம் பெறப்பட்டது', ackId: 'விண்ணப்ப ஐடி', ackSub: 'எங்கள் ஆலோசகர் விரைவில் அழைப்பார். விரைவுபடுத்த இப்போதே ஆவணங்களைப் பதிவேற்றுங்கள்.', thanks: 'நன்றி',
+      dT: 'உங்கள் விண்ணப்பத்திற்கான ஆவணங்கள்', dN: 'முதலில் இவற்றைப் பதிவேற்றவும்', dL: 'இவற்றை பின்னரும் சேர்க்கலாம்', up: 'இப்போது ஆவணங்களைப் பதிவேற்றவும்', later: 'பிறகு பதிவேற்றுகிறேன்',
+      d1: 'பான் கார்டு', d2: 'ஆதார் கார்டு', d3: 'வங்கி அறிக்கை, கடந்த 6 மாதங்கள் (PDF)', d4: 'உங்கள் செல்ஃபி / புகைப்படம்', d5: 'சம்பள சீட்டுகள், கடந்த 3 மாதங்கள்', d6: 'குடியிருப்பு ஆதாரம் (மின் கட்டண ரசீது அல்லது வாடகை ஒப்பந்தம்)',
+      d7: '{n} {w} ஒவ்வொருவரின் பான் கார்டு மற்றும் ஆதார் கார்டு', d8: 'நடப்புக் கணக்கு அறிக்கை, கடந்த 6 மாதங்கள் (PDF)', d9: 'ஒவ்வொரு {w} செல்ஃபி / புகைப்படம்', d10: 'GST சான்றிதழ்', d11: 'உங்கள் பான் கார்டு மற்றும் ஆதார் கார்டு',
+      d12: 'இணை விண்ணப்பதாரரின் பான், ஆதார், செல்ஃபி', d13: 'சொத்து ஆவணங்கள் (பத்திரம் அல்லது ஒப்பந்தம், வரி ரசீது)', wDir: 'இயக்குநர்', wDirs: 'இயக்குநர்கள்', wPar: 'பங்குதாரர்', wPars: 'பங்குதாரர்கள்',
+      o_BL: 'பிசினஸ் கடன்', o_HL: 'வீட்டுக் கடன்', o_LAP: 'சொத்து அடமானக் கடன்', o_WC: 'வொர்க்கிங் கேப்பிடல்', o_wcs: 'சொத்து மதிப்பில் 150% வரை', o_SAL: 'நான் சம்பளம் பெறுபவர்', o_Salaried: 'சம்பளம் பெறுபவர்', o_Self: 'சுயதொழில்',
+      o_Proprietorship: 'தனி உரிமையாளர்', o_Partnership: 'கூட்டு நிறுவனம்', o_Pvt: 'பிரைவேட் லிமிடெட்', o_LLP: 'LLP', o_Residential: 'குடியிருப்பு', o_Commercial: 'வணிகம்', o_Industrial: 'தொழிற்சாலை', o_Plot: 'மனை / நிலம்',
+      o_c750: '750 அல்லது அதற்கு மேல்', o_Notsure: 'தெரியவில்லை', o_none: 'இல்லை', o_b12: '1 அல்லது 2', o_b3: '3 அல்லது அதற்கு மேல்', o_yes: 'ஆம், செலுத்தினேன்', o_not: 'இன்னும் இல்லை', o_before: '{y}-க்கு முன்'
+    },
+    kn: {
+      title: 'ಬಿಸಿನೆಸ್, ಪ್ರಾಪರ್ಟಿ ಮತ್ತು ಹೋಮ್ ಲೋನ್', sub: 'ಒಂದು ಚಿಕ್ಕ ಫಾರ್ಮ್, ಸುಮಾರು 2 ನಿಮಿಷ. ಮೊದಲು ಉತ್ತರಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ, ಕೊನೆಯಲ್ಲಿ ಕೆಲವು ವಿವರಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ.',
+      s1: '1 · ನಿಮ್ಮ ವಿವರಗಳು', name: 'ಪೂರ್ಣ ಹೆಸರು', mobile: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', email: 'ಇಮೇಲ್ ಐಡಿ', c1: 'Vast Wealth Advisors Pvt Ltd ಈ ವಿವರಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲು ಮತ್ತು ನನ್ನ ಲೋನ್ ವಿಚಾರಣೆಯ ಬಗ್ಗೆ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.',
+      save: 'ಸೇವ್ ಮಾಡಿ ಮುಂದುವರಿಯಿರಿ', saving: 'ಸೇವ್ ಆಗುತ್ತಿದೆ…', loadingD: 'ನಿಮ್ಮ ವಿವರಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…', s2: '2 · ನಿಮ್ಮ ಲೋನ್', qType: 'ನಿಮಗೆ ಏನು ಬೇಕು?', qBandBL: 'ಕಳೆದ ವರ್ಷದ ನಿಮ್ಮ ಬಿಸಿನೆಸ್ ವಹಿವಾಟು', qAmt: 'ಬೇಕಾದ ಲೋನ್ ಮೊತ್ತ',
+      qEmp: 'ನೀವು ಸಂಬಳದಾರರೇ ಅಥವಾ ಸ್ವಯಂ ಉದ್ಯೋಗಿಯೇ?', wcT: 'ಬಿಸಿನೆಸ್ ಇದೆಯೇ? ವರ್ಕಿಂಗ್ ಕ್ಯಾಪಿಟಲ್ ನೋಡಿ.', wcX: 'ನಿಮ್ಮ ಪ್ರಾಪರ್ಟಿ ಮೌಲ್ಯದ 150% ವರೆಗೆ ಮತ್ತು ವಾರ್ಷಿಕ ವಹಿವಾಟಿನ 25% ವರೆಗೆ ಪಡೆಯಿರಿ.', wcB: 'ವರ್ಕಿಂಗ್ ಕ್ಯಾಪಿಟಲ್‌ಗೆ ಬದಲಿಸಿ',
+      s3: '3 · ನಿಮ್ಮ ಬಿಸಿನೆಸ್', qCo: 'ಬಿಸಿನೆಸ್ ಪ್ರಕಾರ', qDir: 'ನಿರ್ದೇಶಕರ ಸಂಖ್ಯೆ', qPar: 'ಪಾಲುದಾರರ ಸಂಖ್ಯೆ', qStart: 'ಬಿಸಿನೆಸ್ ಆರಂಭವಾದ ವರ್ಷ', qBandSE: 'ಕಳೆದ ವರ್ಷದ ವಹಿವಾಟು',
+      suT: 'ಇದು ಸ್ಟಾರ್ಟಪ್‌ನಂತೆ ಕಾಣುತ್ತದೆ.', suX: 'ಸ್ಟಾರ್ಟಪ್ ಲೋನ್ ₹5 ಲಕ್ಷದವರೆಗೆ. ಈ ಫಾರ್ಮ್ ಕನಿಷ್ಠ ಒಂದು ವರ್ಷ ಹಳೆಯ ಬಿಸಿನೆಸ್‌ಗಳ ದೊಡ್ಡ ಲೋನ್‌ಗಳಿಗಾಗಿ.', suB: 'ಸ್ಟಾರ್ಟಪ್ ಲೆಂಡರ್‌ಗಳನ್ನು ನೋಡಿ',
+      sP: 'ಪ್ರಾಪರ್ಟಿ', qPT: 'ಪ್ರಾಪರ್ಟಿ ಪ್ರಕಾರ', qPV: 'ಅಂದಾಜು ಮಾರುಕಟ್ಟೆ ಮೌಲ್ಯ', sC: 'ಕ್ರೆಡಿಟ್ ಪ್ರೊಫೈಲ್', qCib: 'ನಿಮ್ಮ CIBIL ಸ್ಕೋರ್', cibH: 'ಗೊತ್ತಿಲ್ಲವೇ? ಅದನ್ನೇ ಆರಿಸಿ, ನಮ್ಮ ಸಲಹೆಗಾರರು ಸಹಾಯ ಮಾಡುತ್ತಾರೆ.',
+      qBn: 'ಕಳೆದ 6 ತಿಂಗಳಲ್ಲಿ EMI ಅಥವಾ ಚೆಕ್ ಬೌನ್ಸ್', qBc: 'ಆ ಪಾವತಿಗಳನ್ನು ತೀರಿಸಲಾಗಿದೆಯೇ?',
+      bnBL: 'ಬೌನ್ಸ್ ಆದ ಪಾವತಿಗಳು ಬಾಕಿ ಇದ್ದರೆ ಭದ್ರತೆಯಿಲ್ಲದ ಬಿಸಿನೆಸ್ ಲೋನ್ ಮುಂದುವರಿಸುವುದು ಕಷ್ಟ. ನಿಮ್ಮ ಬಳಿ ಪ್ರಾಪರ್ಟಿ ಇದ್ದರೆ ಲೋನ್ ಅಗೇನ್ಸ್ಟ್ ಪ್ರಾಪರ್ಟಿ ಸಾಮಾನ್ಯವಾಗಿ ಸುಲಭ.', bnBLb: 'ಲೋನ್ ಅಗೇನ್ಸ್ಟ್ ಪ್ರಾಪರ್ಟಿಗೆ ಬದಲಿಸಿ',
+      bnOt: 'ನಿಜ ಹೇಳಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ. ಲೆಂಡರ್‌ಗಳು ಆ ಬಾಕಿ ತೀರಿಸಲು ಕೇಳುತ್ತಾರೆ, ಆದ್ದರಿಂದ ಬೇಗ ತೀರಿಸಿ. ನಾವು ನಮ್ಮ ಸಲಹೆಗಾರರಿಗೆ ತಿಳಿಸುತ್ತೇವೆ.',
+      sL: 'ಕೊನೆಯ ಹಂತ · ಕೆಲವು ವಿವರಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ', coN: 'ಬಿಸಿನೆಸ್ ಹೆಸರು', coP: 'GST / ಉದ್ಯಮ್ ಪ್ರಮಾಣಪತ್ರದಲ್ಲಿರುವಂತೆ', pin: 'ನಿಮ್ಮ ಪಿನ್ ಕೋಡ್', ppin: 'ಪ್ರಾಪರ್ಟಿ ಪಿನ್ ಕೋಡ್', st: 'ರಾಜ್ಯ', stP: 'ಟೈಪ್ ಮಾಡಿ, ಪಟ್ಟಿಯಿಂದ ಆರಿಸಿ',
+      inc1: 'ಮಾಸಿಕ ನಿವ್ವಳ ಆದಾಯ (₹)', inc2: 'ಮಾಸಿಕ ಬಿಸಿನೆಸ್ ಆದಾಯ (₹)', emi: 'ಒಟ್ಟು ಮಾಸಿಕ EMI (₹)', emiP: 'ಇಲ್ಲದಿದ್ದರೆ 0', pan: 'ಪ್ಯಾನ್ ಸಂಖ್ಯೆ', panH: 'ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಲು ಲೆಂಡರ್‌ಗಳು ಪ್ಯಾನ್ ಬಳಸುತ್ತಾರೆ. ಇದು ಗೌಪ್ಯವಾಗಿರುತ್ತದೆ.',
+      c2: 'ಈ ಲೋನ್ ಅರ್ಜಿಯನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲು Vast Wealth Advisors Pvt Ltd ನನ್ನ ವಿವರಗಳನ್ನು ಪಾಲುದಾರ ಬ್ಯಾಂಕ್‌ಗಳು, NBFCಗಳು ಮತ್ತು ಅವರ ಪ್ರತಿನಿಧಿಗಳೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲು ನಾನು ಅನುಮತಿಸುತ್ತೇನೆ.',
+      submit: 'ಅರ್ಜಿ ಸಲ್ಲಿಸಿ', submitting: 'ಸಲ್ಲಿಸಲಾಗುತ್ತಿದೆ…', bar: 'ನಂತರ ನೀವು ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡುತ್ತೀರಿ.', sug: 'ನಮ್ಮ ಸಲಹೆ',
+      low: '₹1 ಕೋಟಿಗಿಂತ ಕಡಿಮೆ ವಹಿವಾಟಿಗೆ ಇನ್‌ಸ್ಟಂಟ್ ಬಿಸಿನೆಸ್ ಲೋನ್ ಲೆಂಡರ್‌ಗಳು ಸಾಮಾನ್ಯವಾಗಿ ಉತ್ತಮ: ವೇಗದ ಅರ್ಹತಾ ಪರಿಶೀಲನೆ, ಕಡಿಮೆ ದಾಖಲೆಗಳು. ಕೆಲವರನ್ನು ಹೋಲಿಸಿ ಸರಿಯಾದದ್ದನ್ನು ಆರಿಸಿ.',
+      sal: 'ಬಿಸಿನೆಸ್ ಲೋನ್‌ಗಳು ಬಿಸಿನೆಸ್ ಮಾಲೀಕರಿಗಾಗಿ. ಸಂಬಳದಾರರಿಗೆ ನಮ್ಮ ಇನ್‌ಸ್ಟಂಟ್ ಲೆಂಡರ್‌ಗಳಿಂದ ಪರ್ಸನಲ್ ಲೋನ್ ಅತ್ಯಂತ ವೇಗ. ಕೆಲವರನ್ನು ಹೋಲಿಸಿ ಸರಿಯಾದದ್ದನ್ನು ಆರಿಸಿ.', instB: 'ಇನ್‌ಸ್ಟಂಟ್ ಲೆಂಡರ್‌ಗಳನ್ನು ನೋಡಿ',
+      exT: 'ನಿಮ್ಮ ಅರ್ಜಿ ಈಗಾಗಲೇ ನಮ್ಮ ಬಳಿ ಇದೆ.', exX: 'ಈ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯಲ್ಲಿ ಈಗಾಗಲೇ ಒಂದು ಅರ್ಜಿ ಇದೆ. ಅದನ್ನು ಮುಂದುವರಿಸಿ ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಬಹುದು, ಅಥವಾ ಬೇರೆ ಹೊಸದನ್ನು ಆರಂಭಿಸಬಹುದು.', exC: 'ನನ್ನ ಅರ್ಜಿ ಮುಂದುವರಿಸಿ', exN: 'ಆದರೂ ಹೊಸದನ್ನು ಆರಂಭಿಸಿ',
+      eName: 'ದಯವಿಟ್ಟು ಪೂರ್ಣ ಹೆಸರು ಬರೆಯಿರಿ.', eMob: 'ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ.', eEmail: 'ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸ ಬರೆಯಿರಿ.', eCons: 'ಮುಂದುವರಿಯಲು ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಟಿಕ್ ಮಾಡಿ.', eType: 'ನಿಮಗೆ ಏನು ಬೇಕು ಎಂದು ಆರಿಸಿ.', eBandBL: 'ವಹಿವಾಟನ್ನು ಆರಿಸಿ.',
+      eAmt: 'ಲೋನ್ ಮೊತ್ತವನ್ನು ಆರಿಸಿ.', eEmp: 'ಸಂಬಳದಾರ ಅಥವಾ ಸ್ವಯಂ ಉದ್ಯೋಗಿ ಆರಿಸಿ.', eCo: 'ಬಿಸಿನೆಸ್ ಪ್ರಕಾರವನ್ನು ಆರಿಸಿ.', eCnt: 'ಸಂಖ್ಯೆಯನ್ನು ಆರಿಸಿ.', eStart: 'ಬಿಸಿನೆಸ್ ಆರಂಭವಾದ ವರ್ಷವನ್ನು ಆರಿಸಿ.', eBandSE: 'ಕಳೆದ ವರ್ಷದ ವಹಿವಾಟನ್ನು ಆರಿಸಿ.',
+      ePT: 'ಪ್ರಾಪರ್ಟಿ ಪ್ರಕಾರವನ್ನು ಆರಿಸಿ.', ePV: 'ಪ್ರಾಪರ್ಟಿಯ ಅಂದಾಜು ಮೌಲ್ಯವನ್ನು ಆರಿಸಿ.', eCib: 'CIBIL ಸ್ಕೋರ್ ಶ್ರೇಣಿಯನ್ನು ಆರಿಸಿ.', eBn: 'ಒಂದು ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ.', eBc: 'ಪಾವತಿಗಳನ್ನು ತೀರಿಸಲಾಗಿದೆಯೇ ಎಂದು ತಿಳಿಸಿ.',
+      eCoN: 'ಬಿಸಿನೆಸ್ ಹೆಸರು ಬರೆಯಿರಿ.', ePin: 'ಸರಿಯಾದ 6 ಅಂಕಿಯ ಪಿನ್ ಕೋಡ್ ಬರೆಯಿರಿ.', eSt: 'ಪಟ್ಟಿಯಿಂದ ನಿಮ್ಮ ರಾಜ್ಯವನ್ನು ಆರಿಸಿ.', ePPin: 'ಪ್ರಾಪರ್ಟಿ ಪಿನ್ ಕೋಡ್ ಬರೆಯಿರಿ.', eInc: 'ನಿಮ್ಮ ಮಾಸಿಕ ಆದಾಯ ಬರೆಯಿರಿ.', eEmi: 'ನಿಮ್ಮ EMI ಬರೆಯಿರಿ, ಇಲ್ಲದಿದ್ದರೆ 0.',
+      ePan: 'ಸರಿಯಾದ ಪ್ಯಾನ್ ಬರೆಯಿರಿ, ಉದಾ. ABCDE1234F.', eC2: 'ಸಲ್ಲಿಸಲು ಒಪ್ಪಿಗೆ ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಟಿಕ್ ಮಾಡಿ.', eSave: 'ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಸೇವ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', eNet: 'ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+      eSub: 'ನಿಮ್ಮ ಅರ್ಜಿಯನ್ನು ಸೇವ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', eKeep: 'ನಿಮ್ಮ ಉತ್ತರಗಳು ಇಲ್ಲೇ ಇವೆ. ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿ.', welcome: 'ಮರಳಿ ಸ್ವಾಗತ. ನಿಮ್ಮ ಉತ್ತರಗಳು ಸೇವ್ ಆಗಿವೆ.', saved: '✓ ಸೇವ್ ಆಯಿತು', saved2: 'ವಿವರಗಳು ಸೇವ್ ಆದವು',
+      ackT: 'ಅರ್ಜಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ', ackId: 'ಅರ್ಜಿ ಐಡಿ', ackSub: 'ನಮ್ಮ ಸಲಹೆಗಾರರು ಶೀಘ್ರದಲ್ಲೇ ಕರೆ ಮಾಡುತ್ತಾರೆ. ವೇಗವಾಗಲು ಈಗಲೇ ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.', thanks: 'ಧನ್ಯವಾದ',
+      dT: 'ನಿಮ್ಮ ಅರ್ಜಿಗೆ ದಾಖಲೆಗಳು', dN: 'ದಯವಿಟ್ಟು ಮೊದಲು ಇವುಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ', dL: 'ಇವುಗಳನ್ನು ನಂತರವೂ ಸೇರಿಸಬಹುದು', up: 'ಈಗ ದಾಖಲೆಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ', later: 'ನಂತರ ಅಪ್‌ಲೋಡ್ ಮಾಡುತ್ತೇನೆ',
+      d1: 'ಪ್ಯಾನ್ ಕಾರ್ಡ್', d2: 'ಆಧಾರ್ ಕಾರ್ಡ್', d3: 'ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್, ಕಳೆದ 6 ತಿಂಗಳು (PDF)', d4: 'ನಿಮ್ಮ ಸೆಲ್ಫಿ / ಫೋಟೋ', d5: 'ಸಂಬಳ ಸ್ಲಿಪ್‌ಗಳು, ಕಳೆದ 3 ತಿಂಗಳು', d6: 'ವಾಸದ ಪುರಾವೆ (ವಿದ್ಯುತ್ ಬಿಲ್ ಅಥವಾ ಬಾಡಿಗೆ ಒಪ್ಪಂದ)',
+      d7: '{n} {w} ಪ್ರತಿಯೊಬ್ಬರ ಪ್ಯಾನ್ ಕಾರ್ಡ್ ಮತ್ತು ಆಧಾರ್ ಕಾರ್ಡ್', d8: 'ಚಾಲ್ತಿ ಖಾತೆ ಸ್ಟೇಟ್‌ಮೆಂಟ್, ಕಳೆದ 6 ತಿಂಗಳು (PDF)', d9: 'ಪ್ರತಿ {w} ಸೆಲ್ಫಿ / ಫೋಟೋ', d10: 'GST ಪ್ರಮಾಣಪತ್ರ', d11: 'ನಿಮ್ಮ ಪ್ಯಾನ್ ಕಾರ್ಡ್ ಮತ್ತು ಆಧಾರ್ ಕಾರ್ಡ್',
+      d12: 'ಸಹ-ಅರ್ಜಿದಾರರ ಪ್ಯಾನ್, ಆಧಾರ್, ಸೆಲ್ಫಿ', d13: 'ಪ್ರಾಪರ್ಟಿ ದಾಖಲೆಗಳು (ಮಾರಾಟ ಪತ್ರ ಅಥವಾ ಒಪ್ಪಂದ, ತೆರಿಗೆ ರಸೀದಿ)', wDir: 'ನಿರ್ದೇಶಕ', wDirs: 'ನಿರ್ದೇಶಕರು', wPar: 'ಪಾಲುದಾರ', wPars: 'ಪಾಲುದಾರರು',
+      o_BL: 'ಬಿಸಿನೆಸ್ ಲೋನ್', o_HL: 'ಹೋಮ್ ಲೋನ್', o_LAP: 'ಲೋನ್ ಅಗೇನ್ಸ್ಟ್ ಪ್ರಾಪರ್ಟಿ', o_WC: 'ವರ್ಕಿಂಗ್ ಕ್ಯಾಪಿಟಲ್', o_wcs: 'ಪ್ರಾಪರ್ಟಿ ಮೌಲ್ಯದ 150% ವರೆಗೆ', o_SAL: 'ನಾನು ಸಂಬಳದಾರ', o_Salaried: 'ಸಂಬಳದಾರ', o_Self: 'ಸ್ವಯಂ ಉದ್ಯೋಗಿ',
+      o_Proprietorship: 'ಪ್ರೊಪ್ರೈಟರ್‌ಶಿಪ್', o_Partnership: 'ಪಾರ್ಟ್ನರ್‌ಶಿಪ್', o_Pvt: 'ಪ್ರೈವೇಟ್ ಲಿಮಿಟೆಡ್', o_LLP: 'LLP', o_Residential: 'ವಸತಿ', o_Commercial: 'ವಾಣಿಜ್ಯ', o_Industrial: 'ಕೈಗಾರಿಕಾ', o_Plot: 'ನಿವೇಶನ / ಭೂಮಿ',
+      o_c750: '750 ಅಥವಾ ಹೆಚ್ಚು', o_Notsure: 'ಗೊತ್ತಿಲ್ಲ', o_none: 'ಇಲ್ಲ', o_b12: '1 ಅಥವಾ 2', o_b3: '3 ಅಥವಾ ಹೆಚ್ಚು', o_yes: 'ಹೌದು, ತೀರಿಸಲಾಗಿದೆ', o_not: 'ಇನ್ನೂ ಇಲ್ಲ', o_before: '{y} ಕ್ಕಿಂತ ಮೊದಲು'
+    }
+  };
+
+  var LANG = 'en';
+  function tt(k, o) { var s = (T[LANG] && T[LANG][k] !== undefined) ? T[LANG][k] : T.en[k]; if (s === undefined) return k; if (o) Object.keys(o).forEach(function (x) { s = s.split('{' + x + '}').join(o[x]); }); return s; }
+  var fontDone = {};
+  function loadFont(l) {
+    var f = FAMILY[l]; if (!f || fontDone[f]) return; fontDone[f] = 1;
+    var k = document.createElement('link'); k.rel = 'stylesheet'; k.href = 'https://fonts.googleapis.com/css2?family=' + f + ':wght@400;500;600;700&display=swap'; document.head.appendChild(k);
+  }
+  function money(v) {
+    var U = UN[LANG] || UN.en, lk = U.lk, cr = U.cr;
+    function ab(x) { return U.ab.replace('{x}', x); } function be(x) { return U.be.replace('{x}', x); }
+    var M = { '5-10L': '₹5–10 ' + lk, '10-25L': '₹10–25 ' + lk, '25-50L': '₹25–50 ' + lk, '50L-1Cr': '₹50 ' + lk + ' – 1 ' + cr, '1-5Cr': '₹1–5 ' + cr, '5Cr+': ab('₹5 ' + cr),
+      '1-3Cr': '₹1–3 ' + cr, '3Cr+': ab('₹3 ' + cr), 'Below 1 Cr': be('₹1 ' + cr), '1 - 5 Cr': '₹1–5 ' + cr, 'Above 5 Cr': ab('₹5 ' + cr), 'Below 650': be('650') };
+    return M[v];
+  }
+  /* option keys must match LG_AMOUNT_ / LG_VALUE_ in AIChat.gs; labels come from the language tables */
+  var KEYS = {
+    loanType: ['BL', 'HL', 'LAP', 'WC'], bandBL: ['Below 1 Cr', '1 - 5 Cr', 'Above 5 Cr', 'SAL'],
+    amountKey: ['5-10L', '10-25L', '25-50L', '50L-1Cr', '1-5Cr', '5Cr+'], employmentType: ['Salaried', 'Self-Employed'],
+    companyType: ['Proprietorship', 'Partnership', 'Pvt Ltd', 'LLP'], personCount: ['2', '3', '4', '5', '6', '7', '8', '9', '10'],
+    bandSE: ['Below 1 Cr', '1 - 5 Cr', 'Above 5 Cr'], propertyType: ['Residential', 'Commercial', 'Industrial', 'Plot / Land'],
+    valueKey: ['10-25L', '25-50L', '50L-1Cr', '1-3Cr', '3Cr+'], cibilBracket: ['Above 750', '700-749', '650-699', 'Below 650', 'Not sure'],
+    bounces: ['No', '1-2', '3+'], bounceCleared: ['Yes', 'No'], businessStart: null
+  };
+  var TK = { 'Salaried': 'o_Salaried', 'Self-Employed': 'o_Self', 'Pvt Ltd': 'o_Pvt', 'Plot / Land': 'o_Plot', 'SAL': 'o_SAL', 'Above 750': 'o_c750', 'Not sure': 'o_Notsure' };
+  function startYears() { var y = new Date().getFullYear(); return [String(y), String(y - 1), String(y - 2), String(y - 3), 'Before ' + (y - 3)]; }
+  function lab(g, v) {
+    if (g === 'businessStart') return /^Before/.test(v) ? tt('o_before', { y: v.replace('Before ', '') }) : v;
+    if (g === 'bounces') return tt(v === 'No' ? 'o_none' : v === '1-2' ? 'o_b12' : 'o_b3');
+    if (g === 'bounceCleared') return tt(v === 'Yes' ? 'o_yes' : 'o_not');
+    if (g === 'cibilBracket' && (v === '700-749' || v === '650-699')) return v.replace('-', '–');
+    var m = money(v); if (m) return m;
+    if (g === 'personCount') return v;
+    return tt(TK[v] || ('o_' + v));
+  }
+  var LOW_KEY = 'low', SAL_KEY = 'sal';
 
   var REF_LINK = (params.get('ref') || '').trim(), SAVED_REF = ls('vmw_partner_ref').trim();
   if (REF_LINK && REF_LINK !== SAVED_REF) { lsDel('vmw_partner_pname'); lsDel('vmw_partner_pmob'); }
@@ -200,28 +528,9 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   var PID = (params.get('pid') || '').trim();
   var LOAN_PARAM = String(params.get('loan') || '').trim().toUpperCase();
 
-  /* option keys must match LG_AMOUNT_ / LG_VALUE_ in AIChat.gs */
-  var OPTS = {
-    loanType: [['BL', 'Business Loan'], ['HL', 'Home Loan'], ['LAP', 'Loan Against Property'], ['WC', 'Working Capital', 'up to 150% of property value']],
-    bandBL: [['Below 1 Cr', 'Below ₹1 crore'], ['1 - 5 Cr', '₹1–5 crore'], ['Above 5 Cr', 'Above ₹5 crore'], ['SAL', "I'm salaried"]],
-    amountKey: [['5-10L', '₹5–10 lakh'], ['10-25L', '₹10–25 lakh'], ['25-50L', '₹25–50 lakh'], ['50L-1Cr', '₹50 lakh – 1 crore'], ['1-5Cr', '₹1–5 crore'], ['5Cr+', 'Above ₹5 crore']],
-    employmentType: [['Salaried', 'Salaried'], ['Self-Employed', 'Self-Employed']],
-    companyType: [['Proprietorship', 'Proprietorship'], ['Partnership', 'Partnership'], ['Pvt Ltd', 'Private Ltd'], ['LLP', 'LLP']],
-    personCount: ['2', '3', '4', '5', '6', '7', '8', '9', '10'].map(function (n) { return [n, n]; }),
-    bandSE: [['Below 1 Cr', 'Below ₹1 cr'], ['1 - 5 Cr', '₹1–5 cr'], ['Above 5 Cr', 'Above ₹5 cr']],
-    propertyType: [['Residential', 'Residential'], ['Commercial', 'Commercial'], ['Industrial', 'Industrial'], ['Plot / Land', 'Plot / land']],
-    valueKey: [['10-25L', '₹10–25 lakh'], ['25-50L', '₹25–50 lakh'], ['50L-1Cr', '₹50 lakh – 1 crore'], ['1-3Cr', '₹1–3 crore'], ['3Cr+', 'Above ₹3 crore']],
-    cibilBracket: [['Above 750', '750 or more'], ['700-749', '700–749'], ['650-699', '650–699'], ['Below 650', 'Below 650'], ['Not sure', 'Not sure']],
-    bounces: [['No', 'None'], ['1-2', '1 or 2'], ['3+', '3 or more']],
-    bounceCleared: [['Yes', 'Yes, cleared'], ['No', 'Not yet']],
-    businessStart: (function () { var y = new Date().getFullYear(); return [String(y), String(y - 1), String(y - 2), String(y - 3), 'Before ' + (y - 3)].map(function (t) { return [t, t]; }); })()
-  };
-  var LOW_GUIDE = 'For a turnover below ₹1 crore, instant business-loan lenders are usually the best fit: a quick eligibility check with minimal paperwork. Compare a few lenders and choose the best fit.';
-  var SAL_GUIDE = 'Business loans are for business owners. For a salaried person the quickest way is a personal loan from our instant lenders. Compare a few and choose the best fit.';
-
   var A = {};
-  var S = { pid: '', fromWA: false, contactDone: false, forceNew: false, firstName: '', mobileMasked: '', busy: false };
-  var T = ['companyName', 'pincode', 'state', 'propertyPincode', 'monthlyIncome', 'existingEmi', 'pan'];
+  var S = { pid: '', fromWA: false, contactDone: false, forceNew: false, firstName: '', mobileMasked: '', busy: false, contactP: null, last: null };
+  var T2 = ['companyName', 'pincode', 'state', 'propertyPincode', 'monthlyIncome', 'existingEmi', 'pan'];
   var TID = { companyName: 'f_companyName', pincode: 'f_pincode', state: 'f_state', propertyPincode: 'f_ppin', monthlyIncome: 'f_income', existingEmi: 'f_emi', pan: 'f_pan' };
 
   function val(id) { var el = $(id); return el ? String(el.value).trim() : ''; }
@@ -229,15 +538,38 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   function show(el, on) { if (typeof el === 'string') el = $(el); if (el) el.classList.toggle('hidden', !on); }
   function q(k) { return document.querySelector('[data-q="' + k + '"]'); }
 
+  /* ---------- language ---------- */
+  function applyStatic() {
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = tt(el.getAttribute('data-t')); });
+    document.querySelectorAll('[data-tp]').forEach(function (el) { el.setAttribute('placeholder', tt(el.getAttribute('data-tp'))); });
+    document.title = tt('title') + ' — VastMyWealth Digital';
+  }
+  function setLang(l, fromUser) {
+    if (!T[l]) l = 'en';
+    LANG = l; document.documentElement.lang = l; document.body.setAttribute('data-lang', l); loadFont(l);
+    document.querySelectorAll('#langs button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
+    lsSet('vmw_lang', l);
+    if (fromUser) { try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u.toString()); } catch (e) {} }
+    applyStatic(); build(); clearAllErr();
+    if (S.contactDone) refreshContactDone();
+    render();
+  }
+  (function () {
+    var box = $('langs');
+    box.innerHTML = LANGS.map(function (x) { return '<button type="button" data-l="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('');
+    box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setLang(b.dataset.l, true); });
+  })();
+
   function build() {
     document.querySelectorAll('.grp').forEach(function (g) {
-      var k = g.getAttribute('data-k'), og = g.getAttribute('data-g') || k;
-      g.innerHTML = OPTS[og].map(function (o) {
-        return '<label class="opt"><input type="radio" name="' + og + '" value="' + esc(o[0]) + '"><span><i style="font-style:normal">' + esc(o[1]) + (o[2] ? '<small>' + esc(o[2]) + '</small>' : '') + '</i></span></label>';
+      var og = g.getAttribute('data-g') || g.getAttribute('data-k'), keys = KEYS[og] || startYears();
+      g.innerHTML = keys.map(function (v) {
+        var sub = (og === 'loanType' && v === 'WC') ? '<small>' + esc(tt('o_wcs')) + '</small>' : '';
+        return '<label class="opt"><input type="radio" name="' + og + '" value="' + esc(v) + '"><span><i style="font-style:normal">' + esc(lab(og, v)) + sub + '</i></span></label>';
       }).join('');
-      g.addEventListener('change', function (e) { if (e.target.matches('input[type=radio]')) onPick(k, e.target.value); });
+      if (!g._wired) { g._wired = 1; g.addEventListener('change', function (e) { if (e.target.matches('input[type=radio]')) onPick(g.getAttribute('data-k'), e.target.value); }); }
     });
-    var sl = $('stList'); ((VMW.lists && VMW.lists.states) || []).forEach(function (s) { var o = document.createElement('option'); o.value = s; sl.appendChild(o); });
+    var sl = $('stList'); if (!sl.children.length) ((VMW.lists && VMW.lists.states) || []).forEach(function (s) { var o = document.createElement('option'); o.value = s; sl.appendChild(o); });
   }
   function setRadio(group, v) { var els = document.querySelectorAll('input[name="' + group + '"]'); for (var i = 0; i < els.length; i++) els[i].checked = (els[i].value === v); }
   function bl() { return A.loanType === 'BL'; }
@@ -262,9 +594,9 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   function render() {
     var rb = $('routeBox'); route = null; rb.classList.add('hidden');
     show(q('bandBL'), bl());
-    if (bl() && A.band === 'SAL') route = { page: 'instant.html', seg: 'PL', text: SAL_GUIDE };
-    else if (bl() && A.band === 'Below 1 Cr') route = { page: 'instant.html', seg: 'BL', text: LOW_GUIDE };
-    if (route) { rb.innerHTML = '<b>Our suggestion</b><br>' + esc(route.text) + '<br><button type="button" class="btn sm gold" id="routeGo">See instant lenders</button>'; rb.classList.remove('hidden'); }
+    if (bl() && A.band === 'SAL') route = { page: 'instant.html', seg: 'PL', text: tt('sal') };
+    else if (bl() && A.band === 'Below 1 Cr') route = { page: 'instant.html', seg: 'BL', text: tt('low') };
+    if (route) { rb.innerHTML = '<b>' + esc(tt('sug')) + '</b><br>' + esc(route.text) + '<br><button type="button" class="btn sm gold" id="routeGo">' + esc(tt('instB')) + '</button>'; rb.classList.remove('hidden'); }
     var go = !!A.loanType && !(bl() && !A.band) && !route;
     show('body', go);
     show(q('employmentType'), go && (A.loanType === 'LAP' || A.loanType === 'HL'));
@@ -272,7 +604,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     var biz = go && isSE(), startup = biz && isStartupYear(A.businessStart), more = go && !startup;
     show('cBiz', biz);
     show(q('personCount'), biz && needsCount());
-    $('pcLabel').textContent = A.companyType === 'Pvt Ltd' ? 'Number of directors' : 'Number of partners';
+    $('pcLabel').textContent = tt(A.companyType === 'Pvt Ltd' ? 'qDir' : 'qPar');
     show(q('bandSE'), biz && !bl());
     show('startupBox', startup);
     show('cProp', more && secured());
@@ -284,9 +616,9 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     var adv = $('bounceBox');
     if (more && A.bounces && A.bounces !== 'No' && A.bounceCleared === 'No') {
       adv.classList.remove('hidden');
-      adv.innerHTML = bl() ? 'With bounced payments still pending, an unsecured business loan is hard to move forward. If you own a property, a <b>Loan Against Property</b> is often easier for lenders to consider.<br><button type="button" class="btn sm gold" id="swLap">Switch to Loan Against Property</button>' : 'Thanks for being upfront. Lenders will want those dues settled, so please clear them as soon as you can. We will flag it for our advisor.';
+      adv.innerHTML = bl() ? esc(tt('bnBL')) + '<br><button type="button" class="btn sm gold" id="swLap">' + esc(tt('bnBLb')) + '</button>' : esc(tt('bnOt'));
     } else adv.classList.add('hidden');
-    $('incLabel').textContent = isSE() ? 'Monthly business income (₹)' : 'Monthly net income (₹)';
+    $('incLabel').textContent = tt(isSE() ? 'inc2' : 'inc1');
     show('bar', more && S.contactDone);
     setRadio('loanType', A.loanType || ''); setRadio('bandBL', A.band || ''); setRadio('bandSE', A.band || '');
     ['amountKey', 'employmentType', 'companyType', 'personCount', 'businessStart', 'propertyType', 'valueKey', 'cibilBracket', 'bounces', 'bounceCleared'].forEach(function (k) { setRadio(k, A[k] || ''); });
@@ -313,60 +645,78 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   VMW.wireDigits($('g_mobile'), 10); VMW.wireDigits($('f_pincode'), 6); VMW.wireDigits($('f_ppin'), 6);
   VMW.wireAmount($('f_income')); VMW.wireAmount($('f_emi'));
   $('f_pan').addEventListener('input', function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
-  var saveT = null;
-  T.forEach(function (k) { var el = $(TID[k]); el.addEventListener('input', function () { clearErr(k); }); el.addEventListener('blur', function () { if (k !== 'pan') saveDraft(k); }); });
+  T2.forEach(function (k) { var el = $(TID[k]); el.addEventListener('input', function () { clearErr(k); }); el.addEventListener('blur', function () { if (k !== 'pan') saveDraft(k); }); });
   ['g_name', 'g_mobile', 'g_email', 'g_consent', 'f_consent'].forEach(function (id) { $(id).addEventListener('input', function () { clearErr(id); }); $(id).addEventListener('change', function () { clearErr(id); }); });
 
   function setErr(k, msg) { var e = document.querySelector('[data-e="' + k + '"]'); if (!e) return; e.textContent = msg; e.classList.remove('hidden'); (e.closest('.q') || e.parentNode).classList.add('bad-f'); }
   function clearErr(k) { var e = document.querySelector('[data-e="' + k + '"]'); if (!e) return; e.classList.add('hidden'); (e.closest('.q') || e.parentNode).classList.remove('bad-f'); }
   function clearAllErr() { document.querySelectorAll('.err').forEach(function (e) { e.classList.add('hidden'); }); document.querySelectorAll('.bad-f').forEach(function (e) { e.classList.remove('bad-f'); }); }
 
-  /* ---------- contact ---------- */
+  /* ---------- contact: the page opens the questions at once; the details are saved in the background ---------- */
   function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+  var CD = { name: '', mob: '', email: '', extra: false };
+  function refreshContactDone() {
+    var d = $('contactDone'); if (d.classList.contains('hidden')) return;
+    d.innerHTML = '✓ <b>' + esc(CD.name || tt('saved2')) + '</b> · ' + esc(CD.mob) + ' · ' + esc(CD.email) + (CD.extra ? '<br><span class="hint">' + esc(tt('welcome')) + '</span>' : '');
+  }
   function contactSummary(name, mob, email, extra) {
-    $('rest').classList.remove('lock'); $('contactForm').classList.add('hidden');
-    var d = $('contactDone'); d.classList.remove('hidden');
-    d.innerHTML = '✓ <b>' + esc(name || 'Details saved') + '</b> · ' + esc(mob) + ' · ' + esc(email) + (extra || '');
+    CD = { name: name, mob: mob, email: email, extra: !!extra };
+    $('rest').classList.remove('lock'); $('contactForm').classList.add('hidden'); $('existBox').classList.add('hidden');
+    $('contactDone').classList.remove('hidden'); refreshContactDone();
     S.contactDone = true; render();
+  }
+  function relock(msg) {
+    S.contactDone = false; $('rest').classList.add('lock'); $('contactDone').classList.add('hidden'); $('contactForm').classList.remove('hidden');
+    var g = $('g_error'); g.textContent = msg; g.classList.remove('hidden'); render();
+    $('cContact').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function saveContact(auto) {
     if (S.busy) return;
     clearAllErr();
     var name = val('g_name').replace(/\s+/g, ' '), mobile = VMW.mobile10(val('g_mobile')), email = val('g_email').toLowerCase(), ok = true;
-    if (!S.fromWA && name.length < 2) { setErr('g_name', 'Please enter your full name.'); ok = false; }
-    if (!S.fromWA && !/^[6-9]\d{9}$/.test(mobile)) { setErr('g_mobile', 'Enter a valid 10-digit mobile number.'); ok = false; }
-    if (!validEmail(email)) { setErr('g_email', 'Enter a valid email address.'); ok = false; }
-    if (!$('g_consent').checked) { setErr('g_consent', 'Please tick the box to continue.'); ok = false; }
+    if (!S.fromWA && name.length < 2) { setErr('g_name', tt('eName')); ok = false; }
+    if (!S.fromWA && !/^[6-9]\d{9}$/.test(mobile)) { setErr('g_mobile', tt('eMob')); ok = false; }
+    if (!validEmail(email)) { setErr('g_email', tt('eEmail')); ok = false; }
+    if (!$('g_consent').checked) { setErr('g_consent', tt('eCons')); ok = false; }
     if (!ok) return;
-    S.busy = true; $('g_next').disabled = true; $('g_next').textContent = 'Saving…';
-    function done() { S.busy = false; $('g_next').disabled = false; $('g_next').textContent = 'Save and continue'; }
-    VMW.post({ action: 'largeLoanContact', pid: S.pid, name: S.fromWA ? '' : name, mobile: S.fromWA ? '' : mobile, email: email, consent: true,
+    $('g_error').classList.add('hidden');
+    S.last = { name: name, mobile: mobile, email: email };
+    S.firstName = (name || S.firstName).split(' ')[0]; rememberContact();
+    contactSummary(S.firstName, S.fromWA ? S.mobileMasked : mobile, email);   // the questions open now; the save runs behind them
+    if (!auto) $('rest').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    sendContact();
+  }
+  function sendContact() {
+    var c = S.last; S.busy = true;
+    S.contactP = VMW.post({ action: 'largeLoanContact', pid: S.pid, name: S.fromWA ? '' : c.name, mobile: S.fromWA ? '' : c.mobile, email: c.email, consent: true,
       partnerCode: REF, attr: ATTR, forceNew: !!S.forceNew, source: S.fromWA ? 'WhatsApp' : 'Website form' }, { timeout: 30000 })
       .then(function (r) {
-        done();
-        if (!r || !r.success) { var g = $('g_error'); g.textContent = (r && (r.message || r.error)) || 'We could not save your details. Please try again.'; g.classList.remove('hidden'); return; }
+        S.busy = false;
+        if (!r || !r.success) return relock((r && (r.message || r.error)) || tt('eSave'));
         if (r.existing && !S.forceNew) return existing(r.existing);
-        S.pid = r.pid; S.firstName = (name || S.firstName).split(' ')[0]; rememberContact();
+        S.pid = r.pid;
         if (!ls('vmw_mela_in')) { try { if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
         dl('vmw_large_loan_contact');
-        try { history.replaceState(null, '', location.pathname + '?pid=' + encodeURIComponent(S.pid) + (REF ? '&ref=' + encodeURIComponent(REF) : '') + (LOAN_PARAM ? '&loan=' + LOAN_PARAM : '')); } catch (e) {}
-        contactSummary(S.firstName, S.fromWA ? S.mobileMasked : mobile, email);
-        if (!auto) $('rest').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try { history.replaceState(null, '', location.pathname + '?pid=' + encodeURIComponent(S.pid) + (REF ? '&ref=' + encodeURIComponent(REF) : '') + (LOAN_PARAM ? '&loan=' + LOAN_PARAM : '') + '&lang=' + LANG); } catch (e) {}
         saveDraft('contact');
       })
-      .catch(function (e) { done(); var g = $('g_error'); g.textContent = VMW.errMsg(e) + ' Your details are still filled in. Tap the button again.'; g.classList.remove('hidden'); });
+      .catch(function () { S.busy = false; relock(tt('eNet')); });
   }
   $('g_next').addEventListener('click', function () { saveContact(false); });
   function existing(ex) {
-    $('contactForm').classList.add('hidden'); $('rest').classList.add('lock'); show('bar', false);
+    $('contactForm').classList.add('hidden'); $('contactDone').classList.add('hidden'); $('rest').classList.add('lock'); S.contactDone = false; render();
     var b = $('existBox'); b.classList.remove('hidden');
-    b.innerHTML = '<b>You already have an application with us.</b><br>A ' + esc(VMW.productLabel(ex.product || '')) + ' application already exists for this mobile number. You can continue it and upload documents, or start a separate new one.' +
-      '<a class="btn gold sm" style="margin-top:10px;margin-right:8px" href="' + esc(ex.leadId ? VMW.leadLink({ leadId: ex.leadId, product: ex.product, ref: REF }) : 'apply.html') + '">Continue my application</a>' +
-      '<button type="button" class="btn ghost sm" id="existNew">Start a new one anyway</button>';
-    $('existNew').addEventListener('click', function () { S.forceNew = true; b.classList.add('hidden'); $('rest').classList.remove('lock'); if (S.contactDone) { render(); } else { $('contactForm').classList.remove('hidden'); saveContact(false); } });
+    b.innerHTML = '<b>' + esc(tt('exT')) + '</b><br>' + esc(tt('exX')) + '<br>' +
+      '<a class="btn gold sm" style="margin-right:8px" href="' + esc(ex.leadId ? VMW.leadLink({ leadId: ex.leadId, product: ex.product, ref: REF }) : 'apply.html') + '">' + esc(tt('exC')) + '</a>' +
+      '<button type="button" class="btn ghost sm" id="existNew">' + esc(tt('exN')) + '</button>';
+    $('existNew').addEventListener('click', function () {
+      S.forceNew = true; b.classList.add('hidden');
+      if (S.last) { contactSummary(S.firstName, S.fromWA ? S.mobileMasked : S.last.mobile, S.last.email); sendContact(); }
+      else { $('contactForm').classList.remove('hidden'); $('rest').classList.remove('lock'); }
+    });
   }
 
-  /* ---------- draft autosave (PAN is never saved) ---------- */
+  /* ---------- draft autosave: one request at a time, always the latest answers; PAN is never saved ---------- */
   function formObj(withPan) {
     var secure = secured(), se = isSE(), np = se && needsCount();
     var f = {
@@ -380,84 +730,93 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     if (withPan) f.pan = val('f_pan').toUpperCase();
     return f;
   }
+  var saveT = null, inflight = false, again = false, lastWhy = '';
   function saveDraft(why) {
-    if (!S.pid || !S.contactDone || !prod()) return;
-    clearTimeout(saveT);
-    saveT = setTimeout(function () {
-      var st = $('saved');
-      VMW.post({ action: 'largeLoanSave', pid: S.pid, product: prod(), step: String(why || ''), form: formObj(false) }, { timeout: 20000 })
-        .then(function () { st.classList.add('on'); setTimeout(function () { st.classList.remove('on'); }, 1300); }).catch(function () {});
-    }, 500);
+    lastWhy = String(why || '');
+    if (!S.contactDone || !prod()) return;
+    clearTimeout(saveT); saveT = setTimeout(flushDraft, 350);
+  }
+  function flushDraft() {
+    if (!S.pid || !S.contactDone || !prod()) return;   // the id arrives with the contact reply, which then calls this again
+    if (inflight) { again = true; return; }
+    inflight = true; var st = $('saved');
+    function end() { inflight = false; if (again) { again = false; flushDraft(); } }
+    VMW.post({ action: 'largeLoanSave', pid: S.pid, product: prod(), step: lastWhy, form: formObj(false) }, { timeout: 20000 })
+      .then(function (r) { if (r && r.success) { st.textContent = tt('saved'); st.classList.add('on'); setTimeout(function () { st.classList.remove('on'); }, 1100); } end(); }, end);
   }
 
   /* ---------- submit ---------- */
   function validate() {
     clearAllErr(); var bad = [], se = isSE();
-    function e(k, m) { setErr(k, m); bad.push(k); }
-    if (!A.loanType) e('loanType', 'Please choose what you need.');
-    if (bl() && !A.band) e('bandBL', 'Please choose your turnover.');
-    if (!A.amountKey) e('amountKey', 'Please choose the loan amount.');
-    if (!bl() && !isWC() && !A.employmentType) e('employmentType', 'Please choose Salaried or Self-Employed.');
+    function e(k, m) { setErr(k, tt(m)); bad.push(k); }
+    if (!A.loanType) e('loanType', 'eType');
+    if (bl() && !A.band) e('bandBL', 'eBandBL');
+    if (!A.amountKey) e('amountKey', 'eAmt');
+    if (!bl() && !isWC() && !A.employmentType) e('employmentType', 'eEmp');
     if (se) {
-      if (!A.companyType) e('companyType', 'Please choose the type of business.');
-      if (needsCount() && !A.personCount) e('personCount', 'Please choose the number.');
-      if (!A.businessStart) e('businessStart', 'Please choose the year the business started.');
-      if (!bl() && !A.band) e('bandSE', "Please choose last year's turnover.");
+      if (!A.companyType) e('companyType', 'eCo');
+      if (needsCount() && !A.personCount) e('personCount', 'eCnt');
+      if (!A.businessStart) e('businessStart', 'eStart');
+      if (!bl() && !A.band) e('bandSE', 'eBandSE');
     }
-    if (secured()) { if (!A.propertyType) e('propertyType', 'Please choose the property type.'); if (!A.valueKey) e('valueKey', 'Please choose the approximate property value.'); }
-    if (!A.cibilBracket) e('cibilBracket', 'Please choose your CIBIL score range.');
-    if (!A.bounces) e('bounces', 'Please choose an option.');
-    if (A.bounces && A.bounces !== 'No' && !A.bounceCleared) e('bounceCleared', 'Please tell us if the payments are cleared.');
-    if (se && val('f_companyName').length < 2) e('companyName', 'Please enter the business name.');
-    if (!/^[1-9]\d{5}$/.test(VMW.digits(val('f_pincode')))) e('pincode', 'Enter a valid 6-digit PIN code.');
-    if (!VMW.canonicalState(val('f_state'))) e('state', 'Please pick your state from the list.');
-    if (secured() && !/^[1-9]\d{5}$/.test(VMW.digits(val('f_ppin')))) e('propertyPincode', 'Enter the property PIN code.');
-    if (!(parseFloat(num('f_income')) > 0)) e('monthlyIncome', 'Enter your monthly income.');
-    if (num('f_emi') === '') e('existingEmi', 'Enter your EMIs, or 0 if none.');
-    if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(val('f_pan').toUpperCase())) e('pan', 'Enter a valid PAN, like ABCDE1234F.');
-    if (!$('f_consent').checked) e('f_consent', 'Please tick the consent box to submit.');
+    if (secured()) { if (!A.propertyType) e('propertyType', 'ePT'); if (!A.valueKey) e('valueKey', 'ePV'); }
+    if (!A.cibilBracket) e('cibilBracket', 'eCib');
+    if (!A.bounces) e('bounces', 'eBn');
+    if (A.bounces && A.bounces !== 'No' && !A.bounceCleared) e('bounceCleared', 'eBc');
+    if (se && val('f_companyName').length < 2) e('companyName', 'eCoN');
+    if (!/^[1-9]\d{5}$/.test(VMW.digits(val('f_pincode')))) e('pincode', 'ePin');
+    if (!VMW.canonicalState(val('f_state'))) e('state', 'eSt');
+    if (secured() && !/^[1-9]\d{5}$/.test(VMW.digits(val('f_ppin')))) e('propertyPincode', 'ePPin');
+    if (!(parseFloat(num('f_income')) > 0)) e('monthlyIncome', 'eInc');
+    if (num('f_emi') === '') e('existingEmi', 'eEmi');
+    if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(val('f_pan').toUpperCase())) e('pan', 'ePan');
+    if (!$('f_consent').checked) e('f_consent', 'eC2');
     if (bad.length) { var first = document.querySelector('[data-e="' + bad[0] + '"]'); if (first) (first.closest('.q') || first).scrollIntoView({ behavior: 'smooth', block: 'center' }); return null; }
     var f = formObj(true); f.state = VMW.canonicalState(val('f_state'));
     return f;
   }
   $('submitBtn').addEventListener('click', function () {
-    if (S.busy) return; $('formError').classList.add('hidden');
+    if (S.busy && !S.pid) { /* contact still saving: wait below */ }
     var f = validate(); if (!f) return;
-    S.busy = true; var b = $('submitBtn'); b.disabled = true; b.textContent = 'Submitting…';
-    function done() { S.busy = false; b.disabled = false; b.textContent = 'Submit application'; }
-    VMW.post({ action: 'largeLoanSubmit', pid: S.pid, product: prod(), form: f, partnerCode: REF, attr: ATTR, forceNew: !!S.forceNew }, { timeout: 90000 })
-      .then(function (d) {
+    if (S.submitting) return; S.submitting = true;
+    $('formError').classList.add('hidden');
+    var b = $('submitBtn'); b.disabled = true; b.textContent = tt('submitting');
+    function done() { S.submitting = false; b.disabled = false; b.textContent = tt('submit'); }
+    function fail(m) { done(); var fe = $('formError'); fe.textContent = m; fe.classList.remove('hidden'); fe.scrollIntoView({ block: 'center' }); }
+    Promise.resolve(S.contactP).then(function () {
+      if (!S.contactDone || !S.pid) { done(); return; }   // the contact save was refused: the page already explained why
+      return VMW.post({ action: 'largeLoanSubmit', pid: S.pid, product: prod(), form: f, partnerCode: REF, attr: ATTR, forceNew: !!S.forceNew }, { timeout: 90000 }).then(function (d) {
         done();
         if (!d || !d.success) {
           if (d && d.error === 'duplicate_customer') { window.scrollTo(0, 0); return existing({ leadId: d.existingLeadId, product: d.existingProduct }); }
-          var fe = $('formError'); fe.textContent = (d && (d.message || d.error)) || 'We could not save your application. Please try again.'; fe.classList.remove('hidden'); fe.scrollIntoView({ block: 'center' }); return;
+          return fail((d && (d.message || d.error)) || tt('eSub'));
         }
         showAck(d, f);
-      })
-      .catch(function (e) { done(); var fe = $('formError'); fe.textContent = VMW.errMsg(e) + ' Your answers are still here. Tap Submit again.'; fe.classList.remove('hidden'); });
+      });
+    }).catch(function () { fail(tt('eNet') + ' ' + tt('eKeep')); });
   });
 
   function docLists(f) {
     var SE = f.employmentType === 'Self-Employed', ct = f.companyType, now = [], later = [];
-    var companyN = Math.min(10, Math.max(2, parseInt(f.personCount, 10) || 2)), noun = ct === 'Pvt Ltd' ? 'director' : 'partner';
+    var n = Math.min(10, Math.max(2, parseInt(f.personCount, 10) || 2)), dir = ct === 'Pvt Ltd';
     var secured = f.loanType === 'LAP' || f.loanType === 'HL';
     if (!SE) {
-      now.push('PAN card', 'Aadhaar card', 'Bank statement, last 6 months (PDF)');
-      later.push('Your selfie / photo', 'Salary slips, last 3 months', 'Residence proof (utility bill or rent agreement)');
+      now.push(tt('d1'), tt('d2'), tt('d3'));
+      later.push(tt('d4'), tt('d5'), tt('d6'));
     } else if (ct === 'Partnership' || ct === 'LLP' || ct === 'Pvt Ltd') {
-      now.push('PAN card and Aadhaar card of each of the ' + companyN + ' ' + noun + 's', 'Current account statement, last 6 months (PDF)');
-      later.push('Selfie / photo of each ' + noun, 'GST certificate');
+      now.push(tt('d7', { n: n, w: tt(dir ? 'wDirs' : 'wPars') }), tt('d8'));
+      later.push(tt('d9', { w: tt(dir ? 'wDir' : 'wPar') }), tt('d10'));
     } else {
-      now.push('Your PAN card and Aadhaar card', 'Current account statement, last 6 months (PDF)');
-      later.push('Your selfie / photo', 'Co-applicant PAN, Aadhaar and selfie', 'GST certificate');
+      now.push(tt('d11'), tt('d8'));
+      later.push(tt('d4'), tt('d12'), tt('d10'));
     }
-    if (secured) later.push('Property papers (sale deed or agreement, tax receipt)');
+    if (secured) later.push(tt('d13'));
     return { now: now, later: later };
   }
   function showAck(d, f) {
     var p = d.product || prod(), l = docLists({ loanType: prod(), employmentType: f.employmentType, companyType: f.companyType, personCount: f.personCount });
-    $('ackId').textContent = 'Application ID: ' + d.leadId;
-    $('ackSub').textContent = 'Thank you' + (S.firstName ? ', ' + S.firstName : '') + '. Our advisor will call you soon. To speed things up, upload your documents now.';
+    $('ackId').textContent = tt('ackId') + ': ' + d.leadId;
+    $('ackSub').textContent = tt('thanks') + (S.firstName ? ', ' + S.firstName : '') + '. ' + tt('ackSub');
     $('docNow').innerHTML = l.now.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     $('docLater').innerHTML = l.later.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     show('laterHead', !!l.later.length);
@@ -466,8 +825,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     dl('vmw_large_loan_submit'); try { if (window.fbq) fbq('trackCustom', 'LargeLoanSubmit'); } catch (e) {}
   }
 
-  /* ---------- start ---------- */
-  function ready() { show('loading', false); show('app', true); render(); }
+  /* ---------- start: the page is drawn at once; nothing waits for the server ---------- */
   function fillDraft(dr) {
     var f = dr.form || {};
     if (dr.product) A.loanType = (dr.product === 'LAP' && f.variant) ? 'WC' : dr.product;
@@ -479,26 +837,38 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   function validStored() { return ls('vmw_c_name').length > 1 && /^[6-9]\d{9}$/.test(VMW.mobile10(ls('vmw_c_mobile'))) && validEmail(ls('vmw_c_email')); }
   function setLoanParam() { if (['BL', 'LAP', 'HL', 'WC'].indexOf(LOAN_PARAM) !== -1 && !A.loanType) { A.loanType = LOAN_PARAM; if (LOAN_PARAM === 'BL' || LOAN_PARAM === 'WC') A.employmentType = 'Self-Employed'; } }
   function fresh() {
+    show('qName', true); show('qMobile', true);
+    $('contactDone').classList.add('hidden'); $('contactForm').classList.remove('hidden');
     $('g_name').value = ls('vmw_c_name'); $('g_mobile').value = ls('vmw_c_mobile'); $('g_email').value = ls('vmw_c_email');
-    setLoanParam(); ready();
+    setLoanParam(); render();
     if (params.get('e') === '1' && ls('vmw_mela_in') === '1' && validStored()) { $('g_consent').checked = true; saveContact(true); }
   }
   function boot() {
     if (VMW.loadLists) VMW.loadLists('states');
-    build();
-    if (!PID) return fresh();
+    var pick = (params.get('lang') || ls('vmw_lang') || 'en').toLowerCase();
+    setLang(T[pick] ? pick : 'en', false);
+    if (!PID) {
+      fresh();
+      VMW.post({ action: 'largeLoanLoad', pid: 'warm' }, { timeout: 20000 }).catch(function () {});   // wakes the server while the person reads the form
+      return;
+    }
+    // Link with an id (WhatsApp / reminder): draw the form now, fill in the saved details when they arrive
+    show('qName', false); show('qMobile', false); $('contactForm').classList.add('hidden');
+    var d = $('contactDone'); d.classList.remove('hidden'); d.textContent = tt('loadingD'); setLoanParam(); render();
     VMW.post({ action: 'largeLoanLoad', pid: PID }, { timeout: 30000 }).then(function (r) {
       if (!r || !r.success || !r.found) return fresh();
       if (r.stage === 'Submitted' && r.leadId) { location.replace(VMW.leadLink({ leadId: r.leadId, product: r.product, ref: REF })); return; }
       S.pid = PID; S.firstName = r.firstName || ''; S.fromWA = !!r.fromWhatsApp; S.mobileMasked = r.mobileMasked || '';
       if (!REF && r.partnerCode) { REF = r.partnerCode; lsSet('vmw_partner_ref', REF); }
       fillDraft(r.draft || {}); setLoanParam();
-      if (S.fromWA) { show('qName', false); show('qMobile', false); }
-      else { $('g_name').value = r.name || r.firstName || ''; if (/^\d{10}$/.test(String(r.mobile || ''))) $('g_mobile').value = r.mobile; }
-      ready();
       if (r.consented && r.hasEmail) {
         var hasDraft = Object.keys((r.draft || {}).form || {}).length > 0;
-        contactSummary(r.firstName, r.mobileMasked || '', r.emailMasked || '', hasDraft ? '<br><span class="hint">Welcome back. Your answers are saved.</span>' : '');
+        contactSummary(r.firstName, r.mobileMasked || '', r.emailMasked || '', hasDraft);
+      } else {
+        d.classList.add('hidden'); $('contactForm').classList.remove('hidden');
+        show('qName', !S.fromWA); show('qMobile', !S.fromWA);
+        if (!S.fromWA) $('g_name').value = r.firstName || '';
+        render();
       }
     }).catch(function () { fresh(); });
   }
