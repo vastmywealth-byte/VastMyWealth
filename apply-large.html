@@ -548,7 +548,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     if (!T[l]) l = 'en';
     LANG = l; document.documentElement.lang = l; document.body.setAttribute('data-lang', l); loadFont(l);
     document.querySelectorAll('#langs button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
-    lsSet('vmw_lang', l);
+    if (fromUser) lsSet('vmw_lang', l);
     if (fromUser) { try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u.toString()); } catch (e) {} }
     applyStatic(); build(); clearAllErr();
     if (S.contactDone) refreshContactDone();
@@ -674,7 +674,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     if (S.busy) return;
     clearAllErr();
     var name = val('g_name').replace(/\s+/g, ' '), mobile = VMW.mobile10(val('g_mobile')), email = val('g_email').toLowerCase(), ok = true;
-    if (!S.fromWA && name.length < 2) { setErr('g_name', tt('eName')); ok = false; }
+    if (name.length < 2) { setErr('g_name', tt('eName')); ok = false; }
     if (!S.fromWA && !/^[6-9]\d{9}$/.test(mobile)) { setErr('g_mobile', tt('eMob')); ok = false; }
     if (!validEmail(email)) { setErr('g_email', tt('eEmail')); ok = false; }
     if (!$('g_consent').checked) { setErr('g_consent', tt('eCons')); ok = false; }
@@ -688,7 +688,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   }
   function sendContact() {
     var c = S.last; S.busy = true;
-    S.contactP = VMW.post({ action: 'largeLoanContact', pid: S.pid, name: S.fromWA ? '' : c.name, mobile: S.fromWA ? '' : c.mobile, email: c.email, consent: true,
+    S.contactP = VMW.post({ action: 'largeLoanContact', pid: S.pid, name: c.name, mobile: S.fromWA ? '' : c.mobile, email: c.email, consent: true, lang: LANG,
       partnerCode: REF, attr: ATTR, forceNew: !!S.forceNew, source: S.fromWA ? 'WhatsApp' : 'Website form' }, { timeout: 30000 })
       .then(function (r) {
         S.busy = false;
@@ -741,7 +741,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     if (inflight) { again = true; return; }
     inflight = true; var st = $('saved');
     function end() { inflight = false; if (again) { again = false; flushDraft(); } }
-    VMW.post({ action: 'largeLoanSave', pid: S.pid, product: prod(), step: lastWhy, form: formObj(false) }, { timeout: 20000 })
+    VMW.post({ action: 'largeLoanSave', pid: S.pid, product: prod(), step: lastWhy, lang: LANG, form: formObj(false) }, { timeout: 20000 })
       .then(function (r) { if (r && r.success) { st.textContent = tt('saved'); st.classList.add('on'); setTimeout(function () { st.classList.remove('on'); }, 1100); } end(); }, end);
   }
 
@@ -785,7 +785,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     function fail(m) { done(); var fe = $('formError'); fe.textContent = m; fe.classList.remove('hidden'); fe.scrollIntoView({ block: 'center' }); }
     Promise.resolve(S.contactP).then(function () {
       if (!S.contactDone || !S.pid) { done(); return; }   // the contact save was refused: the page already explained why
-      return VMW.post({ action: 'largeLoanSubmit', pid: S.pid, product: prod(), form: f, partnerCode: REF, attr: ATTR, forceNew: !!S.forceNew }, { timeout: 90000 }).then(function (d) {
+      return VMW.post({ action: 'largeLoanSubmit', pid: S.pid, product: prod(), lang: LANG, form: f, partnerCode: REF, attr: ATTR, forceNew: !!S.forceNew }, { timeout: 90000 }).then(function (d) {
         done();
         if (!d || !d.success) {
           if (d && d.error === 'duplicate_customer') { window.scrollTo(0, 0); return existing({ leadId: d.existingLeadId, product: d.existingProduct }); }
@@ -847,13 +847,15 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     if (VMW.loadLists) VMW.loadLists('states');
     var pick = (params.get('lang') || ls('vmw_lang') || 'en').toLowerCase();
     setLang(T[pick] ? pick : 'en', false);
+    // The language was already chosen on WhatsApp (it comes with the link): no second choice here. Website visitors still see the chips.
+    if (params.get('lang') && T[pick]) { lsSet('vmw_lang', pick); $('langs').classList.add('hidden'); }
     if (!PID) {
       fresh();
       VMW.post({ action: 'largeLoanLoad', pid: 'warm' }, { timeout: 20000 }).catch(function () {});   // wakes the server while the person reads the form
       return;
     }
     // Link with an id (WhatsApp / reminder): draw the form now, fill in the saved details when they arrive
-    show('qName', false); show('qMobile', false); $('contactForm').classList.add('hidden');
+    show('qMobile', false); $('contactForm').classList.add('hidden');
     var d = $('contactDone'); d.classList.remove('hidden'); d.textContent = tt('loadingD'); setLoanParam(); render();
     VMW.post({ action: 'largeLoanLoad', pid: PID }, { timeout: 30000 }).then(function (r) {
       if (!r || !r.success || !r.found) return fresh();
@@ -866,7 +868,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
         contactSummary(r.firstName, r.mobileMasked || '', r.emailMasked || '', hasDraft);
       } else {
         d.classList.add('hidden'); $('contactForm').classList.remove('hidden');
-        show('qName', !S.fromWA); show('qMobile', !S.fromWA);
+        show('qName', true); show('qMobile', !S.fromWA);   // WhatsApp customers type their own name; their number is already known
         if (!S.fromWA) $('g_name').value = r.firstName || '';
         render();
       }
