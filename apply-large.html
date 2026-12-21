@@ -104,6 +104,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
           <div class="q" id="qMobile"><label for="g_mobile" data-t="mobile"></label><input class="t" id="g_mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"><div class="err hidden" data-e="g_mobile"></div></div>
           <div class="q" id="qEmail"><label for="g_email" data-t="email"></label><input class="t" id="g_email" type="email" autocomplete="email"><div class="err hidden" data-e="g_email"></div></div>
         </div>
+        <div id="emailSug" class="note warn hidden" style="margin:0 0 12px"></div>
         <div class="q"><label class="chk"><input type="checkbox" id="g_consent"><span data-t="c1"></span></label><div class="err hidden" data-e="g_consent"></div></div>
         <div class="err hidden" id="g_error" style="margin-bottom:8px"></div>
         <button type="button" class="btn" id="g_next" data-t="save"></button>
@@ -212,6 +213,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
   };
   var T = {
     en: {
+      sugT: 'Did you mean {e}?', sugY: 'Yes, use this', sugN: 'No, keep mine',
       title: 'Business, property & home loans', sub: 'One short form, about 2 minutes. Tap your answers first, then type a few details at the end.',
       s1: '1 · Your details', name: 'Full name', mobile: 'Mobile number', email: 'Email ID',
       c1: 'I agree that Vast Wealth Advisors Pvt Ltd may save these details and contact me about my loan enquiry.', save: 'Save and continue', saving: 'Saving…', loadingD: 'Loading your details…',
@@ -247,6 +249,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
       o_c750: '750 or more', o_Notsure: 'Not sure', o_none: 'None', o_b12: '1 or 2', o_b3: '3 or more', o_yes: 'Yes, cleared', o_not: 'Not yet', o_before: 'Before {y}'
     },
     hi: {
+      sugT: 'क्या आपका मतलब {e} है?', sugY: 'हाँ, यही सही है', sugN: 'नहीं, मेरा ही रखें',
       title: 'बिज़नेस, प्रॉपर्टी और होम लोन', sub: 'एक छोटा फ़ॉर्म, लगभग 2 मिनट। पहले अपने जवाब चुनें, फिर अंत में कुछ जानकारी टाइप करें।',
       s1: '1 · आपकी जानकारी', name: 'पूरा नाम', mobile: 'मोबाइल नंबर', email: 'ईमेल आईडी', c1: 'मैं सहमत हूँ कि Vast Wealth Advisors Pvt Ltd ये जानकारी सहेज सकती है और मेरी लोन पूछताछ के बारे में मुझसे संपर्क कर सकती है।',
       save: 'सेव करें और आगे बढ़ें', saving: 'सेव हो रहा है…', loadingD: 'आपकी जानकारी लोड हो रही है…', s2: '2 · आपका लोन', qType: 'आपको क्या चाहिए?', qBandBL: 'पिछले साल आपके बिज़नेस का टर्नओवर', qAmt: 'लोन की रकम',
@@ -280,6 +283,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
       o_c750: '750 या अधिक', o_Notsure: 'पक्का नहीं पता', o_none: 'कोई नहीं', o_b12: '1 या 2', o_b3: '3 या अधिक', o_yes: 'हाँ, चुका दिए', o_not: 'अभी नहीं', o_before: '{y} से पहले'
     },
     mr: {
+      sugT: 'तुम्हाला {e} म्हणायचे आहे का?', sugY: 'हो, हेच वापरा', sugN: 'नाही, माझेच ठेवा',
       title: 'बिझनेस, प्रॉपर्टी आणि होम लोन', sub: 'एक छोटा फॉर्म, सुमारे 2 मिनिटे. आधी उत्तरे निवडा, मग शेवटी थोडी माहिती टाइप करा.',
       s1: '1 · तुमची माहिती', name: 'पूर्ण नाव', mobile: 'मोबाइल नंबर', email: 'ईमेल आयडी', c1: 'Vast Wealth Advisors Pvt Ltd ने ही माहिती जतन करावी आणि माझ्या लोन चौकशीबद्दल माझ्याशी संपर्क करावा याला माझी संमती आहे.',
       save: 'सेव्ह करा आणि पुढे जा', saving: 'सेव्ह होत आहे…', loadingD: 'तुमची माहिती लोड होत आहे…', s2: '2 · तुमचे लोन', qType: 'तुम्हाला काय हवे आहे?', qBandBL: 'गेल्या वर्षीची तुमच्या बिझनेसची उलाढाल', qAmt: 'हवी असलेली लोन रक्कम',
@@ -313,6 +317,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
       o_c750: '750 किंवा अधिक', o_Notsure: 'खात्री नाही', o_none: 'एकही नाही', o_b12: '1 किंवा 2', o_b3: '3 किंवा अधिक', o_yes: 'हो, भरले', o_not: 'अजून नाही', o_before: '{y} च्या आधी'
     },
     gu: {
+      sugT: 'શું તમારો મતલબ {e} છે?', sugY: 'હા, આ વાપરો', sugN: 'ના, મારું જ રાખો',
       title: 'બિઝનેસ, પ્રોપર્ટી અને હોમ લોન', sub: 'એક નાનું ફોર્મ, લગભગ 2 મિનિટ. પહેલા જવાબો પસંદ કરો, પછી અંતે થોડી વિગતો ટાઇપ કરો.',
       s1: '1 · તમારી વિગતો', name: 'પૂરું નામ', mobile: 'મોબાઇલ નંબર', email: 'ઇમેઇલ આઈડી', c1: 'હું સંમત છું કે Vast Wealth Advisors Pvt Ltd આ વિગતો સાચવી શકે અને મારી લોન પૂછપરછ અંગે મારો સંપર્ક કરી શકે.',
       save: 'સેવ કરો અને આગળ વધો', saving: 'સેવ થઈ રહ્યું છે…', loadingD: 'તમારી વિગતો લોડ થઈ રહી છે…', s2: '2 · તમારી લોન', qType: 'તમને શું જોઈએ છે?', qBandBL: 'ગયા વર્ષે તમારા બિઝનેસનું ટર્નઓવર', qAmt: 'જોઈતી લોનની રકમ',
@@ -346,6 +351,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
       o_c750: '750 કે વધુ', o_Notsure: 'ખાતરી નથી', o_none: 'એકપણ નહીં', o_b12: '1 કે 2', o_b3: '3 કે વધુ', o_yes: 'હા, ભરપાઈ થયા', o_not: 'હજુ નહીં', o_before: '{y} પહેલા'
     },
     ml: {
+      sugT: 'നിങ്ങൾ ഉദ്ദേശിച്ചത് {e} ആണോ?', sugY: 'അതെ, ഇത് ഉപയോഗിക്കുക', sugN: 'വേണ്ട, എന്റേത് തന്നെ',
       title: 'ബിസിനസ്, പ്രോപ്പർട്ടി, ഹോം ലോണുകൾ', sub: 'ഒരു ചെറിയ ഫോം, ഏകദേശം 2 മിനിറ്റ്. ആദ്യം ഉത്തരങ്ങൾ തിരഞ്ഞെടുക്കുക, അവസാനം കുറച്ച് വിവരങ്ങൾ ടൈപ്പ് ചെയ്യുക.',
       s1: '1 · നിങ്ങളുടെ വിവരങ്ങൾ', name: 'പൂർണ്ണ പേര്', mobile: 'മൊബൈൽ നമ്പർ', email: 'ഇമെയിൽ ഐഡി', c1: 'Vast Wealth Advisors Pvt Ltd ഈ വിവരങ്ങൾ സൂക്ഷിക്കാനും എന്റെ ലോൺ അന്വേഷണത്തെക്കുറിച്ച് എന്നെ ബന്ധപ്പെടാനും ഞാൻ സമ്മതിക്കുന്നു.',
       save: 'സേവ് ചെയ്ത് തുടരുക', saving: 'സേവ് ചെയ്യുന്നു…', loadingD: 'നിങ്ങളുടെ വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു…', s2: '2 · നിങ്ങളുടെ ലോൺ', qType: 'നിങ്ങൾക്ക് എന്താണ് വേണ്ടത്?', qBandBL: 'കഴിഞ്ഞ വർഷത്തെ ബിസിനസ് വിറ്റുവരവ്', qAmt: 'ആവശ്യമായ ലോൺ തുക',
@@ -379,6 +385,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
       o_c750: '750 അല്ലെങ്കിൽ കൂടുതൽ', o_Notsure: 'ഉറപ്പില്ല', o_none: 'ഇല്ല', o_b12: '1 അല്ലെങ്കിൽ 2', o_b3: '3 അല്ലെങ്കിൽ കൂടുതൽ', o_yes: 'അതെ, അടച്ചു', o_not: 'ഇതുവരെ ഇല്ല', o_before: '{y}-ന് മുമ്പ്'
     },
     te: {
+      sugT: 'మీరు {e} అనుకున్నారా?', sugY: 'అవును, ఇది వాడండి', sugN: 'కాదు, నాదే ఉంచండి',
       title: 'బిజినెస్, ప్రాపర్టీ & హోమ్ లోన్లు', sub: 'ఒక చిన్న ఫారం, సుమారు 2 నిమిషాలు. ముందు సమాధానాలు ఎంచుకోండి, చివరలో కొన్ని వివరాలు టైప్ చేయండి.',
       s1: '1 · మీ వివరాలు', name: 'పూర్తి పేరు', mobile: 'మొబైల్ నంబర్', email: 'ఈమెయిల్ ఐడి', c1: 'Vast Wealth Advisors Pvt Ltd ఈ వివరాలను భద్రపరచడానికి, నా లోన్ విచారణ గురించి నన్ను సంప్రదించడానికి నేను అంగీకరిస్తున్నాను.',
       save: 'సేవ్ చేసి కొనసాగండి', saving: 'సేవ్ అవుతోంది…', loadingD: 'మీ వివరాలు లోడ్ అవుతున్నాయి…', s2: '2 · మీ లోన్', qType: 'మీకు ఏమి కావాలి?', qBandBL: 'గత సంవత్సరం మీ బిజినెస్ టర్నోవర్', qAmt: 'కావలసిన లోన్ మొత్తం',
@@ -412,6 +419,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
       o_c750: '750 లేదా ఎక్కువ', o_Notsure: 'తెలియదు', o_none: 'లేవు', o_b12: '1 లేదా 2', o_b3: '3 లేదా ఎక్కువ', o_yes: 'అవును, క్లియర్ అయ్యాయి', o_not: 'ఇంకా లేదు', o_before: '{y} కంటే ముందు'
     },
     ta: {
+      sugT: '{e} என்று கருதினீர்களா?', sugY: 'ஆம், இதைப் பயன்படுத்து', sugN: 'இல்லை, என்னுடையதே',
       title: 'பிசினஸ், சொத்து & வீட்டுக் கடன்கள்', sub: 'ஒரு சிறிய படிவம், சுமார் 2 நிமிடங்கள். முதலில் பதில்களைத் தேர்ந்தெடுங்கள், இறுதியில் சில விவரங்களை டைப் செய்யுங்கள்.',
       s1: '1 · உங்கள் விவரங்கள்', name: 'முழுப் பெயர்', mobile: 'மொபைல் எண்', email: 'மின்னஞ்சல் ஐடி', c1: 'Vast Wealth Advisors Pvt Ltd இந்த விவரங்களைச் சேமிக்கவும், என் கடன் விசாரணை குறித்து என்னைத் தொடர்பு கொள்ளவும் நான் சம்மதிக்கிறேன்.',
       save: 'சேமித்து தொடரவும்', saving: 'சேமிக்கிறது…', loadingD: 'உங்கள் விவரங்கள் ஏற்றப்படுகின்றன…', s2: '2 · உங்கள் கடன்', qType: 'உங்களுக்கு என்ன தேவை?', qBandBL: 'கடந்த ஆண்டு உங்கள் பிசினஸ் விற்றுமுதல்', qAmt: 'தேவையான கடன் தொகை',
@@ -445,6 +453,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
       o_c750: '750 அல்லது அதற்கு மேல்', o_Notsure: 'தெரியவில்லை', o_none: 'இல்லை', o_b12: '1 அல்லது 2', o_b3: '3 அல்லது அதற்கு மேல்', o_yes: 'ஆம், செலுத்தினேன்', o_not: 'இன்னும் இல்லை', o_before: '{y}-க்கு முன்'
     },
     kn: {
+      sugT: 'ನೀವು {e} ಎಂದು ಉದ್ದೇಶಿಸಿದ್ದೀರಾ?', sugY: 'ಹೌದು, ಇದನ್ನು ಬಳಸಿ', sugN: 'ಬೇಡ, ನನ್ನದೇ ಇರಲಿ',
       title: 'ಬಿಸಿನೆಸ್, ಪ್ರಾಪರ್ಟಿ ಮತ್ತು ಹೋಮ್ ಲೋನ್', sub: 'ಒಂದು ಚಿಕ್ಕ ಫಾರ್ಮ್, ಸುಮಾರು 2 ನಿಮಿಷ. ಮೊದಲು ಉತ್ತರಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ, ಕೊನೆಯಲ್ಲಿ ಕೆಲವು ವಿವರಗಳನ್ನು ಟೈಪ್ ಮಾಡಿ.',
       s1: '1 · ನಿಮ್ಮ ವಿವರಗಳು', name: 'ಪೂರ್ಣ ಹೆಸರು', mobile: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', email: 'ಇಮೇಲ್ ಐಡಿ', c1: 'Vast Wealth Advisors Pvt Ltd ಈ ವಿವರಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲು ಮತ್ತು ನನ್ನ ಲೋನ್ ವಿಚಾರಣೆಯ ಬಗ್ಗೆ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.',
       save: 'ಸೇವ್ ಮಾಡಿ ಮುಂದುವರಿಯಿರಿ', saving: 'ಸೇವ್ ಆಗುತ್ತಿದೆ…', loadingD: 'ನಿಮ್ಮ ವಿವರಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…', s2: '2 · ನಿಮ್ಮ ಲೋನ್', qType: 'ನಿಮಗೆ ಏನು ಬೇಕು?', qBandBL: 'ಕಳೆದ ವರ್ಷದ ನಿಮ್ಮ ಬಿಸಿನೆಸ್ ವಹಿವಾಟು', qAmt: 'ಬೇಕಾದ ಲೋನ್ ಮೊತ್ತ',
@@ -670,6 +679,28 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     var g = $('g_error'); g.textContent = msg; g.classList.remove('hidden'); render();
     $('cContact').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  /* a domain one edit away from a popular one (gmali.com, gmial.com) is almost surely a typo: offer the fix before saving */
+  var POP = ['gmail.com', 'yahoo.com', 'yahoo.in', 'outlook.com', 'hotmail.com', 'rediffmail.com', 'icloud.com', 'live.com'];
+  function osa(s, t) {
+    var d = [], i, j; for (i = 0; i <= s.length; i++) d[i] = [i]; for (j = 1; j <= t.length; j++) d[0][j] = j;
+    for (i = 1; i <= s.length; i++) for (j = 1; j <= t.length; j++) {
+      var c = s.charAt(i - 1) === t.charAt(j - 1) ? 0 : 1; d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && s.charAt(i - 1) === t.charAt(j - 2) && s.charAt(i - 2) === t.charAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[s.length][t.length];
+  }
+  function mailSuggest(email) {
+    var p = String(email || '').toLowerCase().split('@'); if (p.length !== 2 || POP.indexOf(p[1]) !== -1) return '';
+    for (var k = 0; k < POP.length; k++) if (osa(p[1], POP[k]) === 1) return p[0] + '@' + POP[k];
+    return '';
+  }
+  var emailKept = '';
+  $('g_email').addEventListener('input', function () { $('emailSug').classList.add('hidden'); });
+  $('emailSug').addEventListener('click', function (e) {
+    var id = e.target.id;
+    if (id === 'sugYes') { $('g_email').value = e.target.getAttribute('data-e'); $('emailSug').classList.add('hidden'); saveContact(false); }
+    if (id === 'sugNo') { emailKept = val('g_email').toLowerCase(); $('emailSug').classList.add('hidden'); saveContact(false); }
+  });
   function saveContact(auto) {
     if (S.busy) return;
     clearAllErr();
@@ -679,6 +710,11 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
     if (!validEmail(email)) { setErr('g_email', tt('eEmail')); ok = false; }
     if (!$('g_consent').checked) { setErr('g_consent', tt('eCons')); ok = false; }
     if (!ok) return;
+    var sug = (emailKept === email) ? '' : mailSuggest(email);
+    if (sug && !auto) {
+      var box = $('emailSug'); box.innerHTML = '<b>' + esc(tt('sugT', { e: sug })) + '</b><br><button type="button" class="btn sm gold" id="sugYes" data-e="' + esc(sug) + '">' + esc(tt('sugY')) + '</button> <button type="button" class="btn sm ghost" id="sugNo">' + esc(tt('sugN')) + '</button>';
+      box.classList.remove('hidden'); return;
+    }
     $('g_error').classList.add('hidden');
     S.last = { name: name, mobile: mobile, email: email };
     S.firstName = (name || S.firstName).split(' ')[0]; rememberContact();
