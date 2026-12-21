@@ -130,7 +130,6 @@ main{padding:14px 12px 60px;max-width:1180px;margin:0 auto}
   <nav class="tabs">
     <button class="tab-btn active" data-tab="tabLeads">Leads</button>
     <button class="tab-btn" data-tab="tabBankers">Bankers</button>
-    <button class="tab-btn" data-tab="tabPartners">Partners</button>
     <button class="tab-btn" data-tab="tabSubs">Biz Tool</button>
     <button class="tab-btn" data-tab="tabTeam">Team</button>
     <button class="tab-btn" data-tab="tabDsaU">DSA Logins</button>
@@ -161,12 +160,6 @@ main{padding:14px 12px 60px;max-width:1180px;margin:0 auto}
         <button class="btn btn-gold btn-sm" id="addBankerCodeBtn">+ Add DSA code</button>
       </div>
       <div id="bankersContainer"><div class="empty">Loading bankers…</div></div>
-    </div>
-    <!-- ============ PARTNERS ============ -->
-    <div id="tabPartners" class="tab-pane hidden">
-      <div class="toolbar"><input type="text" id="partnerSearchBox" placeholder="Search partner name or mobile…">
-        <label><input type="checkbox" id="showAllPartners"> Show all partners (incl. inactive)</label></div>
-      <div id="partnersContainer"><div class="empty">Loading partners…</div></div>
     </div>
     <!-- ============ DSA FEEDBACK IMPORT ============ -->
     <div id="tabFb" class="tab-pane hidden">
@@ -613,7 +606,7 @@ function applyDashboardData(result) {
   ACTIVE_DSAS = result.dsas || [];
   ALL_PARTNERS = result.partners || [];
   renderLeads();
-  renderPartners();
+  if (typeof orgRenderSeats === "function" && ORG.loaded) orgRenderSeats();
 }
 
 function loadBankerTabData() {
@@ -747,7 +740,6 @@ $('globalSearch').addEventListener('input', function () {
   var active = document.querySelector('.tab-btn.active').dataset.tab;
   if (active === 'tabLeads') { renderLeads(); }
   else if (active === 'tabBankers') { $('bankerSearchBox').value = this.value; renderBankers(); }
-  else if (active === 'tabPartners') { $('partnerSearchBox').value = this.value; renderPartners(); }
 });
 
 /* ================= LEADS ================= */
@@ -1443,30 +1435,6 @@ $('acSubmitBtn').addEventListener('click', function () {
   }).catch(function (err) { box.textContent = err.message; box.classList.remove('hidden'); });
 });
 
-/* ================= PARTNERS ================= */
-function renderPartners() {
-  var q = ($('partnerSearchBox') ? $('partnerSearchBox').value : '').toLowerCase();
-  var container = $('partnersContainer');
-  var showAllP = $('showAllPartners') && $('showAllPartners').checked, activeSetP = activeHolderCodes();
-  var partners = ALL_PARTNERS.filter(function (p) {
-    if (!showAllP && !q && !activeSetP[p.partnerCode]) return false;
-    return !q || String(p.name || '').toLowerCase().indexOf(q) !== -1 || String(p.mobile || '').indexOf(q) !== -1;
-  });
-  if (!partners.length) { container.innerHTML = '<div class="empty">' + (showAllP || q ? 'No partners found.' : 'No partners with leads in process right now. Tick “Show all partners” to see everyone.') + '</div>'; return; }
-  container.innerHTML = partners.map(function (p, i) {
-    var count = p.last30Count || 0;
-    var rankTag = (i === 0 && count > 0) ? ' 🏆' : '';
-    var inactiveTag = p.inactive ? ' <span class="tag warn">inactive 30d+</span>' : '';
-    var cleanMobile = String(p.mobile || '').replace(/\D/g, '');
-    return '<div class="card"><div class="card-row" onclick="toggleDetail(this)"><div><div class="name">' + esc(p.name || '—') + rankTag + inactiveTag + '</div><div class="sub">' + esc(p.mobile || '') + (p.email ? (' · ' + esc(p.email)) : '') + '</div></div><span class="caret">▼</span></div>' +
-      '<div class="card-detail"><div class="meta-line">' + count + ' application' + (count === 1 ? '' : 's') + ' in the last 30 days</div>' +
-      '<div class="icon-row">' + (p.mobile ? '<a class="icon-btn" href="tel:' + esc(p.mobile) + '" title="Call">☎</a>' : '') + (p.email ? '<a class="icon-btn" href="mailto:' + esc(p.email) + '" title="Email">✉</a>' : '') + (cleanMobile ? '<a class="icon-btn" href="https://wa.me/91' + cleanMobile + '" target="_blank" rel="noopener" title="WhatsApp">✓</a>' : '') + (p.chequeLink ? '<a class="icon-btn" href="' + esc(p.chequeLink) + '" target="_blank" rel="noopener" title="Cancelled cheque">📁</a>' : '') + '</div></div></div>';
-  }).join('');
-}
-
-document.addEventListener('input', function (e) { if (e.target && e.target.id === 'partnerSearchBox') renderPartners(); });
-$('showAllPartners').addEventListener('change', renderPartners);
-
 /* ================= DSA FEEDBACK IMPORT ================= */
 var FB = { headers: [], rows: [], saved: null, inited: false, cats: ['Processing', 'Follow-up', 'Rejected', 'Disbursed', 'Ignore'] };
 function fbNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
@@ -1721,16 +1689,31 @@ function orgOrdered() {
   var out = []; (function walk(code) { (kids[code] || []).forEach(function (s) { out.push(s); walk(s.code); }); })('');
   return out;
 }
+function orgContactRow(mobile, email) {
+  var cm = String(mobile || '').replace(/\D/g, '').slice(-10);
+  var h = (cm ? '<a class="icon-btn" href="tel:' + esc(cm) + '" title="Call" onclick="event.stopPropagation()">☎</a>' : '') +
+    (email ? '<a class="icon-btn" href="mailto:' + escA(email) + '" title="Email" onclick="event.stopPropagation()">✉</a>' : '') +
+    (cm.length === 10 ? '<a class="icon-btn" href="https://wa.me/91' + cm + '" target="_blank" rel="noopener" title="WhatsApp" onclick="event.stopPropagation()">✓</a>' : '');
+  return h ? '<div class="icon-row" style="margin-top:8px;">' + h + '</div>' : '';
+}
+function orgUnlinkedHtml() {
+  var linked = {}; ORG.seats.forEach(function (x) { if (x.partnerCode) linked[String(x.partnerCode)] = 1; });
+  var left = (typeof ALL_PARTNERS !== 'undefined' ? ALL_PARTNERS : []).filter(function (p) { return p.partnerCode && !linked[String(p.partnerCode)]; });
+  if (!left.length) return '';
+  return '<div class="card" style="border:1px solid #e0a800;"><div class="name">⚠ ' + left.length + ' partner' + (left.length === 1 ? '' : 's') + ' not yet linked to an organisation seat</div>' +
+    '<div class="sub">Open the seat and put the partner code in “Link an existing Partner / Banker code”.</div>' +
+    left.map(function (p) { return '<div class="sub" style="margin-top:8px;"><b>' + esc(p.name || '—') + '</b> · ' + esc(p.partnerCode) + ' · ' + esc(p.mobile || '') + orgContactRow(p.mobile, p.email) + '</div>'; }).join('') + '</div>';
+}
 function orgRenderSeats() {
   var list = orgOrdered();
-  $('orgSeatList').innerHTML = list.map(function (s) {
+  $('orgSeatList').innerHTML = orgUnlinkedHtml() + list.map(function (s) {
     var d = orgDepth(s.code), vac = s.status === 'Vacant';
     var tag = s.status === 'Active' ? '<span class="tag ok">Active</span>' : vac ? '<span class="tag warn">Vacant</span>' : '<span class="tag bad">' + esc(s.status) + '</span>';
     var share = s.shareStatus === 'Approved' ? 'Share ' + s.share + '% (approved)' : s.shareStatus === 'Recommended' ? 'Recommended ' + s.recommended + '% (awaiting approval)' : 'No share set';
     return '<div class="card" style="margin-left:' + Math.min(d, 5) * 10 + 'px;"><div class="card-row" style="cursor:default;"><div>' +
       '<div class="name">' + esc(s.code) + ' · ' + esc(s.role) + (s.territory ? ' · ' + esc(s.territory) : '') + ' ' + tag + (s.locked ? ' <span class="tag bad">Locked</span>' : '') + '</div>' +
       '<div class="sub">' + (vac ? 'No one assigned' : esc(s.name) + ' · ' + esc(s.mobile) + ' · ' + esc(s.email)) + '</div>' +
-      '<div class="sub">' + esc(s.zone) + ' · ' + esc(share) + ' · PAN ' + esc(s.pan || 'No') + ' · GST ' + esc(s.gst || 'No') + (s.alias ? ' · ' + esc(s.alias) : '') + '</div></div>' +
+      '<div class="sub">' + esc(s.zone) + ' · ' + esc(share) + ' · PAN ' + esc(s.pan || 'No') + ' · GST ' + esc(s.gst || 'No') + (s.alias ? ' · ' + esc(s.alias) : '') + '</div>' + (vac ? '' : orgContactRow(s.mobile, s.email)) + '</div>' +
       '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">' +
       (s.code !== 'HQ' ? '<button class="btn btn-line btn-sm" data-oedit="' + escA(s.code) + '">' + (vac ? 'Assign person' : 'Edit') + '</button>' : '') +
       (!vac && s.code !== 'HQ' ? '<button class="btn btn-line btn-sm" data-oreset="' + escA(s.code) + '">Reset PIN</button>' : '') +
@@ -1903,7 +1886,7 @@ function loadSubscriptions() {
     if (!r.success) { $('subsContainer').innerHTML = '<div class="error-box">' + esc(r.error || 'Failed to load') + '</div>'; return; }
     ALL_SUBS = r.subscriptions || [];
     renderSubscriptions();
-    renderBankers(); renderPartners();
+    renderBankers(); if (ORG.loaded) orgRenderSeats();
   }).catch(function (err) { $('subsContainer').innerHTML = '<div class="error-box">' + esc(err.message) + '</div>'; });
 }
 
