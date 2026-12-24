@@ -602,6 +602,7 @@ function doLogin() {
 
 function applyDashboardData(result) {
   ALL_LEADS = result.leads || [];
+  msLoadOffers();
   ACTIVE_LENDERS = result.lenders || [];
   ACTIVE_DSAS = result.dsas || [];
   ALL_PARTNERS = result.partners || [];
@@ -748,7 +749,7 @@ function currentIncludeHidden() { return !!$("showHiddenCheckbox").checked; }
 function reloadLeadsOnly() {
   $("leadsContainer").innerHTML = '<div class="empty">Loading leads…</div>';
   apiPost({ action: "adminGetAllLeads", password: ADMIN_PASSWORD, includeHidden: currentIncludeHidden() }).then(function (result) {
-    if (result.success) { ALL_LEADS = result.leads || []; renderLeads(); }
+    if (result.success) { ALL_LEADS = result.leads || []; renderLeads(); msLoadOffers(); }
     else $("leadsContainer").innerHTML = '<div class="error-box">' + esc(result.error || "Failed to load leads") + '</div>';
   }).catch(function (err) { $("leadsContainer").innerHTML = '<div class="error-box">' + esc(err.message) + '</div>'; });
 }
@@ -881,7 +882,19 @@ function instantCardHtml(l) {
 /* ---- Manual support offer: a ready WhatsApp message, sent from YOUR WhatsApp, asking the customer for the details to process the loan by hand ---- */
 var MS_SLOTS = ['10:00 AM – 12:00 PM', '12:00 PM – 2:00 PM', '2:00 PM – 4:00 PM', '4:00 PM – 6:00 PM', '6:00 PM – 8:00 PM'];
 function msIso_(d) { var m = d.getMonth() + 1, day = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day; }
-function msOfferedAt_(leadId) { try { return localStorage.getItem('vmw_manual_offer_' + leadId) || ''; } catch (e) { return ''; } }
+var MS_OFFERS = {};   // leadId -> { at, count, details }, loaded from the server (Lead Lifecycle log)
+function msWhen_(ms) { var d = new Date(ms); return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }); }
+function msTagHtml_(leadId) {
+  var o = MS_OFFERS[leadId]; if (!o || !o.at) return '';
+  return '<span class="tag info" title="' + esc(o.details || '') + '">Offered on ' + esc(msWhen_(o.at)) + (o.count > 1 ? ' · ' + o.count + ' times' : '') + '</span>';
+}
+function msLoadOffers() {
+  apiPost({ action: 'adminManualOffers', password: ADMIN_PASSWORD }).then(function (r) {
+    if (!r || !r.success) return;
+    MS_OFFERS = r.offers || {};
+    ALL_LEADS.forEach(function (l, i) { var el = $('msTag_' + i); if (el) el.innerHTML = msTagHtml_(l.leadId); });
+  }).catch(function () { /* the tag is a convenience only */ });
+}
 function msBuild_(l, dateIso, slot, lang) {
   var first = String(l.name || '').trim().split(/\s+/)[0] || 'there';
   var d = dateIso ? new Date(dateIso + 'T00:00:00') : null;
@@ -897,10 +910,9 @@ function msBuild_(l, dateIso, slot, lang) {
 }
 function manualSupportHtml(l, idx) {
   var tom = new Date(); tom.setDate(tom.getDate() + 1);
-  var offered = msOfferedAt_(l.leadId);
   var msg = msBuild_(l, msIso_(tom), MS_SLOTS[0], 'en');
   return '<div class="section-label">Offer manual support (sent from your own WhatsApp)</div>' +
-    '<div id="msTag_' + idx + '" class="meta-line">' + (offered ? '<span class="tag info">Offered on ' + esc(offered) + '</span>' : '') + '</div>' +
+    '<div id="msTag_' + idx + '" class="meta-line">' + msTagHtml_(l.leadId) + '</div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;" onclick="event.stopPropagation()">' +
       '<label style="flex:1;min-width:130px;font-size:12px;">Call on<input type="date" id="msD_' + idx + '" value="' + msIso_(tom) + '" min="' + msIso_(new Date()) + '" onchange="msRefresh(' + idx + ')" style="width:100%;"></label>' +
       '<label style="flex:1;min-width:150px;font-size:12px;">Between<select id="msS_' + idx + '" onchange="msRefresh(' + idx + ')" style="width:100%;">' + MS_SLOTS.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select></label>' +
@@ -915,9 +927,13 @@ function msRefresh(idx) {
   $('msT_' + idx).value = msBuild_(l, $('msD_' + idx).value, $('msS_' + idx).value, $('msL_' + idx).value);
 }
 function msMark_(idx, l) {
-  var t = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-  try { localStorage.setItem('vmw_manual_offer_' + l.leadId, t); } catch (e) { /* ignore */ }
-  var el = $('msTag_' + idx); if (el) el.innerHTML = '<span class="tag info">Offered on ' + esc(t) + '</span>';
+  var details = 'Call ' + $('msD_' + idx).value + ' ' + $('msS_' + idx).value + ' · ' + ($('msL_' + idx).value === 'hinglish' ? 'Hinglish' : 'English') + ' · ' + String(l.mobile || '');
+  var prev = MS_OFFERS[l.leadId] || { at: 0, count: 0 };
+  MS_OFFERS[l.leadId] = { at: Date.now(), count: (prev.count || 0) + 1, details: details };   // show it at once
+  var el = $('msTag_' + idx); if (el) el.innerHTML = msTagHtml_(l.leadId);
+  apiPost({ action: 'adminInstantManualOffer', password: ADMIN_PASSWORD, leadId: l.leadId, product: l.productLabel || 'Instant Loan', customerName: l.name || '', details: details })
+    .then(function (r) { if (!r || !r.success) showToast('Offer sent, but it could not be saved in the history.', true); })
+    .catch(function () { showToast('Offer sent, but it could not be saved in the history.', true); });
 }
 function msSend(idx) {
   var l = ALL_LEADS[idx]; if (!l) return;
@@ -1298,6 +1314,7 @@ function refreshLead() {
   return apiPost({ action: "adminGetAllLeads", password: ADMIN_PASSWORD, includeHidden: currentIncludeHidden() }).then(function (r) {
     if (!r.success) return;
     ALL_LEADS = r.leads || [];
+    setTimeout(msLoadOffers, 0);
     var fresh = ALL_LEADS.filter(function (l) { return l.leadId === id; })[0];
     if (fresh) CURRENT_LEAD = fresh;
     renderLeads(); renderPipelineRows(); renderClaimHistory();
