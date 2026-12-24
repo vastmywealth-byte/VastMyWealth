@@ -873,10 +873,67 @@ function instantCardHtml(l) {
     '<div class="icon-row" style="margin-bottom:10px;">' +
       (l.mobile ? '<a class="icon-btn" href="tel:' + esc(l.mobile) + '" title="Call">☎</a>' : '') +
       (l.mobile ? '<a class="icon-btn" href="https://wa.me/91' + esc(String(l.mobile).replace(/\D/g, '')) + '" target="_blank" rel="noopener" title="WhatsApp">✓</a>' : '') + '</div>' +
+    (!isCC && (!l.status || /^new$/i.test(String(l.status))) ? manualSupportHtml(l, idx) : '') +
     '<div class="section-label">Status from the lender\'s report</div>' +
     '<div style="display:flex;gap:8px;"><select id="instSt_' + idx + '" style="flex:1;" onclick="event.stopPropagation()">' + opts + '</select>' +
     '<button class="btn btn-line" onclick="event.stopPropagation(); setInstantStatus(' + idx + ')">Update</button></div></div></div>';
 }
+/* ---- Manual support offer: a ready WhatsApp message, sent from YOUR WhatsApp, asking the customer for the details to process the loan by hand ---- */
+var MS_SLOTS = ['10:00 AM – 12:00 PM', '12:00 PM – 2:00 PM', '2:00 PM – 4:00 PM', '4:00 PM – 6:00 PM', '6:00 PM – 8:00 PM'];
+function msIso_(d) { var m = d.getMonth() + 1, day = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day; }
+function msOfferedAt_(leadId) { try { return localStorage.getItem('vmw_manual_offer_' + leadId) || ''; } catch (e) { return ''; } }
+function msBuild_(l, dateIso, slot, lang) {
+  var first = String(l.name || '').trim().split(/\s+/)[0] || 'there';
+  var d = dateIso ? new Date(dateIso + 'T00:00:00') : null;
+  var dayTxt = d && !isNaN(d) ? d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) : '[date]';
+  var list = ['Full name', 'PAN card number', 'Mobile number', 'Email ID', 'Salaried or self-employed', 'Bank account number', 'Account holder name', 'Bank name', 'IFSC code', 'Preferred repayment date (day of the month)'];
+  var n = list.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n');
+  if (lang === 'hinglish') {
+    return 'Namaste ' + first + ', VastMyWealth se baat kar rahe hain.\n\nAapne instant loan dekha tha, lekin application poori nahi hui. Agar aap chahein to hum aapki application mein personally (manual support ke saath) madad kar sakte hain.\n\nAage badhna chahte hain to kripya ye details yahin bhej dijiye:\n' + n +
+      '\n\nHamari team aapko ' + dayTxt + ' ko ' + slot + ' ke beech call karegi aur application process karegi. Agar koi aur samay aapke liye theek ho to yahin bata dijiye.\n\nDhanyavaad,\nVastMyWealth';
+  }
+  return 'Hello ' + first + ', this is VastMyWealth.\n\nYou had looked at an instant loan but the application was not completed. If you would like, we can help you personally and process it for you with manual support.\n\nIf you would like to go ahead, please reply here with these details:\n' + n +
+    '\n\nOur team will call you on ' + dayTxt + ' between ' + slot + ' to process your application. If another time suits you better, just let us know here.\n\nThank you,\nVastMyWealth';
+}
+function manualSupportHtml(l, idx) {
+  var tom = new Date(); tom.setDate(tom.getDate() + 1);
+  var offered = msOfferedAt_(l.leadId);
+  var msg = msBuild_(l, msIso_(tom), MS_SLOTS[0], 'en');
+  return '<div class="section-label">Offer manual support (sent from your own WhatsApp)</div>' +
+    '<div id="msTag_' + idx + '" class="meta-line">' + (offered ? '<span class="tag info">Offered on ' + esc(offered) + '</span>' : '') + '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;" onclick="event.stopPropagation()">' +
+      '<label style="flex:1;min-width:130px;font-size:12px;">Call on<input type="date" id="msD_' + idx + '" value="' + msIso_(tom) + '" min="' + msIso_(new Date()) + '" onchange="msRefresh(' + idx + ')" style="width:100%;"></label>' +
+      '<label style="flex:1;min-width:150px;font-size:12px;">Between<select id="msS_' + idx + '" onchange="msRefresh(' + idx + ')" style="width:100%;">' + MS_SLOTS.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select></label>' +
+      '<label style="flex:1;min-width:120px;font-size:12px;">Language<select id="msL_' + idx + '" onchange="msRefresh(' + idx + ')" style="width:100%;"><option value="en">English</option><option value="hinglish">Hinglish</option></select></label></div>' +
+    '<textarea id="msT_' + idx + '" rows="9" onclick="event.stopPropagation()" style="width:100%;font-size:12px;box-sizing:border-box;margin-bottom:8px;">' + esc(msg) + '</textarea>' +
+    '<div style="display:flex;gap:8px;margin-bottom:12px;" onclick="event.stopPropagation()">' +
+      '<button class="btn btn-line" onclick="msSend(' + idx + ')">Open WhatsApp with this message</button>' +
+      '<button class="btn btn-line" onclick="msCopy(' + idx + ')">Copy message</button></div>';
+}
+function msRefresh(idx) {
+  var l = ALL_LEADS[idx]; if (!l) return;
+  $('msT_' + idx).value = msBuild_(l, $('msD_' + idx).value, $('msS_' + idx).value, $('msL_' + idx).value);
+}
+function msMark_(idx, l) {
+  var t = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  try { localStorage.setItem('vmw_manual_offer_' + l.leadId, t); } catch (e) { /* ignore */ }
+  var el = $('msTag_' + idx); if (el) el.innerHTML = '<span class="tag info">Offered on ' + esc(t) + '</span>';
+}
+function msSend(idx) {
+  var l = ALL_LEADS[idx]; if (!l) return;
+  var m = String(l.mobile || '').replace(/\D/g, '').slice(-10);
+  if (m.length !== 10) { showToast('This customer has no valid mobile number.', true); return; }
+  if (!$('msD_' + idx).value) { showToast('Choose the call date first.', true); return; }
+  window.open('https://wa.me/91' + m + '?text=' + encodeURIComponent($('msT_' + idx).value), '_blank', 'noopener');
+  msMark_(idx, l);
+}
+function msCopy(idx) {
+  var l = ALL_LEADS[idx], ta = $('msT_' + idx); if (!l || !ta) return;
+  var done = function () { showToast('Message copied'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand('copy'); done(); }); }
+  else { ta.select(); document.execCommand('copy'); done(); }
+}
+
 function setInstantStatus(idx) {
   var l = ALL_LEADS[idx]; if (!l) return;
   var st = $('instSt_' + idx).value, amount = '';
