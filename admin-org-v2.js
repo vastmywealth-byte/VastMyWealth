@@ -357,6 +357,27 @@
   function buildKids() { var kids = {}; ORG.seats.forEach(function (s) { (kids[s.parent || ''] = kids[s.parent || ''] || []).push(s); }); return kids; }
   function countBelow(kids, code) { var n = 0; (kids[code] || []).forEach(function (c) { n += 1 + countBelow(kids, c.code); }); return n; }
 
+  // call / email / WhatsApp buttons (same look as the lead cards); works on its own, no other file needed
+  function contactRow(mobile, email) {
+    var m = String(mobile || '').replace(/\D/g, '').slice(-10), em = String(email || '').trim();
+    var h = (m.length === 10 ? '<a class="icon-btn" href="tel:' + m + '" title="Call" aria-label="Call">☎</a>' : '') +
+      (m.length === 10 ? '<a class="icon-btn" href="https://wa.me/91' + m + '" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">✓</a>' : '') +
+      (em && em.indexOf('@') > 0 ? '<a class="icon-btn" href="mailto:' + escA(em) + '" title="Email" aria-label="Email">✉</a>' : '');
+    return h ? '<div class="icon-row" style="margin-top:6px;">' + h + '</div>' : '';
+  }
+  // partners that are not yet linked to any team seat (safety check before the old Partners list is dropped)
+  function unlinkedHtml() {
+    try {
+      if (typeof ALL_PARTNERS === 'undefined' || !ALL_PARTNERS || !ALL_PARTNERS.length) return '';
+      var linked = {}; ORG.seats.forEach(function (x) { if (x.partnerCode) linked[String(x.partnerCode)] = 1; });
+      var left = ALL_PARTNERS.filter(function (p) { return p.partnerCode && !linked[String(p.partnerCode)]; });
+      if (!left.length) return '';
+      return '<div class="tn" style="border-color:#e0a800;"><div class="tn-row"><div class="tn-main"><div class="name">⚠ ' + left.length + ' partner' + (left.length === 1 ? '' : 's') + ' not yet linked to a team seat</div>' +
+        '<div class="sub">Open the seat and put the partner code in “Linked code”.</div>' +
+        left.map(function (p) { return '<div class="sub" style="margin-top:8px;"><b>' + esc(p.name || '—') + '</b> · ' + esc(p.partnerCode) + ' · ' + esc(p.mobile || '') + contactRow(p.mobile, p.email) + '</div>'; }).join('') + '</div></div></div>';
+    } catch (e) { return ''; }
+  }
+
   function nodeHtml(s, kids, forceOpen, shown) {
     var ch = (kids[s.code] || []).filter(function (c) { return !shown || shown[c.code]; });
     var hasKids = (kids[s.code] || []).length > 0;
@@ -383,7 +404,7 @@
       '<button class="tn-caret' + (hasKids ? '' : ' none') + '" data-v2tog="' + escA(s.code) + '">' + (open ? '▾' : '▸') + '</button>' +
       '<div class="tn-main"><div class="name">' + esc(isHq ? 'Head office' : (s.name || s.code)) + tag + (s.locked ? ' <span class="tag bad">Locked</span>' : '') + '</div>' +
       '<div class="sub">' + esc(s.code) + ' · ' + esc(title) + (s.territory ? ' · ' + esc(s.territory) : '') + (hasKids ? ' · ' + n + ' below' : '') + '</div>' +
-      (sub.length ? '<div class="sub">' + sub.join('<br>') + '</div>' : '') + '</div>' +
+      (sub.length ? '<div class="sub">' + sub.join('<br>') + '</div>' : '') + (!isHq && !vac ? contactRow(s.mobile, s.email) : '') + '</div>' +
       '<div class="tn-act">' + (canAddBelow(s) ? '<button class="btn btn-gold btn-sm" data-v2add="' + escA(s.code) + '">+ Add below</button>' : '') +
       (!isHq ? '<button class="btn btn-line btn-sm" data-v2menu="' + escA(s.code) + '" aria-label="More">⋯</button>' : '') + '</div></div>' + menu +
       (open && ch.length ? '<div class="tn-kids">' + ch.map(function (c) { return nodeHtml(c, kids, forceOpen, shown); }).join('') + '</div>' : '') + '</div>';
@@ -404,7 +425,7 @@
     }
     var roots = (kids[''] || []).filter(function (s) { return !shown || shown[s.code]; });
     if (!T.q && !T.seeded) { T.seeded = true; roots.forEach(function (r) { T.open[r.code] = true; }); }
-    $('orgSeatList').innerHTML = roots.length ? roots.map(function (r) { return nodeHtml(r, kids, force, shown); }).join('') : '<div class="empty">Nothing matches.</div>';
+    $('orgSeatList').innerHTML = (T.q ? '' : unlinkedHtml()) + (roots.length ? roots.map(function (r) { return nodeHtml(r, kids, force, shown); }).join('') : '<div class="empty">Nothing matches.</div>');
   };
 
   $('orgSeatList').addEventListener('click', function (e) {
