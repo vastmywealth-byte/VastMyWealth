@@ -286,7 +286,7 @@
   /* ---------- Team members list and form ---------- */
   $('orgNewSeat').textContent = '+ New team member';
   orgRenderSeats = function () {
-    $('orgSeatList').innerHTML = orgOrdered().map(function (s) {
+    $('orgSeatList').innerHTML = (typeof orgUnlinkedHtml === 'function' ? orgUnlinkedHtml() : '') + orgOrdered().map(function (s) {
       var d = orgDepth(s.code), vac = s.status === 'Vacant', inactive = s.status === 'Inactive', isHq = s.code === 'HQ';
       var tag = s.status === 'Active' ? '<span class="tag ok">Active</span>' : vac ? '<span class="tag warn">Vacant</span>' : '<span class="tag bad">' + esc(s.status) + '</span>';
       var rankLine = isHq || s.role === 'Support' ? '' :
@@ -295,7 +295,7 @@
       return '<div class="card" style="margin-left:' + Math.min(d, 5) * 10 + 'px;"><div class="card-row" style="cursor:default;"><div>' +
         '<div class="name">' + esc(s.code) + ' · ' + esc(isHq ? 'Head office' : (s.role === 'Support' ? 'Support' : (s.heldTitle || s.role))) + (s.territory ? ' · ' + esc(s.territory) : '') + ' ' + tag + (s.locked ? ' <span class="tag bad">Locked</span>' : '') + '</div>' +
         '<div class="sub">' + (vac ? 'No one assigned' : esc(s.name) + ' · ' + esc(s.mobile) + ' · ' + esc(s.email)) + '</div>' +
-        '<div class="sub">' + esc(s.zone) + ' · PAN ' + esc(s.pan || 'No') + ' · GST ' + esc(s.gst || 'No') + (s.alias ? ' · ' + esc(s.alias) : '') + '</div>' + rankLine + '</div>' +
+        '<div class="sub">' + esc(s.zone) + ' · PAN ' + esc(s.pan || 'No') + ' · GST ' + esc(s.gst || 'No') + (s.alias ? ' · ' + esc(s.alias) : '') + '</div>' + rankLine + (vac || typeof orgContactRow !== 'function' ? '' : orgContactRow(s.mobile, s.email)) + '</div>' +
         '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">' +
         (!isHq ? '<button class="btn btn-line btn-sm" data-oedit="' + escA(s.code) + '">' + (vac ? 'Assign person' : 'Edit') + '</button>' : '') +
         (!vac && !isHq && !inactive ? '<button class="btn btn-line btn-sm" data-oreset="' + escA(s.code) + '">Reset PIN</button>' : '') +
