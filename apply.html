@@ -981,6 +981,11 @@ $('bounceAdvice').addEventListener('click', function (e) {
         var prof = {}; for (var k in (S.profile || {})) prof[k] = S.profile[k];
         prof.stmtPassword = pw;
         return VMW.post({ action: 'finalizeDocumentUpload', leadId: S.leadId, product: S.loanType, profile: prof, missingDocs: missingLabels }, { timeout: 90000 }).then(function (r) {
+          if (r && r.success && r.incomplete) {   // the server keeps the lead on "Documents pending" until PAN, Aadhaar and a bank statement are all in
+            VMW.showMsg(msg, 'Thank you, we have received your documents so far. To complete your application we still need: ' + (r.missing || []).join(', ') +
+              '. Please add ' + ((r.missing || []).length === 1 ? 'it' : 'them') + ' above and tap “Submit documents” again, or send ' + ((r.missing || []).length === 1 ? 'it' : 'them') + ' to us on WhatsApp.', 'warn');
+            return;
+          }
           if (r && r.success) {
             $('doneWrapMsg').textContent = missingLabels.length
               ? ('Thank you! We\'ve received your documents. ' + (missingLabels.length === 1 ? 'One file' : missingLabels.length + ' files') +
