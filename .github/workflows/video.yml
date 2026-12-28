@@ -24,9 +24,8 @@ jobs:
             ffmpeg -y -loop 1 -i "$f" -f lavfi -i anullsrc -t 15 -r 30 \
               -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:white" \
               -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /tmp/video.mp4
-            curl --fail -sS -o /dev/null -F chat_id="$CHAT" -F caption="Your YouTube video. Upload it with the title and text from Social media texts." \
-              -F video=@/tmp/video.mp4 "https://api.telegram.org/bot$TOKEN/sendVideo"
-            git rm -q "$f"
+                       curl --fail-with-body -sS -o /tmp/tg.json -F chat_id="$CHAT" -F caption="Your YouTube video." \
+              -F video=@/tmp/video.mp4 "https://api.telegram.org/bot$TOKEN/sendVideo" || { cat /tmp/tg.json; exit 1; }            git rm -q "$f"
           done
           if ! git diff --cached --quiet; then
             git -c user.name=vmw -c user.email=actions@users.noreply.github.com commit -qm "Video sent"
