@@ -10,7 +10,7 @@ jobs:
   video:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -19,13 +19,29 @@ jobs:
           TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          # remove pasted spaces, new lines, quotes and a leading "bot"
+          TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]\"'"); TOKEN=${TOKEN#bot}
+          CHAT=$(printf %s "$CHAT" | tr -d "[:space:]\"'")
+          if [ -z "$TOKEN" ]; then echo "::error::TELEGRAM_TOKEN secret is empty or has another name"; exit 1; fi
+          if [ -z "$CHAT" ]; then echo "::error::TELEGRAM_CHAT_ID secret is empty or has another name"; exit 1; fi
+
+          check() {  # $1 = what is being done, then curl options
+            local what=$1; shift
+            local code
+            code=$(curl -sS -o /tmp/tg.json -w '%{http_code}' "$@")
+            if [ "$code" != 200 ]; then echo "::error::$what failed ($code): $(cat /tmp/tg.json)"; exit 1; fi
+          }
+          check "Token check" "https://api.telegram.org/bot$TOKEN/getMe"
+          check "Chat ID check" "https://api.telegram.org/bot$TOKEN/getChat?chat_id=$CHAT"
+
           shopt -s nullglob
           for f in social-queue/*.jpg social-queue/*.png; do
-            ffmpeg -y -loop 1 -i "$f" -f lavfi -i anullsrc -t 15 -r 30 \
+            ffmpeg -loglevel error -y -loop 1 -i "$f" -f lavfi -i anullsrc -t 15 -r 30 \
               -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:white" \
               -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /tmp/video.mp4
-                       curl --fail-with-body -sS -o /tmp/tg.json -F chat_id="$CHAT" -F caption="Your YouTube video." \
-              -F video=@/tmp/video.mp4 "https://api.telegram.org/bot$TOKEN/sendVideo" || { cat /tmp/tg.json; exit 1; }            git rm -q "$f"
+            check "Sending the video" -F chat_id="$CHAT" -F caption="Your YouTube video." \
+              -F video=@/tmp/video.mp4 "https://api.telegram.org/bot$TOKEN/sendVideo"
+            git rm -q "$f"
           done
           if ! git diff --cached --quiet; then
             git -c user.name=vmw -c user.email=actions@users.noreply.github.com commit -qm "Video sent"
