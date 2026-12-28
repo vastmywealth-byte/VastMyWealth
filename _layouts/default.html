@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% if page.ref %}{% assign versions = site.posts | where: "ref", page.ref %}
+{% for v in versions %}<link rel="alternate" hreflang="{{ v.lang }}" href="{{ v.url | absolute_url }}">
+{% if v.lang == "en" %}<link rel="alternate" hreflang="x-default" href="{{ v.url | absolute_url }}">{% endif %}
+{% endfor %}{% endif %}
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#17231f;--link:#0b6b50}
+@media (prefers-color-scheme:dark){:root{--bg:#121a18;--ink:#e6ece9;--link:#6fd3b0}}
+body{max-width:40rem;margin:auto;padding:1.25rem;background:var(--bg);color:var(--ink);font:1.05rem/1.7 Georgia,serif}
+a{color:var(--link)} img{max-width:100%;height:auto} h1{line-height:1.25}
+.langs a{display:inline-block;margin:0 .5rem .5rem 0;padding:.1rem .6rem;border:1px solid;border-radius:1rem;text-decoration:none}
+footer{font-size:.85rem;border-top:1px solid;margin-top:2rem}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<p><a href="/">{{ site.title }}</a></p>
+{% if page.layout and page.url != "/blog/" %}
+{% if page.ref %}
+<p id="suggest" hidden></p>
+<nav class="langs">
+{% assign labels = "en:English,mr:मराठी,gu:ગુજરાતી,ml:മലയാളം,te:తెలుగు,kn:ಕನ್ನಡ,ta:தமிழ்" | split: "," %}
+{% for l in labels %}{% assign pair = l | split: ":" %}{% assign v = versions | where: "lang", pair[0] | first %}
+{% if v %}<a href="{{ v.url }}" data-lang="{{ pair[0] }}">{{ pair[1] }}</a>{% endif %}{% endfor %}
+</nav>
+{% endif %}
+<h1>{{ page.title }}</h1>
+<p><time>{{ page.date | date: "%d %B %Y" }}</time></p>
+{% if page.image %}<img src="{{ page.image }}" alt="{{ page.title | escape }}">{% endif %}
+{% endif %}
+{{ content }}
+<p><a href="https://app.vastmywealth.com/enquiry.html">Become a partner</a></p>
+{% if page.ref %}
+<footer>
+<p>Disclaimer: The views in this blog are the blog owner’s own. They are general information, not financial, legal or tax advice.</p>
+{% if page.lang != "en" %}{% assign en = versions | where: "lang", "en" | first %}
+<p>This page was translated by machine and has not been checked. It may contain errors. The <a href="{{ en.url }}">English version</a> is the original.</p>{% endif %}
+</footer>
+<script>
+(function () {
+  var links = document.querySelectorAll('.langs a'), saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  links.forEach(function (a) {
+    a.onclick = function () { try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {} };
+  });
+  var want = saved || (navigator.language || 'en').slice(0, 2);
+  var text = { en: 'Read in English', mr: 'मराठीत वाचा', gu: 'ગુજરાતીમાં વાંચો', ml: 'മലയാളത്തിൽ വായിക്കുക',
+    te: 'తెలుగులో చదవండి', kn: 'ಕನ್ನಡದಲ್ಲಿ ಓದಿ', ta: 'தமிழில் படிக்க' };
+  var a = document.querySelector('.langs a[data-lang="' + want + '"]');
+  if (a && want !== document.documentElement.lang) {
+    var box = document.getElementById('suggest'), link = a.cloneNode(true);
+    link.textContent = text[want]; link.onclick = a.onclick;
+    box.appendChild(link); box.hidden = false;
+  }
+})();
+</script>
+{% endif %}
+</body>
+</html>
