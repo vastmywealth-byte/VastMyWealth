@@ -1,0 +1,16 @@
+title: VastMyWealth
+description: Guides on home, business and personal loans
+url: https://app.vastmywealth.com
+timezone: Asia/Kolkata
+permalink: /blog/:title/
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - tools
+  - social-queue
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: default
