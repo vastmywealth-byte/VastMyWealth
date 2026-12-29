@@ -13,50 +13,102 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg poppler-utils python3-pip
+          pip3 install --break-system-packages edge-tts
       - name: Make the video, send it on Telegram, clear the queue
         env:
           TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          # remove pasted spaces, new lines, quotes and a leading "bot"
           TOKEN=$(printf %s "$TOKEN" | tr -d "[:space:]\"'"); TOKEN=${TOKEN#bot}
           CHAT=$(printf %s "$CHAT" | tr -d "[:space:]\"'")
           if [ -z "$TOKEN" ]; then echo "::error::TELEGRAM_TOKEN secret is empty or has another name"; exit 1; fi
           if [ -z "$CHAT" ]; then echo "::error::TELEGRAM_CHAT_ID secret is empty or has another name"; exit 1; fi
-
-          check() {  # $1 = what is being done, then curl options
+          check() {
             local what=$1; shift
             local code
             code=$(curl -sS -o /tmp/tg.json -w '%{http_code}' "$@")
-            if [ "$code" != 200 ]; then echo "::error::$what failed ($code): $(cat /tmp/tg.json)"; exit 1; fi
+            if [ "$code" != "200" ]; then echo "::error::$what failed ($code): $(cat /tmp/tg.json)"; exit 1; fi
           }
           check "Token check" "https://api.telegram.org/bot$TOKEN/getMe"
           check "Chat ID check" "https://api.telegram.org/bot$TOKEN/getChat?chat_id=$CHAT"
-
           shopt -s nullglob
           for go in social-queue/*.go; do
             batch=$(basename "$go" .go)
-            pics=(social-queue/"$batch"-*)
+            rm -rf /tmp/work && mkdir -p /tmp/work
+            queued=(social-queue/"$batch"-*)
+            pdf_file="social-queue/$batch-book.pdf"
+            script_file="social-queue/$batch.txt"
+
+            # 1) Build ordered list of page images (from PDF or uploaded images)
+            if [ -f "$pdf_file" ]; then
+              pdftoppm -png -r 150 "$pdf_file" /tmp/work/page
+              pics=(/tmp/work/page-*.png)
+              # If no script was pasted, try extracting text from the PDF
+              if [ ! -f "$script_file" ]; then
+                pdftotext "$pdf_file" /tmp/work/script.txt || true
+                [ -s /tmp/work/script.txt ] && script_file="/tmp/work/script.txt"
+              fi
+            else
+              pics=("${queued[@]}")
+            fi
+
             [ ${#pics[@]} -gt 0 ] || { git rm -q "$go"; continue; }
-            secs=5; [ ${#pics[@]} -eq 1 ] && secs=15
-            # full screen: blurred copy of the picture behind, whole picture in front, soft fade between pictures
+
+            # 2) Auto-detect Hindi vs English and build voiceover (if script text exists)
+            HAS_AUDIO=0
+            if [ -f "$script_file" ] && [ -s "$script_file" ]; then
+              if grep -qP '[\x{0900}-\x{097F}]' "$script_file"; then
+                VOICE="hi-IN-SwaraNeural"
+              else
+                VOICE="en-IN-NeerjaNeural"
+              fi
+              echo "Generating voiceover using $VOICE"
+              if edge-tts --voice "$VOICE" --file "$script_file" --write-media /tmp/work/voice.mp3; then
+                HAS_AUDIO=1
+              fi
+            fi
+
+            # 3) Calculate per-page duration
+            if [ "$HAS_AUDIO" -eq 1 ]; then
+              TOTAL_SECS=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 /tmp/work/voice.mp3 | awk '{printf "%d", ($1 + 0.999)}')
+              secs=$(( (TOTAL_SECS + ${#pics[@]} - 1) / ${#pics[@]} ))
+              [ "$secs" -lt 3 ] && secs=3
+            else
+              secs=7; [ ${#pics[@]} -eq 1 ] && secs=15
+            fi
+
+            # 4) Render both horizontal and vertical videos
             for shape in "1920 1080 YouTube_horizontal" "1080 1920 Vertical_Shorts_Reels_Status"; do
               read -r W H NAME <<< "$shape"
               : > /tmp/list.txt
               n=0
               for f in "${pics[@]}"; do
                 n=$((n+1))
-                ffmpeg -loglevel error -y -loop 1 -framerate 30 -i "$f" -f lavfi -i anullsrc=r=44100:cl=stereo -t $secs -filter_complex \
-                  "[0:v]split[a][b];[a]scale=$W:$H:force_original_aspect_ratio=increase,crop=$W:$H,gblur=sigma=30[bg];[b]scale=$W:$H:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fade=t=in:d=0.5,fade=t=out:st=$((secs-1)).5:d=0.5,setsar=1,format=yuv420p[v]" \
-                  -map "[v]" -map 1:a -r 30 -c:v libx264 -c:a aac "/tmp/$NAME-$n.mp4"
+                ffmpeg -loglevel error -y -loop 1 -framerate 30 -i "$f" -t $secs -filter_complex \
+                  "[0:v]split[a][b];[a]scale=$W:$H:force_original_aspect_ratio=increase,crop=$W:$H,gblur=sigma=30[bg];[b]scale=$W:$H:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fade=t=in:d=0.5,fade=t=out:st=$((secs-1)):d=0.5,setsar=1,format=yuv420p[v]" \
+                  -map "[v]" -r 30 -c:v libx264 "/tmp/$NAME-$n.mp4"
                 echo "file '/tmp/$NAME-$n.mp4'" >> /tmp/list.txt
               done
-              ffmpeg -loglevel error -y -f concat -safe 0 -i /tmp/list.txt -c copy -movflags +faststart "/tmp/$NAME.mp4"
+              ffmpeg -loglevel error -y -f concat -safe 0 -i /tmp/list.txt -c copy "/tmp/$NAME-silent.mp4"
+
+              if [ "$HAS_AUDIO" -eq 1 ]; then
+                ffmpeg -loglevel error -y -i "/tmp/$NAME-silent.mp4" -i /tmp/work/voice.mp3 \
+                  -map 0:v -map 1:a -c:v copy -c:a aac -shortest -movflags +faststart "/tmp/$NAME.mp4"
+              else
+                ffmpeg -loglevel error -y -i "/tmp/$NAME-silent.mp4" -f lavfi -i anullsrc=r=44100:cl=stereo \
+                  -map 0:v -map 1:a -c:v copy -c:a aac -shortest -movflags +faststart "/tmp/$NAME.mp4"
+              fi
+
               check "Sending $NAME" -F chat_id="$CHAT" -F caption="$NAME" -F width="$W" -F height="$H" -F supports_streaming=true \
                 -F video=@"/tmp/$NAME.mp4" "https://api.telegram.org/bot$TOKEN/sendVideo"
             done
-            git rm -q "$go" "${pics[@]}"
+
+            # 5) Clean up queue files in GitHub
+            git rm -q "$go" "${queued[@]}"
+            [ -f "social-queue/$batch.txt" ] && git rm -q "social-queue/$batch.txt"
           done
           if ! git diff --cached --quiet; then
             git -c user.name=vmw -c user.email=actions@users.noreply.github.com commit -qm "Video sent"
