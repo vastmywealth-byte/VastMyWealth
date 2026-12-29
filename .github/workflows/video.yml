@@ -36,11 +36,15 @@ jobs:
 
           shopt -s nullglob
           for f in social-queue/*.jpg social-queue/*.png; do
-            ffmpeg -loglevel error -y -loop 1 -i "$f" -f lavfi -i anullsrc -t 15 -r 30 \
-              -vf "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:white" \
-              -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest /tmp/video.mp4
-            check "Sending the video" -F chat_id="$CHAT" -F caption="Your YouTube video." \
-              -F video=@/tmp/video.mp4 "https://api.telegram.org/bot$TOKEN/sendVideo"
+            # full screen: blurred copy of the banner behind, whole banner in front (nothing is cut off)
+            for shape in "1920 1080 YouTube_horizontal" "1080 1920 Vertical_Shorts_Reels_Status"; do
+              read -r W H NAME <<< "$shape"
+              ffmpeg -loglevel error -y -loop 1 -i "$f" -f lavfi -i anullsrc -t 15 -r 30 -filter_complex \
+                "[0:v]split[a][b];[a]scale=$W:$H:force_original_aspect_ratio=increase,crop=$W:$H,gblur=sigma=30[bg];[b]scale=$W:$H:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,format=yuv420p[v]" \
+                -map "[v]" -map 1:a -c:v libx264 -c:a aac -shortest "/tmp/$NAME.mp4"
+              check "Sending $NAME" -F chat_id="$CHAT" -F caption="$NAME" -F width="$W" -F height="$H" -F supports_streaming=true \
+                -F video=@"/tmp/$NAME.mp4" "https://api.telegram.org/bot$TOKEN/sendVideo"
+            done
             git rm -q "$f"
           done
           if ! git diff --cached --quiet; then
