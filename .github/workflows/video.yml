@@ -1,7 +1,7 @@
 name: Banner to video
 on:
   push:
-    paths: ['social-queue/*.jpg', 'social-queue/*.png']
+    paths: ['social-queue/*.go']
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,17 +35,28 @@ jobs:
           check "Chat ID check" "https://api.telegram.org/bot$TOKEN/getChat?chat_id=$CHAT"
 
           shopt -s nullglob
-          for f in social-queue/*.jpg social-queue/*.png; do
-            # full screen: blurred copy of the banner behind, whole banner in front (nothing is cut off)
+          for go in social-queue/*.go; do
+            batch=$(basename "$go" .go)
+            pics=(social-queue/"$batch"-*)
+            [ ${#pics[@]} -gt 0 ] || { git rm -q "$go"; continue; }
+            secs=5; [ ${#pics[@]} -eq 1 ] && secs=15
+            # full screen: blurred copy of the picture behind, whole picture in front, soft fade between pictures
             for shape in "1920 1080 YouTube_horizontal" "1080 1920 Vertical_Shorts_Reels_Status"; do
               read -r W H NAME <<< "$shape"
-              ffmpeg -loglevel error -y -loop 1 -i "$f" -f lavfi -i anullsrc -t 15 -r 30 -filter_complex \
-                "[0:v]split[a][b];[a]scale=$W:$H:force_original_aspect_ratio=increase,crop=$W:$H,gblur=sigma=30[bg];[b]scale=$W:$H:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1,format=yuv420p[v]" \
-                -map "[v]" -map 1:a -c:v libx264 -c:a aac -shortest "/tmp/$NAME.mp4"
+              : > /tmp/list.txt
+              n=0
+              for f in "${pics[@]}"; do
+                n=$((n+1))
+                ffmpeg -loglevel error -y -loop 1 -framerate 30 -i "$f" -f lavfi -i anullsrc=r=44100:cl=stereo -t $secs -filter_complex \
+                  "[0:v]split[a][b];[a]scale=$W:$H:force_original_aspect_ratio=increase,crop=$W:$H,gblur=sigma=30[bg];[b]scale=$W:$H:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fade=t=in:d=0.5,fade=t=out:st=$((secs-1)).5:d=0.5,setsar=1,format=yuv420p[v]" \
+                  -map "[v]" -map 1:a -r 30 -c:v libx264 -c:a aac "/tmp/$NAME-$n.mp4"
+                echo "file '/tmp/$NAME-$n.mp4'" >> /tmp/list.txt
+              done
+              ffmpeg -loglevel error -y -f concat -safe 0 -i /tmp/list.txt -c copy -movflags +faststart "/tmp/$NAME.mp4"
               check "Sending $NAME" -F chat_id="$CHAT" -F caption="$NAME" -F width="$W" -F height="$H" -F supports_streaming=true \
                 -F video=@"/tmp/$NAME.mp4" "https://api.telegram.org/bot$TOKEN/sendVideo"
             done
-            git rm -q "$f"
+            git rm -q "$go" "${pics[@]}"
           done
           if ! git diff --cached --quiet; then
             git -c user.name=vmw -c user.email=actions@users.noreply.github.com commit -qm "Video sent"
