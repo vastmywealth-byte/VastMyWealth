@@ -16,7 +16,7 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg poppler-utils python3-pip
-          pip3 install --break-system-packages edge-tts
+          pip3 install --break-system-packages edge-tts pillow
       - name: Make the video, send it on Telegram, clear the queue
         env:
           TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -42,15 +42,50 @@ jobs:
             pdf_file="social-queue/$batch-book.pdf"
             script_file="social-queue/$batch.txt"
 
-            # 1) Build ordered list of page images (from PDF or uploaded images)
+            # 1) Build ordered list of page images (from PDF, single 6-panel comic, or uploaded images)
             if [ -f "$pdf_file" ]; then
               pdftoppm -png -r 150 "$pdf_file" /tmp/work/page
               pics=(/tmp/work/page-*.png)
-              # If no script was pasted, try extracting text from the PDF
               if [ ! -f "$script_file" ]; then
                 pdftotext "$pdf_file" /tmp/work/script.txt || true
                 [ -s /tmp/work/script.txt ] && script_file="/tmp/work/script.txt"
               fi
+            elif [ ${#queued[@]} -eq 1 ]; then
+              python3 - "${queued[0]}" /tmp/work << 'EOF'
+          import sys
+          from PIL import Image
+
+          img_path, out_dir = sys.argv[1], sys.argv[2]
+          im = Image.open(img_path).convert("RGB")
+          w, h = im.size
+
+          # Only auto-crop if it's a tall portrait image (like a 2x3 comic grid)
+          if h > w * 1.15:
+              # Slide 01: Title header (top ~13%)
+              header_bottom = int(h * 0.13)
+              im.crop((0, 0, w, header_bottom)).save(f"{out_dir}/panel-01.png")
+
+              # Grid area: bottom 87%, split into 2 columns x 3 rows with small padding
+              top_y = header_bottom
+              grid_h = h - top_y
+              col_w = w // 2
+              row_h = grid_h // 3
+              pad_x = int(w * 0.015)
+              pad_y = int(grid_h * 0.01)
+
+              idx = 2
+              for r in range(3):
+                  for c in range(2):
+                      x1 = max(0, c * col_w + (pad_x if c == 1 else 0))
+                      x2 = min(w, (c + 1) * col_w - (pad_x if c == 0 else 0))
+                      y1 = max(top_y, top_y + r * row_h + (pad_y if r > 0 else 0))
+                      y2 = min(h, top_y + (r + 1) * row_h - (pad_y if r < 2 else 0))
+                      im.crop((x1, y1, x2, y2)).save(f"{out_dir}/panel-{idx:02d}.png")
+                      idx += 1
+          else:
+              im.save(f"{out_dir}/panel-01.png")
+          EOF
+              pics=(/tmp/work/panel-*.png)
             else
               pics=("${queued[@]}")
             fi
@@ -77,7 +112,7 @@ jobs:
               secs=$(( (TOTAL_SECS + ${#pics[@]} - 1) / ${#pics[@]} ))
               [ "$secs" -lt 3 ] && secs=3
             else
-              secs=7; [ ${#pics[@]} -eq 1 ] && secs=15
+              secs=5; [ ${#pics[@]} -eq 1 ] && secs=15
             fi
 
             # 4) Render both horizontal and vertical videos
