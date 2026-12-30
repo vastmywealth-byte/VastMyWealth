@@ -498,7 +498,15 @@
       var im = document.createElement('img');
       im.alt = ''; im.decoding = 'async';
       im.referrerPolicy = 'no-referrer';
-      im.onerror = function () { a.innerHTML = ''; asText(); };
+      var retried = false;
+      im.onerror = function () {
+        // <base href="/"> makes a plain file name such as "logo.png" look in the site root. If the logo sits next to this page instead, try that once.
+        if (!retried && !/^([a-z]+:)?\/\//i.test(logo) && logo.charAt(0) !== '/' && !/^data:/i.test(logo)) {
+          retried = true;
+          try { im.src = new URL(logo, location.href).href; return; } catch (e) {}
+        }
+        a.innerHTML = ''; asText();
+      };
       im.src = logo;
       a.appendChild(im);
     } else asText();
