@@ -380,7 +380,7 @@
     LAP: 'A loan against property usually gives a larger amount than an unsecured loan. Share a few details and our advisor will match you with the best lender.',
     HL: 'Share a few details and our advisor will match you with the best home loan lender for your profile.',
     WC: 'Working Capital for business owners: get up to 150% of your property value, and up to 25% of your annual turnover.',
-    CC: 'Compare the free cards with no joining fee. Renewal fees are listed on each bank's page before you apply.',
+    CC: 'Compare the free cards with no joining fee. Renewal fees are listed on each bank\'s page before you apply.',
     IL: 'Instant lenders check eligibility in minutes with very little paperwork, usually for up to ₹5 lakh. Compare a few and choose the best fit.',
     SU: 'Startup loans need only KYC to check eligibility. Compare the lenders and choose the best fit.'
   };
@@ -733,7 +733,7 @@ $('bounceAdvice').addEventListener('click', function (e) {
     note.className = 'alert info';
     note.textContent = data.isFallback
       ? 'Our team will personally find the best lender for your profile. Upload your documents to get started.'
-      : 'Applying with multiple lenders improves your chances of disbursement. We've also emailed you a secure link so you can continue any time.';
+      : 'Applying with multiple lenders improves your chances of disbursement. We\'ve also emailed you a secure link so you can continue any time.';
     $('lenderCards').innerHTML = (data.lenders || []).map(function (l, i) {
       return '<div class="lender-card"><div class="lender-rank">' + (i + 1) + '</div><div class="lender-info"><div class="lender-name">' + esc(l.name) + '</div>' +
         (l.rateBand ? '<div class="lender-rate">' + esc(l.rateBand) + '</div>' : '') + '</div>' +
@@ -741,7 +741,7 @@ $('bounceAdvice').addEventListener('click', function (e) {
     }).join('');
     actionsHtml([
       '<button class="btn btn-primary btn-block" data-act="docs">Upload documents now</button>',
-      '<button class="btn btn-ghost btn-block" data-act="later">I'll upload later</button>'
+      '<button class="btn btn-ghost btn-block" data-act="later">I\'ll upload later</button>'
     ]);
     show(['resultsWrap']);
   }
@@ -944,7 +944,7 @@ $('bounceAdvice').addEventListener('click', function (e) {
           }
           if (r && r.success) {
             $('doneWrapMsg').textContent = missingLabels.length
-              ? ('Thank you! We've received your documents. ' + (missingLabels.length === 1 ? 'One file' : missingLabels.length + ' files') +
+              ? ('Thank you! We\'ve received your documents. ' + (missingLabels.length === 1 ? 'One file' : missingLabels.length + ' files') +
                  ' (' + missingLabels.slice(0, 4).join(', ') + (missingLabels.length > 4 ? '…' : '') + ') could not be uploaded automatically — ' +
                  'our team will reach out and collect ' + (missingLabels.length === 1 ? 'it' : 'them') + ' from you separately, or you can WhatsApp it to us any time. ' +
                  'You can come back any time and use “Already applied?” to check your status.')
@@ -1140,4 +1140,3 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 </body>
 </html>
-Displaying apply.html.
