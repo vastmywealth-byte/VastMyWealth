@@ -10,6 +10,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apply for a Loan — VastMyWealth Digital</title>
+<meta name="description" content="Complete your online loan application with VastMyWealth Digital. Apply for Home Loan, Business Loan, Working Capital, LAP, or track your existing loan status." />
+<link rel="canonical" href="https://app.vastmywealth.com/apply.html" />
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B1A38">
 <link rel="apple-touch-icon" href="1000550390.png">
@@ -19,7 +21,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <!-- ===================== CO-BRANDED PARTNER BANNER ===================== -->
 <style>
   :root { --pc-bg:#0A1530; --pc-gold:#D4A64A; --pc-text:#FFFFFF; --pc-muted:#9FB0CC; }
@@ -62,7 +63,6 @@
   </div>
 </div>
   <!-- ====================================================================== -->
-
 <header class="app-header">
   
   <div class="in">
@@ -73,15 +73,12 @@
     <div class="hdr-right"><a class="hdr-link" href="index.html">← Home</a></div>
   </div>
 </header>
-
 <main class="wrap">
-
   <!-- Shown first while we check who is visiting (prevents a blank form flashing up) -->
   <section id="checkingState" class="card state-box">
     <div class="spinner"></div>
     <p id="checkingText">Loading…</p>
   </section>
-
   <!-- ALREADY APPLIED -->
   <section id="trackCard" class="card hidden">
     <div class="card-title">Already applied?</div>
@@ -131,7 +128,6 @@
     <p class="small muted center mt12">🔒 Your details are kept confidential.</p>
   </div>
 </section>
-
 <section id="adResultsWrap" class="hidden">
   <div class="hero" style="padding-bottom:12px;">
     <h1 id="adResHeading">Top lenders for you</h1>
@@ -149,7 +145,6 @@
       <h1>Apply for your loan in minutes</h1>
       <p>Tell us a bit about yourself and we'll match you with a banker who will personally process your loan.</p>
     </div>
-
     <div id="dupNotice" class="alert warn hidden">
       <b>You already have an application with us.</b>
       <div id="dupText" class="mt8"></div>
@@ -158,7 +153,6 @@
         <button type="button" class="btn btn-ghost btn-sm" id="dupNew">Start a new one anyway</button>
       </div>
     </div>
-
     <div class="loan-toggle" id="loanToggle">
       <button type="button" class="active" data-val="PL">💰 Personal Loan</button>
       <button type="button" data-val="BL">💼 Business Loan</button>
@@ -177,7 +171,6 @@
         <button type="button" data-b="SAL">I'm salaried</button>
       </div></div>
     <div class="alert hidden" id="fGuide" style="margin-bottom:14px"></div>
-
     <div class="card">
       <div class="card-title">Basic details</div>
       <div class="field" style="margin-top:14px;"><label for="f_name">Full name<span class="req">*</span></label><input type="text" id="f_name" autocomplete="name"></div>
@@ -219,7 +212,6 @@
         <input type="number" id="f_personCount" min="2" max="10" value="2" inputmode="numeric">
       </div>
     </div>
-
     <div class="card">
       <div class="card-title">Financial details</div>
       <div id="blFields" class="hidden" style="margin-top:14px;">
@@ -263,7 +255,6 @@
 <div id="bounceAdvice" class="alert warn hidden"></div>
       <div class="field"><label for="f_enquiries">Loan enquiries (last 3 months)</label><input type="text" id="f_enquiries" inputmode="numeric" placeholder="Optional"></div>
     </div>
-
     <div class="card hidden" id="propertySection">
       <div class="card-title">Property details</div>
       <div class="field" style="margin-top:14px;"><label for="f_propertyAddress">Property address<span class="req">*</span></label><input type="text" id="f_propertyAddress"></div>
@@ -272,7 +263,6 @@
         <div class="field"><label for="f_marketValue">Market value (₹)<span class="req">*</span></label><input type="text" id="f_marketValue" inputmode="numeric"></div>
       </div>
     </div>
-
     <div class="card">
       <div class="field">
         <div class="check-row">
@@ -281,18 +271,15 @@
         </div>
       </div>
     </div>
-
     <div id="formError" class="alert hidden"></div>
     <button class="btn btn-primary btn-block" id="submitBtn">Apply</button>
     <p class="small muted center mt12">🔒 We match you with lenders first — documents come next.</p>
   </div>
-
   <!-- SUBMITTING -->
   <section id="loadingState" class="card state-box hidden">
     <div class="spinner"></div>
     <p id="loadingText">Matching you with lenders…</p>
   </section>
-
   <!-- RESULTS / STATUS -->
   <section id="resultsWrap" class="hidden">
     <div class="hero" style="padding-bottom:12px;">
@@ -304,14 +291,13 @@
     <div id="lenderCards"></div>
     <div id="resultsActions" class="btn-stack"></div>
   </section>
-
   <!-- DOCUMENTS -->
   <section id="docWrap" class="hidden">
     <div class="hero" style="padding-bottom:12px;">
       <h1>Upload your documents</h1>
       <p>Upload your documents for same-day processing. Photos or PDFs, up to 10 MB each.</p>
     </div>
-    <div class="card" id="loanBotBanner" style="position:relative;">
+    <div class="card" id="loanBotBanner" style="position:relative;display:none;">
       <button type="button" id="loanBotDismiss" aria-label="Dismiss" style="position:absolute;top:8px;right:10px;background:none;border:none;font-size:18px;line-height:1;cursor:pointer;color:var(--muted,#888);">&times;</button>
       <div style="font-weight:600;padding-right:20px;">Create your Loan Bot for Free</div>
       <p class="small muted mt4" style="margin-top:4px;">Never run out of finance — loan updates at your fingertips.</p>
@@ -329,7 +315,6 @@
       <p class="small muted center mt12">🔒 Your documents are confidential and reviewed only by our underwriting team.</p>
     </div>
   </section>
-
   <!-- DONE -->
   <section id="doneWrap" class="hidden">
     <div class="card center">
@@ -339,7 +324,6 @@
       <a class="btn btn-primary btn-block mt16" href="index.html">Back to home</a>
     </div>
   </section>
-
   <!-- LINK PROBLEM -->
   <section id="blockedWrap" class="hidden">
     <div class="card center">
@@ -351,7 +335,6 @@
     </div>
   </section>
 </main>
-
 <script src="config.js"></script>
 <script src="common.js"></script>
 <script>
@@ -359,7 +342,6 @@
   'use strict';
   var $ = VMW.$, esc = VMW.esc, C = VMW_CONFIG;
   var params = new URLSearchParams(location.search);
-
     // Referrer code: a ref in THIS link always wins over one saved from an earlier visit.
   var REF_LINK = (params.get('ref') || '').trim();
   var SAVED_REF = (localStorage.getItem('vmw_partner_ref') || '').trim();
@@ -369,7 +351,6 @@
   }
   if (REF_LINK) localStorage.setItem('vmw_partner_ref', REF_LINK);
   var REF = REF_LINK || SAVED_REF;
-
   // Ad source (Meta etc.): kept for the whole visit so instant.html / cards.html and the lead can carry it.
   var ATTR = {};
   try { ATTR = JSON.parse(sessionStorage.getItem('vmw_attr') || '{}') || {}; } catch (e) { ATTR = {}; }
@@ -377,7 +358,6 @@
   var CLICK_ID = params.get('fbclid') || params.get('gclid') || params.get('click_id') || '';
   if (CLICK_ID) ATTR.click_id = CLICK_ID;
   try { sessionStorage.setItem('vmw_attr', JSON.stringify(ATTR)); } catch (e) {}
-
   // ?loan=PL|BL|HL|LAP|WC|IL|CC|SU  — lets an ad open straight on one product
   var LOAN_PARAM = String(params.get('loan') || '').trim().toUpperCase();
   var INSTANT_LIMIT = 200000;   // (kept for reference: instant lenders usually offer up to Rs 5 lakh)
@@ -389,7 +369,6 @@
     if (params.get('e') === '1') q.push('e=1');   // came from Loan Mela: details already given
     location.href = page + (q.length ? '?' + q.join('&') : '');
   }
-
   // ---- guided routing: advise first, then show the right option ----
   //   instant page : Credit Card is its own page; Personal Loan (any amount), Instant, Startup, and Business Loan with turnover below Rs 1 crore
   //   normal (our team) : Business Loan with turnover of Rs 1 crore or more, Loan Against Property, Home Loan, Working Capital
@@ -401,7 +380,7 @@
     LAP: 'A loan against property usually gives a larger amount than an unsecured loan. Share a few details and our advisor will match you with the best lender.',
     HL: 'Share a few details and our advisor will match you with the best home loan lender for your profile.',
     WC: 'Working Capital for business owners: get up to 150% of your property value, and up to 25% of your annual turnover.',
-    CC: 'Compare the free cards with no joining fee. Renewal fees are listed on each bank\'s page before you apply.',
+    CC: 'Compare the free cards with no joining fee. Renewal fees are listed on each bank's page before you apply.',
     IL: 'Instant lenders check eligibility in minutes with very little paperwork, usually for up to ₹5 lakh. Compare a few and choose the best fit.',
     SU: 'Startup loans need only KYC to check eligibility. Compare the lenders and choose the best fit.'
   };
@@ -416,12 +395,10 @@
     if (lt === 'BL') return band === 'LOW' ? GUIDE.BL_LOW : band === 'HIGH' ? GUIDE.BL_HIGH : band === 'SAL' ? GUIDE.BL_SAL : 'Tell us your business turnover for last year, so we can suggest the best route.';
     return GUIDE[lt] || '';
   }
-
   // Contact details come from the server (getRefContact). pname / pmob in old long links
   // are only a fallback until the lookup answers.
   var PNAME = (params.get('pname') || localStorage.getItem('vmw_partner_pname') || '').trim();
   var PMOB = (params.get('pmob') || localStorage.getItem('vmw_partner_pmob') || '').trim();
-
   function renderPartnerBanner() {
     var pHeader = $('vmwPartnerHeader');
     if (!pHeader || !(PNAME || PMOB)) return;
@@ -431,7 +408,6 @@
       .map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || '👤';
     var codeEl = $('vmwPartnerCode');
     if (REF) { codeEl.textContent = 'ID ' + REF; codeEl.style.display = ''; } else { codeEl.style.display = 'none'; }
-
     var mob = String(PMOB || '').replace(/\D/g, '').slice(-10);
     var hasMob = mob.length === 10;
     ['vmwPartnerMobile', 'vmwPartnerCall', 'vmwPartnerWa'].forEach(function (id) { $(id).style.display = hasMob ? '' : 'none'; });
@@ -444,7 +420,6 @@
     pHeader.style.display = 'block';
   }
   renderPartnerBanner();
-
   // Every loan type (Home Loan and Loan Against Property included) is offered on every link, partner links too.
   function applyLoanTypeMenu() {
     var full = true;
@@ -463,7 +438,6 @@
   var VIEWS = ['checkingState', 'trackCard', 'formWrap', 'loadingState', 'resultsWrap', 'docWrap', 'doneWrap', 'blockedWrap', 'adWrap', 'adResultsWrap'];
   var S = { loanType: 'PL', employmentType: null, companyType: null, personCount: 2, residenceType: null,
             leadId: null, profile: {}, forceNew: false, docStore: {}, warnedMissing: false, trackedMobile: '', lastDup: null, bounceCleared: null };
-
   function show(ids) {
     VIEWS.forEach(function (v) { $(v).classList.toggle('hidden', ids.indexOf(v) === -1); });
     window.scrollTo(0, 0);
@@ -472,17 +446,14 @@
   function val(id) { var el = $(id); return el ? String(el.value).trim() : ''; }
   function num(id) { return val(id).replace(/[^0-9.]/g, ''); }
   function waTeam(text) { return VMW.waLink(C.WHATSAPP_NUMBER, text); }
-
   /* ---------- form behaviour ---------- */
-  VMW.wireAmount($('f_income')); VMW.wireAmount($('f_emi')); VMW.wireAmount($('f_loanAmount')); VMW.wireAmount($('f_marketValue'));
-  VMW.wireDigits($('f_mobile'), 10); VMW.wireDigits($('trackMobile'), 10); VMW.wireDigits($('f_pincode'), 6); VMW.wireDigits($('f_propertyPincode'), 6);
+  VMW.wireAmount('f_income');VMW.wireAmount('f_emi'); VMW.wireAmount('f_loanAmount');VMW.wireAmount('f_marketValue');
+  VMW.wireDigits('f_mobile', 10);VMW.wireDigits('trackMobile', 10); VMW.wireDigits('f_pincode', 6);VMW.wireDigits('f_propertyPincode', 6);
   VMW.autosuggest($('f_state'), function () { return VMW.lists.states; });
   VMW.loadLists('states');
-
   // partner / banker links only offer the loan types they handle — except the one
   // house number above, which gets the full menu (see applyLoanTypeMenu)
   applyLoanTypeMenu();
-
   function setActiveLoanButton() {
     var cur = S.variant ? 'WC' : S.loanType;
     document.querySelectorAll('#loanToggle button').forEach(function (b) { b.classList.toggle('active', b.dataset.val === cur); });
@@ -586,9 +557,9 @@ function checkStartupAmount() {
   box.classList.remove('hidden');
   if (amt > STARTUP_CAP) {
     $('f_loanAmount').value = String(STARTUP_CAP); $('f_loanAmount').dispatchEvent(new Event('input'));
-    box.textContent = 'Startup loans go up to \u20B95 lakh, so we have set your amount to \u20B95,00,000. Once your business is a year old you can apply for more.';
+    box.textContent = 'Startup loans go up to ₹5 lakh, so we have set your amount to ₹5,00,000. Once your business is a year old you can apply for more.';
   } else {
-    box.textContent = 'Startup loans (business about a year old or less) go up to \u20B95 lakh.';
+    box.textContent = 'Startup loans (business about a year old or less) go up to ₹5 lakh.';
   }
 }
 $('f_startYear').addEventListener('change', checkStartupAmount);
@@ -599,10 +570,8 @@ function vintageYearsFromStart(v) {
   var n = parseInt(t, 10); if (!n) return '';
   return n >= y ? '0.5' : String(Math.max(1, y - n));
 }
-
 /* ---------- bounce follow-up: cleared? if not, suggest LAP ---------- */
 function canOfferLap() { return true; }
-
 function updateBounceAdvice() {
   var b = val('f_bounces'), has = !!b && b !== 'No';
   $('bounceClearedField').classList.toggle('hidden', !has);
@@ -642,7 +611,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
     VMW.clearErrors($('formWrap'));
     var ok = true;
     function bad(id, msg) { VMW.setErr(id, msg); ok = false; }
-
     var name = val('f_name'); if (name.length < 2) bad('f_name', 'Please enter your full name.');
     var mobile = VMW.mobile10(val('f_mobile')); if (!/^[6-9]\d{9}$/.test(mobile)) bad('f_mobile', 'Enter a valid 10-digit mobile number.');
     var email = val('f_email'); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad('f_email', 'Enter a valid email address.');
@@ -672,7 +640,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
       if (!(parseFloat(num('f_marketValue')) > 0)) bad('f_marketValue', 'Enter the property market value.');
     }
     if (!$('f_consent').checked) bad('f_consent', 'Please tick the consent box to continue.');
-
     if (!ok) { VMW.focusFirstError($('formWrap')); return null; }
     return {
       name: name, mobile: mobile, email: email, state: state, pincode: pincode,
@@ -687,7 +654,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
       consentGiven: true, partnerCode: REF, pan: S.pan || '', variant: S.variant || '', attr: ATTR
     };
   }
-
   /* ---------- submit ---------- */
   function backToForm(msg, type) {
     showForm();
@@ -719,7 +685,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
       })
       .catch(function (err) { backToForm(VMW.errMsg(err) + ' Your details are still filled in — just tap the button again.'); });
   });
-
   function showDuplicate(data, profile) {
     S.lastDup = { leadId: data.existingLeadId, product: data.existingProduct, mobile: profile.mobile };
     $('dupText').textContent = 'A ' + VMW.productLabel(data.existingProduct) + ' application already exists for ' + profile.mobile + '. You can continue it (and upload documents), or start a separate new application.';
@@ -737,7 +702,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
     $('dupNotice').classList.add('hidden');
     $('submitBtn').click();
   });
-
   /* ---------- results & status screens ---------- */
   function timeline(steps) {
     $('timeline').innerHTML = steps.map(function (s, i) {
@@ -758,7 +722,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
     // Documents go to the WhatsApp API number (9405088782) so they are received and saved to the lead automatically.
     return VMW.waLink(C.WHATSAPP_DOCS_NUMBER || '919405088782', parts.join(' | '));
   }
-
   function renderFresh(data, profile) {
     $('resultsHeading').textContent = 'Your matched lenders';
     $('resultsSub').textContent = 'Based on your profile, here are your best-fit options.';
@@ -770,7 +733,7 @@ $('bounceAdvice').addEventListener('click', function (e) {
     note.className = 'alert info';
     note.textContent = data.isFallback
       ? 'Our team will personally find the best lender for your profile. Upload your documents to get started.'
-      : 'Applying with multiple lenders improves your chances of disbursement. We\'ve also emailed you a secure link so you can continue any time.';
+      : 'Applying with multiple lenders improves your chances of disbursement. We've also emailed you a secure link so you can continue any time.';
     $('lenderCards').innerHTML = (data.lenders || []).map(function (l, i) {
       return '<div class="lender-card"><div class="lender-rank">' + (i + 1) + '</div><div class="lender-info"><div class="lender-name">' + esc(l.name) + '</div>' +
         (l.rateBand ? '<div class="lender-rate">' + esc(l.rateBand) + '</div>' : '') + '</div>' +
@@ -778,11 +741,10 @@ $('bounceAdvice').addEventListener('click', function (e) {
     }).join('');
     actionsHtml([
       '<button class="btn btn-primary btn-block" data-act="docs">Upload documents now</button>',
-      '<button class="btn btn-ghost btn-block" data-act="later">I\'ll upload later</button>'
+      '<button class="btn btn-ghost btn-block" data-act="later">I'll upload later</button>'
     ]);
     show(['resultsWrap']);
   }
-
   function renderStatus(d) {
     S.leadId = d.leadId; S.loanType = d.product;
     S.profile = { name: d.name, email: d.email, mobile: S.trackedMobile, loanAmount: d.loanAmount || '', companyName: d.companyName || '' };
@@ -814,7 +776,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
     actionsHtml(items);
     show(['resultsWrap']);
   }
-
   $('resultsActions').addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     var act = b.getAttribute('data-act');
@@ -829,7 +790,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
     b.closest('.lender-card').classList.add('applied');
     VMW.get('logLenderApplication', { mobile: (S.profile || {}).mobile || '', lenderName: b.getAttribute('data-name'), loanType: S.loanType, hasUtm: b.getAttribute('data-utm') ? 'Yes' : 'No' }, { tries: 1 }).catch(function () { });
   });
-
   /* ---------- tracking / resuming ---------- */
   function runTrack(mobile, fromLink) {
     S.trackedMobile = mobile;
@@ -859,7 +819,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
     if (m.length !== 10) { VMW.showMsg($('trackMsg'), 'Please enter your 10-digit mobile number.', 'error'); return; }
     runTrack(m, false);
   });
-
   function resume(leadId, product) {
     if (product === 'VL' || product === 'EL') { location.replace(VMW.leadLink({ leadId: leadId, product: product, ref: REF })); return; }
     $('checkingText').textContent = 'Opening your application…';
@@ -886,14 +845,12 @@ $('bounceAdvice').addEventListener('click', function (e) {
       VMW.showMsg($('trackMsg'), VMW.errMsg(err), 'error');
     });
   }
-
   /* ---------- documents ---------- */
   function renderDocuments() {
     var SE = S.employmentType === 'Self-Employed', ct = S.companyType, html = '';
     var IMG = 'JPG, PNG or PDF', ANY = 'image/*,.pdf', box = VMW.docBox;
     function h(t) { return '<div class="group-label">' + esc(t) + '</div>'; }
     var pwd = '<div class="field"><label for="f_stmtPassword">Bank statement PDF password (if any)</label><input type="password" id="f_stmtPassword" autocomplete="off" placeholder="Leave blank if not password-protected"></div>';
-
     if (!SE) {
       html += h('Identity') + box('pan', 'PAN card', IMG, ANY) + box('aadhar', 'Aadhaar card', IMG, ANY) + box('selfieApplicant', 'Your selfie / photo', 'Clear face photo — JPG or PNG', 'image/*');
       html += h('Income proof') + box('salarySlips', 'Salary slips — last 3 months', 'You can select more than one file', ANY, true) +
@@ -933,7 +890,6 @@ $('bounceAdvice').addEventListener('click', function (e) {
     show(['docWrap']);
   }
   $('docBack').addEventListener('click', function () { location.href = 'index.html'; });
-
   $('docSubmitBtn').addEventListener('click', function () {
     var btn = this, box = $('docContainer'), msg = $('docMsg');
     var jobs = VMW.collectJobs(box, S.docStore);
@@ -988,7 +944,7 @@ $('bounceAdvice').addEventListener('click', function (e) {
           }
           if (r && r.success) {
             $('doneWrapMsg').textContent = missingLabels.length
-              ? ('Thank you! We\'ve received your documents. ' + (missingLabels.length === 1 ? 'One file' : missingLabels.length + ' files') +
+              ? ('Thank you! We've received your documents. ' + (missingLabels.length === 1 ? 'One file' : missingLabels.length + ' files') +
                  ' (' + missingLabels.slice(0, 4).join(', ') + (missingLabels.length > 4 ? '…' : '') + ') could not be uploaded automatically — ' +
                  'our team will reach out and collect ' + (missingLabels.length === 1 ? 'it' : 'them') + ' from you separately, or you can WhatsApp it to us any time. ' +
                  'You can come back any time and use “Already applied?” to check your status.')
@@ -1005,7 +961,6 @@ S.quick = false; S.pan = ''; S.quickLoan = ''; S.quickAmount = '';
 VMW.wireAmount($('a_amount'));
 $('a_pan').addEventListener('input', function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
 // HL/LAP visibility in both the toggle and this select is handled by applyLoanTypeMenu() above.
-
 // Each step gets its own history entry, so the phone's back button moves between steps.
 var QUICK_STEPS = { ad: ['adWrap'], adres: ['adResultsWrap'], form: ['formWrap'] };
 function goStep(step, push) {
@@ -1017,7 +972,6 @@ window.addEventListener('popstate', function (e) {
   var st = e.state && e.state.vmwStep;
   if (S.quick && st && QUICK_STEPS[st]) show(QUICK_STEPS[st]);
 });
-
 function showQuick() {
   S.quick = true;
   try {   // after a refresh, keep loan type and amount (PAN is deliberately not stored)
@@ -1028,7 +982,6 @@ function showQuick() {
   updateQuickRoute();
   goStep('ad', false);
 }
-
 function renderQuickLenders(list, lt) {
   $('adResHeading').textContent = 'Top lenders for ' + (lt === 'WC' ? 'Working Capital' : VMW.productLabel(lt));
   $('adLenderCards').innerHTML = (list && list.length) ? list.map(function (l) {
@@ -1037,7 +990,6 @@ function renderQuickLenders(list, lt) {
   }).join('') : '<div class="alert info">Our team will find the best lender for your profile.</div>';
   goStep('adres', true);
 }
-
 // Which way does this choice go?  'cc' = cards page, 'inst' = instant page, 'ask' = Business Loan needs the turnover answer first, 'normal' = our team
 var QBAND = '';
 function quickRoute() { return guideRoute($('a_loanType').value, QBAND); }
@@ -1062,7 +1014,6 @@ document.querySelectorAll('#adBandBtns button').forEach(function (b) {
   b.addEventListener('click', function () { QBAND = b.dataset.b; updateQuickRoute(); });
 });
 $('a_amount').addEventListener('input', updateQuickRoute);
-
 $('adGoBtn').addEventListener('click', function () {
   var err = $('adError'); VMW.hideMsg(err);
   var pan = val('a_pan').toUpperCase(), lt = val('a_loanType'), amt = num('a_amount'), route = quickRoute();
@@ -1081,9 +1032,7 @@ $('adGoBtn').addEventListener('click', function () {
     .then(function (d) { renderQuickLenders(d && d.success ? d.lenders : [], lt); })
     .catch(function () { renderQuickLenders([], lt); });
 });
-
 $('adBack').addEventListener('click', function () { history.back(); });
-
 $('adProceed').addEventListener('click', function () {
   if (S.quickLoan === 'VL' || S.quickLoan === 'EL') {
     location.href = 'vl-el-application.html?product=' + S.quickLoan + (REF ? '&ref=' + encodeURIComponent(REF) : '');
@@ -1097,7 +1046,6 @@ $('adProceed').addEventListener('click', function () {
   /* ---------- Customer Loan Bot (Telegram) ---------- */
   // Same bot username you put in CUSTOMER_BOT_USERNAME in CustomerNotify.gs.
   var CUSTOMER_BOT_USERNAME = 'PASTE_CUSTOMER_BOT_USERNAME_HERE';
-
   function openLoanBot() {
     if (!S.leadId) { return; }
     var ua = navigator.userAgent || '';
@@ -1105,25 +1053,20 @@ $('adProceed').addEventListener('click', function () {
     var isIOS = /iPhone|iPad|iPod/i.test(ua);
     var startParam = encodeURIComponent(S.leadId);
     var tgWeb = 'https://t.me/' + CUSTOMER_BOT_USERNAME + '?start=' + startParam;
-
     if (!isAndroid && !isIOS) {
       // Desktop / unknown device — Telegram Web or Desktop handles this link directly.
       window.open(tgWeb, '_blank');
       return;
     }
-
     var tgScheme = 'tg://resolve?domain=' + CUSTOMER_BOT_USERNAME + '&start=' + startParam;
     var storeUrl = isAndroid
       ? 'https://play.google.com/store/apps/details?id=org.telegram.messenger'
       : 'https://apps.apple.com/app/telegram-messenger/id686449807';
-
     var appOpened = false;
     function markOpened() { appOpened = true; }
     document.addEventListener('visibilitychange', markOpened, { once: true });
     window.addEventListener('pagehide', markOpened, { once: true });
-
     window.location.href = tgScheme;
-
     setTimeout(function () {
       document.removeEventListener('visibilitychange', markOpened);
       window.removeEventListener('pagehide', markOpened);
@@ -1134,7 +1077,6 @@ $('adProceed').addEventListener('click', function () {
       }
     }, 1600);
   }
-
   (function wireLoanBotBanner() {
     var banner = $('loanBotBanner'), dismissBtn = $('loanBotDismiss'), connectBtn = $('loanBotConnectBtn');
     if (connectBtn) connectBtn.addEventListener('click', openLoanBot);
@@ -1148,7 +1090,6 @@ $('adProceed').addEventListener('click', function () {
       if (banner && localStorage.getItem('vmw_loanbot_dismissed') === '1') banner.style.display = 'none';
     } catch (e) { /* ignore */ }
   })();
-
   /* ---------- start ---------- */
   (function boot() {
     var leadId = params.get('leadId'), product = params.get('product'), mobile = VMW.mobile10(params.get('mobile'));
@@ -1175,7 +1116,7 @@ else { showForm(); }
 </script>
  <!-- VastMyWealth 24x7 Loan Support Floating Widget -->
 <div id="vmw-chat-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 999999;">
-  <a href="chat/index.html" style="
+  <a href="https://wa.me/919405088782?text=Hi%2C%20I%20need%20help%20with%20my%20loan%20application" target="_blank" rel="noopener" style="
     display: flex; align-items: center; gap: 10px;
     background: #0B1A38; color: white; text-decoration: none;
     padding: 12px 20px; border-radius: 30px;
@@ -1199,3 +1140,4 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 </body>
 </html>
+Displaying apply.html.
