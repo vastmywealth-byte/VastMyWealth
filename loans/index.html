@@ -5,8 +5,35 @@
 <meta charset="UTF-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loan Mela — Loan for All | VastMyWealth Digital</title>
-<meta name="description" content="Loan for All. Check eligibility with multiple lenders: instant loans, working capital against property, credit cards and more.">
+<title>Loans Online in India | Home, Business &amp; Working Capital | VastMyWealth Loan Mela</title>
+<meta name="description" content="Compare and apply for Home Loans, Business Loans, Working Capital (up to 150% of property value), Instant Loans, and Credit Cards across Maharashtra, Gujarat &amp; India with VastMyWealth Digital." />
+<link rel="canonical" href="https://app.vastmywealth.com/loans/" />
+
+<!-- Social / WhatsApp Preview Tags -->
+<meta property="og:title" content="Loan Mela — Compare &amp; Apply for Loans | VastMyWealth Digital" />
+<meta property="og:description" content="One Mela. Many Lenders. Your Loan. Apply for Business, Home, Working Capital &amp; Instant Loans in minutes." />
+<meta property="og:url" content="https://app.vastmywealth.com/loans/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://app.vastmywealth.com/1000550390.png" />
+
+<!-- Structured Data: Tells Google your Brand, Phone & Loan Products -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FinancialService",
+  "name": "VastMyWealth Digital — Vast Wealth Advisors Pvt Ltd",
+  "url": "https://app.vastmywealth.com/loans/",
+  "logo": "https://app.vastmywealth.com/1000550390.png",
+  "telephone": "+919405088782",
+  "areaServed": ["Maharashtra", "Gujarat", "India"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+919405088782",
+    "contactType": "customer service",
+    "availableLanguage": ["English", "Hindi", "Marathi", "Gujarati", "Malayalam", "Telugu", "Tamil", "Kannada"]
+  }
+}
+</script>
 <meta name="theme-color" content="#0B1A38">
 <link rel="apple-touch-icon" href="1000550390.png">
 <link rel="manifest" href="manifest.json">
@@ -29,7 +56,6 @@
   html{background:#0B1A38}
   body{background:linear-gradient(180deg,#0B1A38,#0F2247 60%,#0B1A38);min-height:100vh;background-attachment:scroll}
   .wrap{max-width:560px;margin:0 auto;padding:0 16px 28px}
-
   /* language chips: native scripts, no dropdown */
   .langs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 0 6px}
   @media(min-width:640px){.langs{grid-template-columns:repeat(8,auto);justify-content:center}}
@@ -42,7 +68,6 @@
   .langs button[data-l=te]{font-family:'Noto Sans Telugu',sans-serif}
   .langs button[data-l=ta]{font-family:'Noto Sans Tamil',sans-serif}
   .langs button[data-l=kn]{font-family:'Noto Sans Kannada',sans-serif}
-
   /* partner strip */
   .pstrip{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;padding:10px 12px;border-radius:14px;background:#fff;color:#0B1A38}
   .pstrip img{height:34px;max-width:140px;object-fit:contain}
@@ -50,7 +75,6 @@
   .pstrip .um{display:flex;align-items:center;gap:6px}
   .pstrip .um b{font-size:13px;color:#0B1A38}
   .umtxt{font-weight:800;font-size:15px;color:#0B1A38}
-
   /* hero */
   .hero{text-align:center;padding:18px 4px 6px}
   .badge{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(217,169,78,.16);border:1px solid var(--line-gold);color:var(--gold-light);font-weight:700;font-size:13px;letter-spacing:.3px}
@@ -60,7 +84,6 @@
   .trust{display:grid;gap:8px;text-align:left;margin:6px 0 4px}
   .trust div{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:14.5px;font-weight:500}
   .trust i{font-style:normal;color:var(--gold);font-weight:800}
-
   /* sections */
   .sec{margin:18px 0;padding:18px 14px;border:1.5px solid var(--line-gold);border-radius:18px;background:#13284F}
   .sec h2{font-size:21px;line-height:1.25;color:#fff;margin-bottom:4px}
@@ -83,7 +106,6 @@
   @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
   .none{grid-column:1/-1;text-align:center;font-size:14px;color:var(--muted);padding:10px}
   .none a{color:var(--gold-light)}
-
   /* property section */
   .prop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
   .prop .pic{width:100%;max-width:340px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#17305E,#0F2247);border:1px solid var(--line)}
@@ -91,15 +113,12 @@
   .prop .h3{font-size:17px;font-weight:700;color:var(--gold-light)}
   .prop .big{font-size:19px;font-weight:800;color:#fff}
   .go{display:block;width:100%;padding:14px;border-radius:12px;border:0;text-align:center;text-decoration:none;font-weight:800;font-size:16px;color:#0B1A38;background:linear-gradient(135deg,#F2DFB0,#D9A94E 45%,#B8863B);cursor:pointer}
-
   /* other loans */
   .others{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .others a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 8px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;text-align:center;background:rgba(255,255,255,.04)}
-
   footer.mf{padding:16px 4px 4px;font-size:12.5px;line-height:1.55;color:#C9D4EE;text-align:center}
   footer.mf p{margin-bottom:8px}
   footer.mf a{color:var(--gold-light);text-decoration:underline;margin:0 6px}
-
   /* ---- v3: smaller bank tiles, mela look, motion ---- */
   .tile{min-height:60px;padding:8px 10px;font-size:13.5px;position:relative;overflow:hidden;animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i,0)*80ms)}
   .tile img{max-height:30px;max-width:96px;min-width:30px}
@@ -107,7 +126,6 @@
   .grid2{gap:10px}
   @keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}to{opacity:1;transform:none}}
   @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
-
   .bunting{display:block;width:100%;height:34px;margin:6px 0 0}
   .bunting .flag{transform-box:fill-box;transform-origin:50% 0;animation:sway 2.6s ease-in-out infinite}
   @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
@@ -124,7 +142,6 @@
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   .hero .tag{animation:fadeUp .8s .2s both}
   @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-
   .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
   .js .rv.in{opacity:1;transform:none}
   .js .trust.rv div{opacity:0;transform:translateX(-18px);transition:opacity .5s ease,transform .5s ease}
@@ -133,7 +150,6 @@
   .trust.rv.in div:nth-child(3){transition-delay:.3s}
   .trust i{display:inline-block;animation:tick 2.4s ease-in-out infinite}
   @keyframes tick{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
-
   .sec{position:relative}
   .sec.in{animation:glow 3.2s ease-in-out infinite}
   @keyframes glow{0%,100%{box-shadow:0 0 0 rgba(217,169,78,0)}50%{box-shadow:0 0 18px rgba(217,169,78,.28)}}
@@ -145,7 +161,6 @@
   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
   .others a{transition:transform .15s,background .15s}
   .others a:active{transform:scale(.96);background:rgba(217,169,78,.25)}
-
   /* footer partner line, small */
   .pstrip{gap:6px;padding:7px 10px;margin:12px 0 4px}
   .pstrip img{height:20px;max-width:90px}
@@ -153,7 +168,6 @@
   .pstrip .mid:empty{display:none}
   .umtxt{font-size:12px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .trust.rv div{opacity:1!important;transform:none!important}}
-
   /* ---- v4: entry window, chips, bottom bar ---- */
   .chips{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px -16px 0;padding:8px 16px;background:rgba(11,26,56,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(217,169,78,.25)}
   .chips a{display:block;text-align:center;padding:9px 4px;border-radius:10px;border:1.5px solid rgba(217,169,78,.45);color:#F2DFB0;text-decoration:none;font-weight:700;font-size:13px;line-height:1.2}
@@ -186,7 +200,6 @@
 </head>
 <body data-lang="en">
 <div class="wrap">
-
   <div class="langs" id="langs" role="group" aria-label="Language">
     <button type="button" data-l="en">English</button>
     <button type="button" data-l="hi">हिन्दी</button>
@@ -197,7 +210,6 @@
     <button type="button" data-l="ta">தமிழ்</button>
     <button type="button" data-l="kn">ಕನ್ನಡ</button>
   </div>
-
   <section class="hero">
     <svg class="bunting" viewBox="0 0 640 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q320 22 640 6" stroke="#D9A94E" stroke-width="2" fill="none"/><path class="flag" style="animation-delay:0.0s" fill="#FF3D77" d="M18 8 L42 8 L30 30 Z"/><path class="flag" style="animation-delay:0.1s" fill="#FF8A00" d="M52 8 L76 8 L64 30 Z"/><path class="flag" style="animation-delay:0.3s" fill="#F2C94C" d="M86 8 L110 8 L98 30 Z"/><path class="flag" style="animation-delay:0.4s" fill="#3FBE86" d="M120 8 L144 8 L132 30 Z"/><path class="flag" style="animation-delay:0.6s" fill="#4DA3FF" d="M154 8 L178 8 L166 30 Z"/><path class="flag" style="animation-delay:0.8s" fill="#B26BFF" d="M188 8 L212 8 L200 30 Z"/><path class="flag" style="animation-delay:0.9s" fill="#FF3D77" d="M222 8 L246 8 L234 30 Z"/><path class="flag" style="animation-delay:1.1s" fill="#FF8A00" d="M256 8 L280 8 L268 30 Z"/><path class="flag" style="animation-delay:1.2s" fill="#F2C94C" d="M290 8 L314 8 L302 30 Z"/><path class="flag" style="animation-delay:1.3s" fill="#3FBE86" d="M324 8 L348 8 L336 30 Z"/><path class="flag" style="animation-delay:1.5s" fill="#4DA3FF" d="M358 8 L382 8 L370 30 Z"/><path class="flag" style="animation-delay:1.6s" fill="#B26BFF" d="M392 8 L416 8 L404 30 Z"/><path class="flag" style="animation-delay:1.8s" fill="#FF3D77" d="M426 8 L450 8 L438 30 Z"/><path class="flag" style="animation-delay:1.9s" fill="#FF8A00" d="M460 8 L484 8 L472 30 Z"/><path class="flag" style="animation-delay:2.1s" fill="#F2C94C" d="M494 8 L518 8 L506 30 Z"/><path class="flag" style="animation-delay:2.2s" fill="#3FBE86" d="M528 8 L552 8 L540 30 Z"/><path class="flag" style="animation-delay:2.4s" fill="#4DA3FF" d="M562 8 L586 8 L574 30 Z"/><path class="flag" style="animation-delay:2.5s" fill="#B26BFF" d="M596 8 L620 8 L608 30 Z"/></svg>
     <span class="badge" data-k="badge">Loan for All</span>
@@ -205,7 +217,6 @@
     <div class="tag" data-k="tag">One Mela. Many Lenders. Your Loan.</div>
     <div class="hello" id="hello" hidden></div>
   </section>
-
   <!-- 1. Choose loan type -->
   <section class="sec rv" id="s4">
     <h2 data-k="s4t">Other Loans</h2>
@@ -217,7 +228,6 @@
       <a class="tile" data-loan="WC" href="#" data-k="wc">Working Capital</a>
     </div>
   </section>
-
   <!-- 2. Working capital picture -->
   <section class="sec rv" id="s2">
     <div class="prop">
@@ -244,7 +254,6 @@
       <a class="go" id="wcGo" href="apply-large.html?loan=WC" data-k="s2b">Apply now</a>
     </div>
   </section>
-
   <!-- 2. Instant loans -->
   <section class="sec rv" id="s1">
     <h2 data-k="s1t">Instant Loans · Loan on KYC · Start-up Loans</h2>
@@ -260,24 +269,33 @@
     <div class="grid2" id="ilGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     <a class="chkall" id="chkAll" href="instant.html" data-k="chkAll">Check my eligibility with all lenders →</a>
   </section>
-
   <!-- 3. Credit cards -->
   <section class="sec rv" id="s3">
     <h2 data-k="s3t">Credit Cards</h2>
     <p class="sub" data-k="s3s">Choose your bank to see cards and apply</p>
     <div class="grid2" id="ccGrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
-
   <section class="sec rv earn" id="s5">
     <h2 data-k="earnT">Earn with Loan Mela</h2>
     <p class="sub" data-k="earnS">Share this page with friends and family and earn on every loan and card.</p>
     <a class="go" id="earnGo" href="https://org.vastmywealth.com/mela.html" data-k="earnB">Become a Mela Mitra</a>
   </section>
-
+  <section class="sec rv" id="seo-info" style="font-size:13.5px;line-height:1.6;color:#D8E2F5;">
+    <h2 style="font-size:18px;margin-bottom:8px;">Compare &amp; Apply for Loans Online — Maharashtra, Gujarat &amp; India</h2>
+    <p>VastMyWealth Digital Loan Mela connects individuals, entrepreneurs, and real estate developers across Mumbai, Pune, Thane, Ahmedabad, Surat, Vadodara, and all of India with multiple banks and NBFCs.</p>
+    <ul style="margin:10px 0 0 18px;">
+      <li><b>Working Capital &amp; Business Loans:</b> Financing up to 150% of property value (*T&amp;C applicable) and unsecured business loans.</li>
+      <li><b>Home Loans &amp; Loan Against Property (LAP):</b> Competitive rates for new home purchases, balance transfers, and property-backed funding.</li>
+      <li><b>Instant &amp; Startup Loans:</b> Quick digital eligibility checks for urgent personal needs and early-stage businesses.</li>
+      <li><b>24×7 WhatsApp Loan Bot:</b> Chat with us anytime on <a href="https://wa.me/919405088782?text=Hi%2C%20I%20want%20to%20apply%20for%20a%20loan" style="color:#F2DFB0;font-weight:700;">+91 94050 88782</a> to apply or upload documents instantly.</li>
+    </ul>
+    <p style="margin-top:10px;"><a href="https://app.vastmywealth.com/blog/" style="color:#F2DFB0;text-decoration:underline;">Read our Loan Guides &amp; Eligibility Tips →</a></p>
+  </section>
   <footer class="mf rv">
     <p data-k="foot1">Final approval, loan amount, interest rate and credit time are decided by the lender. *Credit time depends on the lender's checks and is not guaranteed.</p>
     <p data-k="foot2">By continuing you agree to share your details with Vast Wealth Advisors Pvt Ltd and its partner lenders (including Urban Money) so that your enquiry can be processed and you can be contacted, and you accept the Terms and Privacy Policy.</p>
-    <p><a href="terms.html" data-k="terms">Terms</a>·<a href="privacy-policy.html" data-k="privacy">Privacy Policy</a></p>
+    <p><a href="https://app.vastmywealth.com/blog/">Loan Blog</a>·<a href="terms.html" data-k="terms">Terms</a>·<a href="privacy-policy.html" data-k="privacy">Privacy Policy</a></p>
+    <p>24×7 WhatsApp Bot &amp; Support: <a href="https://wa.me/919405088782">+91 94050 88782</a></p>
     <p>© Vast Wealth Advisors Pvt Ltd</p>
   <div class="pstrip">
     <img src="1000550390.png" alt="Vast My Wealth Digital" onerror="this.outerHTML='<span class=umtxt>Vast My Wealth</span>'">
@@ -285,10 +303,8 @@
     <img src="urbanmoney-logo.png" alt="Urban Money" onerror="this.outerHTML='<span class=umtxt>Urban Money</span>'">
     <span class="mid" data-k="cpB"></span>
   </div>
-
   </footer>
 </div>
-
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
   <div class="card">
     <button type="button" class="x" id="gateX" aria-label="Close">×</button>
@@ -309,7 +325,6 @@
   var $ = function (id) { return document.getElementById(id); };
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-
   var T = {
     en: { s4s:'Or choose an instant loan or credit card from below.', wc:'Working Capital',
       chS:'Secured & Business', chI:'Instant Loans', chC:'Credit Cards', secT:'Secured & Business Loans', secS:'Bigger amounts, lower rates. Our team guides you personally.', gateT:'Enter Loan Mela', gateS:'Share your details once. Then apply to any lender or card.', gName:'Full name', gMob:'Mobile number', gMail:'Email address', gConsent:'I agree to share my details with Vast Wealth Advisors Pvt Ltd and its partner lenders, and accept the Terms and Privacy Policy.', gGo:'Enter Loan Mela →', gBar:'Enter Loan Mela to apply →', gHi:'Welcome',
@@ -402,7 +417,6 @@
   };
   var FAMILY = { hi:'Noto+Sans+Devanagari', mr:'Noto+Sans+Devanagari', gu:'Noto+Sans+Gujarati', ml:'Noto+Sans+Malayalam',
                  te:'Noto+Sans+Telugu', ta:'Noto+Sans+Tamil', kn:'Noto+Sans+Kannada' };
-
   // ---- links: keep the partner id and the ad tags on every link ----
   var P = new URLSearchParams(location.search);
   var KEEP = ['ref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid', 'gclid'];
@@ -413,7 +427,6 @@
     return o.length ? '?' + o.join('&') : '';
   }
   function norm(s) { return String(s || '').trim().toLowerCase(); }
-
   // ---- fonts: the tiny set of letters for the language chips loads first; a language's full font loads only when chosen ----
   var loadedFam = {};
   (function chipFonts() {
@@ -432,7 +445,6 @@
     l.href = 'https://fonts.googleapis.com/css2?family=' + f + ':wght@400;500;600;700;800&display=swap';
     document.head.appendChild(l);
   }
-
   // brand word "Loan Mela" in a festive font (Baloo family, one per script); only the letters needed are fetched
   var BRANDF = { en:'Baloo+2', hi:'Baloo+2', mr:'Baloo+2', gu:'Baloo+Bhai+2', ml:'Baloo+Chettan+2', te:'Baloo+Tammudu+2', ta:'Baloo+Thambi+2', kn:'Baloo+Tamma+2' };
   var brandDone = {};
@@ -442,7 +454,6 @@
     lk.href = 'https://fonts.googleapis.com/css2?family=' + BRANDF[l] + ':wght@800&text=' + encodeURIComponent(T[l].brand) + '&display=swap';
     document.head.appendChild(lk);
   }
-
   // ---- language ----
   var LANG = 'en';
   function setLang(l, fromUser) {
@@ -463,12 +474,10 @@
   $('langs').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (b) setLang(b.dataset.l, true);
   });
-
   // ---- fixed links ----
   $('earnGo').href = 'https://org.vastmywealth.com/mela.html' + qs({});
   $('wcGo').href = 'apply-large.html' + qs({ loan: 'WC' });
   document.querySelectorAll('#s4 a[data-loan]').forEach(function (a) { a.href = 'apply-large.html' + qs({ loan: a.dataset.loan }); });
-
   // ---- optional photo for the property section: upload mela-property.jpg next to this page to replace the drawing ----
   (function () {
     var names = ['working-capital.png', 'working-capital.jpg', 'working-capital.webp', 'mela-property.jpg'], i = 0;
@@ -480,7 +489,6 @@
       im.src = names[i++];
     })();
   })();
-
   // ---- lender / bank tiles ----
   function tile(name, logo, href, eager) {
     var a = document.createElement('a');
@@ -523,7 +531,6 @@
     return n;
   }
   function paintCC(rows) { return paint('ccGrid', rows, function (o, eager) { return tile(o.lender, o.logo, 'cards.html' + qs({ bank: o.lender }), eager); }, 0); }
-
   function load(product, seg, key, painter) {
     var saved = null;
     try { saved = JSON.parse(lsGet(key) || 'null'); } catch (e) {}
@@ -553,7 +560,6 @@
     }
     go();
   }
-
   // add ?debug=1 to the page address to see what the backend answered
   function dbg(msg) {
     if (P.get('debug') !== '1') return;
@@ -572,7 +578,6 @@
     els.forEach(function (e) { io.observe(e); });
     setTimeout(all, 4000);   // safety: never leave anything hidden
   })();
-
   // start
   var start = P.get('lang') || lsGet('vmw_lang') || 'en';
   setLang(start, false);
@@ -592,7 +597,6 @@
     load('IL', SEG, 'vmw_mela_il' + (SEG === 'ALL' ? '' : '_' + SEG), paintIL);
   });
   load('CC', '', 'vmw_mela_cc', paintCC);
-
   /* ---- Enter Loan Mela: soft entry window ---- */
   var PENDING = '', gateBusy = false;
   function entered() {
@@ -670,5 +674,10 @@
   window.vmwHello();
 })();
 </script>
+<div style="position:fixed;bottom:74px;right:16px;z-index:99;">
+  <a href="https://wa.me/919405088782?text=Hi%2C%20I%20want%20to%20check%20my%20loan%20eligibility" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;padding:10px 16px;border-radius:30px;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.35);">
+    <span>💬</span><span>24×7 WhatsApp Bot</span>
+  </a>
+</div>
 </body>
 </html>
